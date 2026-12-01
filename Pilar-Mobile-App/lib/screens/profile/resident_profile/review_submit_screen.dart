@@ -1,3 +1,4 @@
+import '../../../utils/barangay_name.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../../../models/resident_profile.dart';
@@ -85,7 +86,7 @@ class _ReviewSubmitScreenState extends State<ReviewSubmitScreen> {
                   : () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const PersonalInformationScreen())),
               rows: [
                 profile.personal.fullName.trim().isEmpty ? '—' : profile.personal.fullName,
-                if (profile.personal.barangay.isNotEmpty) 'Brgy. ${profile.personal.barangay}',
+                if (profile.personal.barangay.isNotEmpty) 'Brgy. ${barangayDisplayName(profile.personal.barangay)}',
               ],
             ),
             const SizedBox(height: AppSpacing.itemGap),
@@ -109,7 +110,7 @@ class _ReviewSubmitScreenState extends State<ReviewSubmitScreen> {
                   ? null
                   : () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const HouseholdInformationScreen())),
               rows: [
-                if (profile.household.barangay.isNotEmpty) 'Brgy. ${profile.household.barangay}',
+                if (profile.household.barangay.isNotEmpty) 'Brgy. ${barangayDisplayName(profile.household.barangay)}',
                 if (profile.household.sitioPurok.isNotEmpty) 'Sitio ${profile.household.sitioPurok}',
                 '${profile.householdFamilyCount} Famil${profile.householdFamilyCount == 1 ? 'y' : 'ies'}',
                 '${profile.householdResidentCount} Resident${profile.householdResidentCount == 1 ? '' : 's'}',

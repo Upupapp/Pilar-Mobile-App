@@ -1,3 +1,4 @@
+import '../../utils/barangay_name.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
@@ -144,7 +145,7 @@ class _EventsBodyState extends State<_EventsBody> {
             Align(
               alignment: Alignment.centerLeft,
               child: FilterChip(
-                label: Text('Brgy. $home only'),
+                label: Text('Brgy. ${barangayDisplayName(home)} only'),
                 selected: _mine,
                 onSelected: (v) => setState(() => _mine = v),
               ),

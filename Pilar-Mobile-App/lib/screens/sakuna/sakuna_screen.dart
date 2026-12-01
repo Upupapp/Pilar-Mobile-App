@@ -1,3 +1,4 @@
+import '../../utils/barangay_name.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -752,7 +753,7 @@ class _CentreCard extends StatelessWidget {
                 Text(
                   [
                     if (c.address != null) c.address!,
-                    'Brgy. ${c.barangay}',
+                    'Brgy. ${barangayDisplayName(c.barangay)}',
                     // "Is there room?" is the question during an
                     // evacuation: the live headcount when the backend
                     // has one, capacity alone when it does not.

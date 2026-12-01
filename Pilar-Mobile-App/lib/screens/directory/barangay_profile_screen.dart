@@ -1,3 +1,4 @@
+import '../../utils/barangay_name.dart';
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
@@ -38,7 +39,7 @@ class _BarangayProfileScreenState extends State<BarangayProfileScreen> {
     final call = dialUri(b.contact);
     final subtitle = history?.summary ?? (b.captain == null ? null : 'Punong Barangay: ${b.captain}');
     return Scaffold(
-      appBar: AppBar(title: Text('Brgy. ${b.name}')),
+      appBar: AppBar(title: Text('Brgy. ${barangayDisplayName(b.name)}')),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(
           AppSpacing.screenGutter,

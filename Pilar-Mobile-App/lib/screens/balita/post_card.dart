@@ -1,3 +1,4 @@
+import '../../utils/barangay_name.dart';
 import 'package:flutter/material.dart';
 import '../../utils/app_image.dart';
 import 'package:provider/provider.dart';
@@ -81,7 +82,7 @@ class PostCard extends StatelessWidget {
                       const SizedBox(height: AppSpacing.xs),
                       Text(
                         [
-                          post.barangay != null ? 'Brgy. ${post.barangay}' : 'Official account',
+                          post.barangay != null ? 'Brgy. ${barangayDisplayName(post.barangay!)}' : 'Official account',
                           post.timeLabel,
                         ].where((s) => s.isNotEmpty).join(' · '),
                         style: const TextStyle(fontSize: AppTextSize.label, color: AppColors.textMuted),

@@ -1,3 +1,4 @@
+import '../../utils/barangay_name.dart';
 import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../../models/evacuation_center.dart';
@@ -86,7 +87,7 @@ class EvacuationCenterDetailScreen extends StatelessWidget {
                       ),
                       const SizedBox(height: AppSpacing.xs),
                       Text(
-                        [if (center.address != null) center.address!, 'Brgy. ${center.barangay}'].join(' · '),
+                        [if (center.address != null) center.address!, 'Brgy. ${barangayDisplayName(center.barangay)}'].join(' · '),
                         style: const TextStyle(fontSize: AppTextSize.helper, color: AppColors.textMuted),
                       ),
                       const SizedBox(height: AppSpacing.xs),

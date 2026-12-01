@@ -1,3 +1,4 @@
+import '../../utils/barangay_name.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../../models/announcement.dart';
@@ -201,7 +202,7 @@ class _PostImageViewerState extends State<PostImageViewer> {
                           const SizedBox(height: AppSpacing.xs),
                           Text(
                             post.barangay != null
-                                ? 'Brgy. ${post.barangay} · ${post.timeLabel}'
+                                ? 'Brgy. ${barangayDisplayName(post.barangay!)} · ${post.timeLabel}'
                                 : 'Official account · ${post.timeLabel}',
                             style: const TextStyle(fontSize: AppTextSize.label, color: AppColors.textMuted),
                           ),

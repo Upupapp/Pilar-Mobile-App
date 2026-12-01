@@ -1,3 +1,4 @@
+import '../../utils/barangay_name.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -388,7 +389,7 @@ class _HouseholdSection extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  '${h.members.length} ${tr('people')} · Brgy. ${h.barangay}${h.purok == null ? '' : ', ${h.purok}'}',
+                  '${h.members.length} ${tr('people')} · Brgy. ${barangayDisplayName(h.barangay)}${h.purok == null ? '' : ', ${h.purok}'}',
                   style: AppTypography.cardTitle,
                 ),
                 Text(h.members.map((m) => m.name).join(', '), style: AppTypography.helper),

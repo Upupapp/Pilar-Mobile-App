@@ -120,6 +120,7 @@ final _eventList = <_Event>[
     start: [7, 0],
     end: [12, 0],
     venue: 'Dao Elementary School',
+    image: 'assets/images/demo/brigada.jpg',
     category: 'Community',
     barangay: DemoIdentity.barangay,
     description:
@@ -134,6 +135,7 @@ final _eventList = <_Event>[
     start: [8, 0],
     end: [15, 0],
     venue: 'Rural Health Unit, Poblacion',
+    image: 'assets/images/demo/vaccination.jpg',
     category: 'Health',
     balitaPostId: 87,
     description:
@@ -147,6 +149,7 @@ final _eventList = <_Event>[
     start: [8, 0],
     end: [17, 0],
     venue: 'Pilar City Hall Grounds',
+    image: 'assets/images/demo/jobfair-midyear.jpg',
     category: 'Livelihood',
     description:
         'Local and overseas employers, with on-the-spot interviews. The PESO helps applicants with résumés and '
@@ -159,6 +162,7 @@ final _eventList = <_Event>[
     start: [8, 0],
     end: [14, 0],
     venue: 'Pilar City Hall Lobby',
+    image: 'assets/images/demo/bloodletting.jpg',
     category: 'Health',
     description:
         'With the Philippine Red Cross. Donors must be 18 to 65 years old, weigh at least 50 kg and have slept well '
@@ -173,6 +177,7 @@ final _eventList = <_Event>[
     start: [8, 0],
     end: [16, 0],
     venue: 'Barangay Dao Covered Court',
+    image: 'assets/images/demo/fish-processing.jpg',
     category: 'Livelihood',
     barangay: DemoIdentity.barangay,
     description:
@@ -188,6 +193,7 @@ final _eventList = <_Event>[
     start: [6, 0],
     end: [9, 0],
     venue: 'Barangay Dao shoreline, Purok 1',
+    image: 'assets/images/demo/cleanup-dao.jpg',
     category: 'Community',
     barangay: DemoIdentity.barangay,
     balitaPostId: 95,
@@ -204,6 +210,7 @@ final _eventList = <_Event>[
     start: [7, 0],
     end: [11, 0],
     venue: 'Pilar Town Plaza to the Pilar Sports Complex',
+    image: 'assets/images/demo/fiesta-parade.jpg',
     category: 'Community',
     balitaPostId: 96,
     description:
@@ -217,6 +224,7 @@ final _eventList = <_Event>[
     start: [6, 0],
     end: [10, 0],
     venue: 'Mangrove area, Barangay Calongay',
+    image: 'assets/images/demo/mangrove-planting.jpg',
     category: 'Community',
     balitaPostId: 98,
     description:
@@ -232,6 +240,7 @@ final _eventList = <_Event>[
     start: [9, 0],
     end: [12, 0],
     venue: 'Barangay Hall, Dao',
+    image: 'assets/images/demo/barangay-assembly.jpg',
     category: 'Governance',
     barangay: DemoIdentity.barangay,
     description:
@@ -549,10 +558,14 @@ const _photoRain = _Photo('rain.jpg', 1200, 800);
 const _photoMedical = _Photo('medical.jpg', 1200, 800);
 const _photoJobFair = _Photo('jobfair.jpg', 1200, 800);
 const _photoRelief = _Photo('relief.jpg', 1200, 800);
-const _photoCleanup = _Photo('cleanup.jpg', 1200, 800);
 const _photoChristmas = _Photo('paskuhan.jpg', 1480, 634);
 const _photoBasketball = _Photo('basketball.jpg', 1200, 800);
 const _photoDokyu = _Photo('dokyu.jpg', 1200, 800);
+const _photoVaccination = _Photo('vaccination.jpg', 1200, 800);
+const _photoCleanupDao = _Photo('cleanup-dao.jpg', 1200, 800);
+const _photoFiesta = _Photo('fiesta-parade.jpg', 1200, 800);
+const _photoMangrove = _Photo('mangrove-planting.jpg', 1200, 800);
+const _photoJobFairMidyear = _Photo('jobfair-midyear.jpg', 1200, 800);
 
 class _Post {
   _Post({
@@ -806,6 +819,7 @@ List<_Post> _pastPosts() => [
   ),
   _Post(
     id: 98,
+    photo: _photoMangrove,
     title: '2,400 mangrove propagules planted in Calongay',
     author: 'City Environment and Natural Resources Office',
     category: 'Community',
@@ -825,6 +839,7 @@ List<_Post> _pastPosts() => [
   ),
   _Post(
     id: 96,
+    photo: _photoFiesta,
     title: 'Fiesta week: parade, street dance and road closures',
     category: 'Community',
     eventKey: 'evt-fiesta-parade',
@@ -844,7 +859,7 @@ List<_Post> _pastPosts() => [
   ),
   _Post(
     id: 95,
-    photo: _photoCleanup,
+    photo: _photoCleanupDao,
     title: '1.2 tonnes of waste cleared from the Dao shoreline',
     author: 'City DRRM Office',
     category: 'Community',
@@ -910,6 +925,7 @@ List<_Post> _pastPosts() => [
   ),
   _Post(
     id: 89,
+    photo: _photoJobFairMidyear,
     title: 'Mid-year Job Fair: 64 applicants hired on the spot',
     author: 'Public Employment Service Office',
     category: 'Livelihood',
@@ -928,6 +944,7 @@ List<_Post> _pastPosts() => [
   ),
   _Post(
     id: 87,
+    photo: _photoVaccination,
     title: 'Catch-up vaccination for children under five',
     author: 'City Health Office',
     category: 'Health',

@@ -1,3 +1,4 @@
+import '../utils/barangay_name.dart';
 import 'package:flutter/material.dart';
 import '../utils/app_image.dart';
 import '../models/announcement.dart';
@@ -138,7 +139,7 @@ class _EventPanel extends StatelessWidget {
           const Icon(Icons.calendar_month_outlined, size: 32, color: AppColors.brand600),
           const SizedBox(height: AppSpacing.sm),
           Text(
-            event.barangay != null ? 'Brgy. ${event.barangay}' : 'City of Pilar',
+            event.barangay != null ? 'Brgy. ${barangayDisplayName(event.barangay!)}' : 'City of Pilar',
             style: const TextStyle(fontSize: AppTextSize.body, color: AppColors.brand600),
           ),
         ],
@@ -249,4 +250,4 @@ class EventMeta extends StatelessWidget {
 /// "Bayasong Plaza · Brgy. Bayasong": the venue, and the barangay when the event is
 /// for one barangay only.
 String _place(EventItem event) =>
-    [event.venue.trim(), if (event.barangay != null) 'Brgy. ${event.barangay}'].where((s) => s.isNotEmpty).join(' · ');
+    [event.venue.trim(), if (event.barangay != null) 'Brgy. ${barangayDisplayName(event.barangay!)}'].where((s) => s.isNotEmpty).join(' · ');

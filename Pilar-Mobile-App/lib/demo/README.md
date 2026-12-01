@@ -55,7 +55,7 @@ Property Tax Clearance.
 Juan's birthdate is always today (`DemoIdentity.birthdate`), so every time the app is shown
 the birthday greeting opens first after sign-in, then the City's welcome greeting.
 
-The banners, seven Balita posts, the events and Juan's profile and Digital ID carry photos,
+The banners, eleven Balita posts, every event (upcoming and past) and Juan's profile and Digital ID carry photos,
 bundled in `assets/images/demo/` and sent as `asset:` URLs (`utils/app_image.dart`). Their
 sources are listed in that folder's README: AI-generated, or an owner-supplied photo with
 no people in it.

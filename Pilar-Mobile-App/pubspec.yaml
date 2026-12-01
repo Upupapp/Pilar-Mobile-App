@@ -176,6 +176,15 @@ flutter:
     - assets/images/demo/relief.jpg
     - assets/images/demo/rain.jpg
     - assets/images/demo/dokyu.jpg
+    - assets/images/demo/brigada.jpg
+    - assets/images/demo/vaccination.jpg
+    - assets/images/demo/jobfair-midyear.jpg
+    - assets/images/demo/bloodletting.jpg
+    - assets/images/demo/fish-processing.jpg
+    - assets/images/demo/cleanup-dao.jpg
+    - assets/images/demo/fiesta-parade.jpg
+    - assets/images/demo/mangrove-planting.jpg
+    - assets/images/demo/barangay-assembly.jpg
     # Sample documents the demo opens (lib/demo/demo_files.dart), made by
     # tool/demo_documents/: synthetic, stamped SAMPLE - DEMO ONLY.
     - assets/demo_files/barangay-certification.pdf

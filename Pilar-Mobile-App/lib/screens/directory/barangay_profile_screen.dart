@@ -1,6 +1,7 @@
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
+import '../../utils/app_image.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../services/barangay_service.dart';
@@ -650,7 +651,7 @@ class _Avatar extends StatelessWidget {
     );
     if (official.photoUrl == null) return initials;
     return ClipOval(
-      child: Image.network(
+      child: appImage(
         official.photoUrl!,
         width: size,
         height: size,
@@ -709,7 +710,7 @@ class _OfficialSheet extends StatelessWidget {
                     alignment: Alignment.center,
                     child: official.photoUrl == null
                         ? placeholder
-                        : Image.network(
+                        : appImage(
                             official.photoUrl!,
                             // The whole photo, in the middle.
                             fit: BoxFit.contain,
@@ -797,7 +798,7 @@ class BarangaySeal extends StatelessWidget {
   Widget build(BuildContext context) {
     if (url == null) return fallback;
     return ClipOval(
-      child: Image.network(
+      child: appImage(
         url!,
         width: size,
         height: size,

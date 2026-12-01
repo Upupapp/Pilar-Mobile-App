@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../utils/app_image.dart';
 import '../models/announcement.dart';
 import '../screens/events/event_detail_screen.dart';
 import '../theme/app_colors.dart';
@@ -102,7 +103,7 @@ class EventPoster extends StatelessWidget {
         child: event.imagePath != null
             ? Image.asset(event.imagePath!, fit: BoxFit.cover)
             : event.imageUrl != null
-            ? Image.network(
+            ? appImage(
                 event.imageUrl!,
                 fit: BoxFit.cover,
                 semanticLabel: 'Poster for ${event.title}',

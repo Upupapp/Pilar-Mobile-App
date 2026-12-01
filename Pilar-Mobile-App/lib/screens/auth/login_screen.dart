@@ -133,6 +133,8 @@ class _LoginScreenState extends State<LoginScreen> {
               bottom: 0,
               child: IgnorePointer(child: CustomPaint(painter: SignInBackdropPainter())),
             ),
+            // A very slight glass over the backdrop (owner, 2026-12-02).
+            const Positioned.fill(child: IgnorePointer(child: _GlassBackdrop())),
             SingleChildScrollView(
               controller: _scrollController,
               child: Center(
@@ -377,6 +379,48 @@ class _Wordmark extends StatelessWidget {
 }
 
 /// The form's translucent navy card, frosted over what is behind it.
+/// Two large frosted panes laid across the backdrop at a slant: a slight
+/// blur of the waves behind them, a faint light wash and a hairline edge.
+/// Kept very slight, so the photo and the form stay the focus.
+class _GlassBackdrop extends StatelessWidget {
+  const _GlassBackdrop();
+
+  @override
+  Widget build(BuildContext context) {
+    Widget pane({required double width, required double height, required double angle}) => Transform.rotate(
+      angle: angle,
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(48),
+        child: BackdropFilter(
+          filter: ui.ImageFilter.blur(sigmaX: 3, sigmaY: 3),
+          child: Container(
+            width: width,
+            height: height,
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(48),
+              gradient: LinearGradient(
+                begin: Alignment.topLeft,
+                end: Alignment.bottomRight,
+                colors: [AppColors.surface.withValues(alpha: 0.07), AppColors.surface.withValues(alpha: 0.015)],
+              ),
+              border: Border.all(color: AppColors.surface.withValues(alpha: 0.08)),
+            ),
+          ),
+        ),
+      ),
+    );
+    return LayoutBuilder(
+      builder: (context, box) => Stack(
+        clipBehavior: Clip.hardEdge,
+        children: [
+          Positioned(left: -box.maxWidth * 0.35, top: 300, child: pane(width: box.maxWidth * 0.95, height: 260, angle: -0.32)),
+          Positioned(right: -box.maxWidth * 0.3, bottom: -40, child: pane(width: box.maxWidth * 0.85, height: 300, angle: -0.32)),
+        ],
+      ),
+    );
+  }
+}
+
 class _FormCard extends StatelessWidget {
   const _FormCard({required this.child});
 
@@ -500,8 +544,8 @@ class _FieldState extends State<_Field> {
   }
 }
 
-/// Try the demo account: quieter than Guest, a text button with a verified
-/// shield, and a line saying what it is.
+/// Try the demo account: a gold-outlined pill with a verified shield, a line
+/// saying what it is, and an arrow.
 class _DemoButton extends StatelessWidget {
   const _DemoButton({required this.onPressed});
 
@@ -509,36 +553,49 @@ class _DemoButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return TextButton(
+    // A pill like Continue as Guest, but warmer: a gold outline over a faint
+    // gold wash, so it reads as a button at a glance (owner, 2026-12-02).
+    return OutlinedButton(
       onPressed: onPressed,
-      style: TextButton.styleFrom(
+      style: OutlinedButton.styleFrom(
         foregroundColor: AppColors.surface,
-        minimumSize: const Size(44, 44),
-        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
+        backgroundColor: AppColors.gold400.withValues(alpha: 0.12),
+        disabledBackgroundColor: AppColors.clear,
+        overlayColor: AppColors.gold300,
+        elevation: 0,
+        shadowColor: AppColors.clear,
+        shape: const StadiumBorder(),
+        side: BorderSide(color: AppColors.gold400.withValues(alpha: 0.85), width: 1.5),
+        minimumSize: const Size.fromHeight(52),
+        padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 8),
       ),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
+      child: Row(
         children: [
-          Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              const Icon(Icons.verified_user_outlined, size: 18, color: AppColors.gold400),
-              const SizedBox(width: 8),
-              Flexible(
-                child: Text(
+          Container(
+            width: 32,
+            height: 32,
+            decoration: BoxDecoration(color: AppColors.gold400.withValues(alpha: 0.2), shape: BoxShape.circle),
+            child: const Icon(Icons.verified_user_rounded, size: 18, color: AppColors.gold300),
+          ),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(
                   'Try the demo account',
-                  textAlign: TextAlign.center,
-                  style: AppTypography.signInBody.copyWith(fontWeight: FontWeight.w600, color: AppColors.surface),
+                  style: AppTypography.signInBody.copyWith(fontWeight: FontWeight.w700, color: AppColors.surface),
                 ),
-              ),
-            ],
+                Text(
+                  'See the app as a verified Pilar resident.',
+                  style: const TextStyle(fontFamily: AppTypography.sans, fontSize: AppTextSize.helper, fontWeight: FontWeight.w500)
+                      .copyWith(color: AppColors.slate300),
+                ),
+              ],
+            ),
           ),
-          const SizedBox(height: 2),
-          Text(
-            'See the app as a verified Pilar resident.',
-            textAlign: TextAlign.center,
-            style: const TextStyle(fontFamily: AppTypography.sans, fontSize: AppTextSize.helper, fontWeight: FontWeight.w500).copyWith(color: AppColors.slate300),
-          ),
+          const Icon(Icons.arrow_forward_rounded, size: 18, color: AppColors.gold300),
         ],
       ),
     );

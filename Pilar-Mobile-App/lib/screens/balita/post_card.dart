@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../utils/app_image.dart';
 import 'package:provider/provider.dart';
 import '../../models/announcement.dart';
 import '../../services/api_client.dart';
@@ -182,7 +183,7 @@ class PostMediaView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Image.network(
+    return appImage(
       imageUrl,
       fit: fit,
       width: double.infinity,

@@ -119,6 +119,13 @@ class AppColors {
   static const danger = rose600;
   static const info = brand500;
 
+  /// Tulong's module colour (owner, 2026-12-02): Pilar's Ricefield Green, in
+  /// place of the purple carried over from Esperanza. Dokyu keeps the blues.
+  /// Aliases of existing tokens, not new colours.
+  static const tulong = emerald700;
+  static const tulongBright = emerald500;
+  static const tulongSoft = emerald50;
+
   /// Fully transparent: a surface that lets the backdrop behind it show
   /// (the tab screens over RootShell's glass backdrop).
   static const clear = Color(0x00000000);

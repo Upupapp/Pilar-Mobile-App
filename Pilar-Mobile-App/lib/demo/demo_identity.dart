@@ -18,7 +18,22 @@ class DemoIdentity {
   static const fullName = 'Juan Santos Dela Cruz';
   static const email = 'juan.delacruz@example.com';
   static const mobile = '0917 000 0001';
-  static const birthdate = '1990-06-15';
+  /// Born in 1990, on today's date (owner, 2026-12-02): whenever the app is
+  /// shown it is his birthday, so the birthday pop-up and greeting appear.
+  /// (On a 29 February, 1988, the nearest leap year.)
+  static String get birthdate {
+    final now = DateTime.now();
+    final year = now.month == 2 && now.day == 29 ? 1988 : 1990;
+    String two(int v) => v.toString().padLeft(2, '0');
+    return '$year-${two(now.month)}-${two(now.day)}';
+  }
+
+  /// His approved profile photo (profile, Digital ID, avatars). AI-generated:
+  /// a synthetic face, not a real person (assets/images/demo/README.md).
+  static const photoUrl = 'asset:assets/images/demo/resident.jpg';
+
+  /// The birthday greeting's first name line.
+  static const birthdayTitle = 'Happy birthday, $firstName!';
   static const sex = 'Male';
   static const civilStatus = 'Married';
   static const occupation = 'Fisherman';

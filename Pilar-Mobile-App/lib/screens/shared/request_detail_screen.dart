@@ -362,7 +362,7 @@ class _RequestDetailScreenState extends State<RequestDetailScreen> {
 
   Color _accentFor(ServiceRequest request) => switch (request.category) {
     ServiceCategory.dokyu => AppColors.brand600,
-    ServiceCategory.tulong => AppColors.purple700,
+    ServiceCategory.tulong => AppColors.tulong,
     ServiceCategory.sakunaIncident => AppColors.rose600,
     // Neutral: an accent borrowed from another service would imply one.
     ServiceCategory.unknown => AppColors.slate600,

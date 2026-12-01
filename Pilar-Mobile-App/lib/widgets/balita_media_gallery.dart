@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../utils/app_image.dart';
 
 import '../models/balita_media.dart';
 import '../theme/app_colors.dart';
@@ -94,7 +95,7 @@ class BalitaMediaTile extends StatelessWidget {
             fit: StackFit.expand,
             children: [
               if (url != null)
-                Image.network(
+                appImage(
                   url,
                   fit: BoxFit.cover,
                   loadingBuilder: (context, child, progress) => progress == null

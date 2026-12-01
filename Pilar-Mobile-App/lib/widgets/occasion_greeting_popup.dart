@@ -1,6 +1,7 @@
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
+import '../utils/app_image.dart';
 import 'package:provider/provider.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -156,7 +157,7 @@ class OccasionGreetingPopup extends StatelessWidget {
                           constraints: BoxConstraints(maxHeight: size.height * 0.45),
                           child: ColoredBox(
                             color: AppColors.gold50,
-                            child: Image.network(
+                            child: appImage(
                               image,
                               fit: BoxFit.contain,
                               semanticLabel: greeting.imageAlt,

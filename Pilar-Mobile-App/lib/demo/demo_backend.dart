@@ -198,7 +198,12 @@ class DemoBackend {
     'identity_status': 'Verified',
     'access_level': 'Verified',
     'identity_locked': true,
-    'photo': null,
+    'photo': {
+      'url': DemoIdentity.photoUrl,
+      'latest': {'status': 'Approved'},
+      'can_change': true,
+      'change_months': 6,
+    },
     ..._profileEdits,
   };
 }

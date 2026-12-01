@@ -433,7 +433,7 @@ void main() {
             ChangeNotifierProvider(create: (_) => NotificationsService()),
           ],
           child: MaterialApp(
-            home: ServiceRequestWizardScreen(category: ServiceCategory.tulong, item: item, accent: AppColors.purple700),
+            home: ServiceRequestWizardScreen(category: ServiceCategory.tulong, item: item, accent: AppColors.tulong),
           ),
         ),
       );

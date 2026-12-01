@@ -109,7 +109,7 @@ void main() {
             category: ServiceCategory.tulong,
             title: 'Tulong',
             catalog: MockCatalog.assistanceTypes,
-            accent: AppColors.purple700,
+            accent: AppColors.tulong,
           ),
         ),
       );
@@ -167,7 +167,7 @@ void main() {
             category: ServiceCategory.tulong,
             title: 'Tulong',
             catalog: MockCatalog.assistanceTypes,
-            accent: AppColors.purple700,
+            accent: AppColors.tulong,
           ),
         ),
       );

@@ -190,7 +190,7 @@ Map<String, dynamic> _card() => {
   // The signed payload staff check at /verify-id/{payload}; the app only
   // draws it (test/support/wallet_fixture.dart's shape).
   'qr': 'PILID|${DemoIdentity.accountNo}|q7Xk2NwR9tLm4VbE8sJc',
-  'photo_url': null,
+  'photo_url': DemoIdentity.photoUrl,
 };
 
 // ---- Wallet: GET /citizen/wallet, PATCH /citizen/wallet/ids/{id},
@@ -1536,9 +1536,30 @@ DemoReply? _sakunaRoute(DemoRequest r) {
 const _welcomeId = 9001;
 bool _welcomeSeen = false;
 
+/// The resident's birthday greeting (it is always his birthday: see
+/// DemoIdentity.birthdate), first; the City's announcement after it.
+const _birthdayId = 9002;
+bool _birthdaySeen = false;
+
 DemoReply? _popupsRoute(DemoRequest r) {
   final s = r.segments;
   if (r.path == '/citizen/popups/active' && r.isGet) {
+    if (!_birthdaySeen) {
+      return const DemoReply({
+        'id': _birthdayId,
+        'title': DemoIdentity.birthdayTitle,
+        'message':
+            'Maligayang kaarawan mula sa Lungsod ng Pilar! May your year ahead be full of good health, safe '
+            'fishing and time with your family. Thank you for being part of our community.',
+        'type': 'birthday',
+        'type_label': {'en': 'Birthday', 'fil': 'Kaarawan'},
+        'image_url': null,
+        'birthday': true,
+        'dismissible': true,
+        'post_id': null,
+        'button': null,
+      });
+    }
     if (_welcomeSeen) return const DemoReply(null);
     return const DemoReply({
       'id': _welcomeId,
@@ -1557,7 +1578,9 @@ DemoReply? _popupsRoute(DemoRequest r) {
     });
   }
   if (s.length == 4 && (s[3] == 'seen' || s[3] == 'dismiss') && r.method == 'POST') {
-    if (int.tryParse(s[2]) == _welcomeId) _welcomeSeen = true;
+    final id = int.tryParse(s[2]);
+    if (id == _welcomeId) _welcomeSeen = true;
+    if (id == _birthdayId) _birthdaySeen = true;
     return const DemoReply(<String, Object>{});
   }
   return null;

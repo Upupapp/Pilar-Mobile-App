@@ -31,7 +31,7 @@ class TulongScreen extends StatelessWidget {
         title: 'Tulong',
         subtitle: tr('Submit and follow up assistance program requests.'),
         catalog: catalog,
-        accent: AppColors.purple700,
+        accent: AppColors.tulong,
         icon: Icons.volunteer_activism_outlined,
       ),
     );

@@ -1634,7 +1634,7 @@ class _CheckboxField extends StatelessWidget {
 }
 
 /// The form's module colours, shared with the field widgets below. Tulong is
-/// purple everywhere else in the app (its tab, cards, request list and
+/// green (AppColors.tulong) everywhere else in the app (its tab, cards, request list and
 /// confirmation), but this form drew its step bar, buttons, notes and links
 /// in Dokyu's blue. Dokyu keeps exactly the blues it had.
 class _WizardAccent extends InheritedWidget {
@@ -1645,12 +1645,12 @@ class _WizardAccent extends InheritedWidget {
   bool get _tulong => category == ServiceCategory.tulong;
 
   /// Null for Dokyu, so shared widgets fall back to their own brand blues.
-  Color? get strongOrNull => _tulong ? AppColors.purple700 : null;
-  Color get strong => _tulong ? AppColors.purple700 : AppColors.brand600;
-  Color get deep => _tulong ? AppColors.purple700 : AppColors.brand700;
-  Color get soft => _tulong ? AppColors.purple50 : AppColors.brand50;
-  Color get check => _tulong ? AppColors.purple700 : AppColors.brand500;
-  Color get chip => _tulong ? AppColors.purple50 : AppColors.brand100;
+  Color? get strongOrNull => _tulong ? AppColors.tulong : null;
+  Color get strong => _tulong ? AppColors.tulong : AppColors.brand600;
+  Color get deep => _tulong ? AppColors.tulong : AppColors.brand700;
+  Color get soft => _tulong ? AppColors.tulongSoft : AppColors.brand50;
+  Color get check => _tulong ? AppColors.tulong : AppColors.brand500;
+  Color get chip => _tulong ? AppColors.tulongSoft : AppColors.brand100;
 
   static _WizardAccent of(BuildContext context) =>
       context.dependOnInheritedWidgetOfExactType<_WizardAccent>() ??

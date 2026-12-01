@@ -638,14 +638,14 @@ class _ClayIconPainter extends CustomPainter {
           ..lineTo(0.20 * s, 0.20 * s)
           ..quadraticBezierTo(0.20 * s, 0.10 * s, 0.30 * s, 0.10 * s)
           ..close();
-        clay(canvas, page, const [AppColors.brand500, AppColors.navy800]);
+        clay(canvas, page, const [AppColors.brand300, AppColors.brand600]);
         final fold = Path()
           ..moveTo(0.60 * s, 0.10 * s)
           ..lineTo(0.60 * s, 0.26 * s)
           ..quadraticBezierTo(0.60 * s, 0.30 * s, 0.64 * s, 0.30 * s)
           ..lineTo(0.80 * s, 0.30 * s)
           ..close();
-        clay(canvas, fold, const [AppColors.brand200, AppColors.brand400], shadow: false);
+        clay(canvas, fold, const [AppColors.brand50, AppColors.brand200], shadow: false);
         final line = Paint()..color = AppColors.surface.withValues(alpha: 0.92);
         for (final (y, end) in [(0.46, 0.68), (0.59, 0.68), (0.72, 0.56)]) {
           canvas.drawRRect(RRect.fromRectAndRadius(r(0.32, y, end, y + 0.055), Radius.circular(0.03 * s)), line);
@@ -658,7 +658,7 @@ class _ClayIconPainter extends CustomPainter {
           ..cubicTo(0.54 * s, 0.17 * s, 0.70 * s, 0.11 * s, 0.82 * s, 0.26 * s)
           ..cubicTo(0.94 * s, 0.42 * s, 0.84 * s, 0.64 * s, 0.50 * s, 0.86 * s)
           ..close();
-        clay(canvas, heart, const [AppColors.purple500, AppColors.purple700]);
+        clay(canvas, heart, const [AppColors.emerald500, AppColors.emerald700]);
         sparkle(canvas, p(0.83, 0.16), 0.09 * s);
       case ClayGlyph.folder:
         final back = Path()
@@ -691,7 +691,7 @@ class _ClayIconPainter extends CustomPainter {
             ..quadraticBezierTo(0.60 * s, 0.70 * s, 0.73 * s, 0.50 * s)
             ..close(),
         );
-        clay(canvas, pin, const [AppColors.brand400, AppColors.navy800]);
+        clay(canvas, pin, const [AppColors.navy700, AppColors.navy950]);
         clay(canvas, Path()..addOval(Rect.fromCircle(center: p(0.5, 0.38), radius: 0.12 * s)), const [AppColors.gold300, AppColors.gold600], shadow: false);
       case ClayGlyph.megaphone:
         final arcs = Paint()

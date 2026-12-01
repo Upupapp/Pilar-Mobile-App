@@ -12,7 +12,7 @@ class OnboardingStepIndicator extends StatelessWidget {
   final List<String> stepLabels;
 
   /// The module's colour for the bar and the "Step n of m" label (Tulong's
-  /// purple); null keeps the standard blues.
+  /// green); null keeps the standard blues.
   final Color? accent;
 
   /// Drawn for a navy ground (the wizards' [NavyBand] header): light text,

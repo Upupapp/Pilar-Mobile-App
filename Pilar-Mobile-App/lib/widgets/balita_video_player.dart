@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../utils/app_image.dart';
 import 'package:video_player/video_player.dart';
 
 import '../l10n/tr.dart';
@@ -68,7 +69,7 @@ class _BalitaVideoPlayerState extends State<BalitaVideoPlayer> {
     return Stack(
       fit: StackFit.expand,
       children: [
-        if (poster != null) Image.network(poster, fit: BoxFit.contain, errorBuilder: (_, _, _) => const SizedBox.shrink()),
+        if (poster != null) appImage(poster, fit: BoxFit.contain, errorBuilder: (_, _, _) => const SizedBox.shrink()),
         Container(
           color: AppColors.mediaScrimStrong,
           alignment: Alignment.center,
@@ -128,7 +129,7 @@ class _BalitaVideoPlayerState extends State<BalitaVideoPlayer> {
       return Stack(
         fit: StackFit.expand,
         children: [
-          if (poster != null) Image.network(poster, fit: BoxFit.contain, errorBuilder: (_, _, _) => const SizedBox.shrink()),
+          if (poster != null) appImage(poster, fit: BoxFit.contain, errorBuilder: (_, _, _) => const SizedBox.shrink()),
           const Center(child: CircularProgressIndicator(color: AppColors.onMedia)),
         ],
       );

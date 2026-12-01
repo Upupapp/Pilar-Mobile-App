@@ -195,7 +195,7 @@ class _ResultCard extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.only(bottom: AppSpacing.md),
       child: AppCard(
-        onTap: () => openCatalogItem(context, category, item, dokyu ? AppColors.brand600 : AppColors.purple700),
+        onTap: () => openCatalogItem(context, category, item, dokyu ? AppColors.brand600 : AppColors.tulong),
         child: Row(
           children: [
             ClayTile(size: 56, radius: 18, child: ClayIcon(dokyu ? ClayGlyph.document : ClayGlyph.heart, size: 34)),

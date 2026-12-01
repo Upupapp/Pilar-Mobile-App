@@ -104,6 +104,7 @@ class _Event {
 const _medicalMission = 'evt-medical-dental-mission';
 const _treePlanting = 'evt-tree-planting';
 const _jobFair = 'evt-livelihood-job-fair';
+const _mayorsCup = 'evt-mayors-cup-finals';
 const _coastalDao = 'evt-coastal-cleanup-dao';
 const _fishTraining = 'evt-fish-processing-training';
 const _bloodletting = 'evt-bloodletting-drive';
@@ -245,7 +246,7 @@ final _eventList = <_Event>[
     end: [15, 0],
     venue: 'Rural Health Unit, Poblacion',
     category: 'Health',
-    image: 'assets/images/Event 1.png',
+    image: 'assets/images/demo/medical.jpg',
     balitaPostId: 103,
     description:
         'Free check-ups, blood pressure and blood sugar screening, tooth extraction and basic medicines for '
@@ -261,7 +262,7 @@ final _eventList = <_Event>[
     end: [9, 0],
     venue: 'Pilar Port, Poblacion',
     category: 'Community',
-    image: 'assets/images/Eventt 1.2.png',
+    image: 'assets/images/demo/cleanup.jpg',
     description:
         'Join the City DRRM Office and volunteers in clearing plastic and debris along the port and the '
         'shoreline. Gloves and sacks are provided; wear closed shoes and bring your own water bottle.',
@@ -276,20 +277,21 @@ final _eventList = <_Event>[
     end: [21, 0],
     venue: 'Pilar Town Plaza',
     category: 'Community',
-    image: 'assets/images/Event 1.3.png',
+    image: 'assets/images/demo/paskuhan.jpg',
     description:
         "The lighting of the City's Christmas tree, with performances by schools and barangays and food stalls "
         'by local vendors. Open to everyone; no registration needed.',
   ),
   const _Event(
-    key: 'evt-mayors-cup-finals',
+    key: _mayorsCup,
     title: "Mayor's Cup Basketball Finals",
     days: 18,
     start: [16, 0],
     end: [20, 0],
     venue: 'Pilar Sports Complex',
     category: 'Sports',
-    image: 'assets/images/Event 2.jpg',
+    image: 'assets/images/demo/basketball.jpg',
+    balitaPostId: 108,
     description:
         "The championship game of this year's inter-barangay basketball league, with the awarding of the "
         "season's winners after the final buzzer. Free admission.",
@@ -302,7 +304,7 @@ final _eventList = <_Event>[
     end: [17, 0],
     venue: 'Pilar City Hall Grounds',
     category: 'Livelihood',
-    image: 'assets/images/Event 3.png',
+    image: 'assets/images/demo/jobfair.jpg',
     balitaPostId: 107,
     description:
         'Employers, government agencies and the PESO meet job seekers in one place, with on-the-spot interviews '
@@ -530,6 +532,28 @@ String _codeFor(String key) {
 // GET|POST /citizen/announcements/{id}/comments        PostComment.fromApi
 // DELETE /citizen/announcements/{id}/comments/{cid}
 
+/// A sample photo bundled with the app (assets/images/demo/), served as an
+/// `asset:` URL (lib/utils/app_image.dart). AI-generated or owner-supplied
+/// stock with no identifiable person: see assets/images/demo/README.md.
+class _Photo {
+  const _Photo(this.file, this.width, this.height);
+
+  final String file;
+  final int width;
+  final int height;
+
+  String get url => 'asset:assets/images/demo/$file';
+}
+
+const _photoRain = _Photo('rain.jpg', 1200, 800);
+const _photoMedical = _Photo('medical.jpg', 1200, 800);
+const _photoJobFair = _Photo('jobfair.jpg', 1200, 800);
+const _photoRelief = _Photo('relief.jpg', 1200, 800);
+const _photoCleanup = _Photo('cleanup.jpg', 1200, 800);
+const _photoChristmas = _Photo('paskuhan.jpg', 1480, 634);
+const _photoBasketball = _Photo('basketball.jpg', 1200, 800);
+const _photoDokyu = _Photo('dokyu.jpg', 1200, 800);
+
 class _Post {
   _Post({
     required this.id,
@@ -541,11 +565,14 @@ class _Post {
     this.author = 'City Government of Pilar',
     this.barangay,
     this.eventKey,
+    this.photo,
     this.likedByMe = false,
     this.shares = 0,
     List<Map<String, dynamic>> comments = const [],
   }) : comments = [...comments];
 
+  /// The post's photo, one of [_photos], or null for a text-only post.
+  final _Photo? photo;
   final int id;
   final String title;
   final String body;
@@ -575,6 +602,7 @@ Map<String, dynamic> _comment(String author, String body, String at, {bool mine 
 final List<_Post> _posts = [
   _Post(
     id: 102,
+    photo: _photoRain,
     title: 'Rainfall advisory: light to moderate rains expected',
     author: 'City DRRM Office',
     category: 'Advisory',
@@ -592,6 +620,7 @@ final List<_Post> _posts = [
   ),
   _Post(
     id: 103,
+    photo: _photoMedical,
     title: 'Libreng Medical at Dental Mission',
     category: 'Health',
     eventKey: _medicalMission,
@@ -633,6 +662,7 @@ final List<_Post> _posts = [
   ),
   _Post(
     id: 101,
+    photo: _photoChristmas,
     title: 'City Hall office hours over the holidays',
     category: 'Public Service',
     publishedAt: DemoClock.iso(-3, hour: 10),
@@ -649,6 +679,7 @@ final List<_Post> _posts = [
   ),
   _Post(
     id: 107,
+    photo: _photoJobFair,
     title: 'Livelihood and Job Fair at City Hall',
     author: 'Public Employment Service Office',
     category: 'Livelihood',
@@ -703,6 +734,25 @@ final List<_Post> _posts = [
       ),
     ],
   ),
+  _Post(
+    id: 108,
+    title: "Mayor's Cup finals: Dao and Calongay face off",
+    author: 'City Sports Development Office',
+    category: 'Community',
+    eventKey: _mayorsCup,
+    photo: _photoBasketball,
+    publishedAt: DemoClock.iso(-2, hour: 21, minute: 40),
+    likes: 214,
+    shares: 38,
+    body:
+        "Barangay Dao beat Lumbang 78–71 in tonight's semifinal and will meet Calongay in the Mayor's Cup finals "
+        'at the Pilar Sports Complex on ${_md(18)}. Admission is free. Congratulations to every team and every '
+        'barangay that cheered them on this season.',
+    comments: [
+      _comment('Jun R.', 'Laban Dao! Kita-kits sa finals.', DemoClock.iso(-2, hour: 21, minute: 58)),
+      _comment('Carla D.', 'Ang galing ng mga bata ng Calongay. Good luck sa dalawang team!', DemoClock.iso(-1, hour: 7, minute: 12)),
+    ],
+  ),
   ..._pastPosts(),
 ];
 
@@ -730,6 +780,7 @@ List<_Post> _pastPosts() => [
   ),
   _Post(
     id: 99,
+    photo: _photoRelief,
     title: 'Relief packs reach 312 families after the floods',
     author: 'City DRRM Office',
     category: 'Public Service',
@@ -793,6 +844,7 @@ List<_Post> _pastPosts() => [
   ),
   _Post(
     id: 95,
+    photo: _photoCleanup,
     title: '1.2 tonnes of waste cleared from the Dao shoreline',
     author: 'City DRRM Office',
     category: 'Community',
@@ -954,8 +1006,11 @@ Map<String, dynamic> _postRow(_Post p) {
     'author': p.author,
     'barangay': p.barangay,
     'category': p.category,
-    'image_url': null,
-    'media': const <Object>[],
+    'image_url': p.photo?.url,
+    'media': [
+      if (p.photo case final photo?)
+        {'id': p.id * 10, 'kind': 'image', 'url': photo.url, 'width': photo.width, 'height': photo.height},
+    ],
     'event': e == null
         ? null
         : {
@@ -1042,7 +1097,7 @@ DemoReply? _balita(DemoRequest r) {
 
 DemoReply? _banners(DemoRequest r) {
   if (r.path != '/banners' || !r.isGet) return null;
-  return const DemoReply([
+  return DemoReply([
     {
       'id': 1,
       'title': 'Libreng Medical at Dental Mission',
@@ -1050,6 +1105,7 @@ DemoReply? _banners(DemoRequest r) {
       'cta_label': 'See events',
       'cta_route': 'citizen.events',
       'theme': 'from-emerald-600 to-teal-800',
+      'image_url': _photoMedical.url,
     },
     {
       'id': 2,
@@ -1057,15 +1113,17 @@ DemoReply? _banners(DemoRequest r) {
       'subtitle': 'Certificates and civil registry copies through Dokyu, tracked in the app.',
       'cta_label': 'Open Dokyu',
       'cta_route': 'citizen.document-requests',
-      'theme': 'from-purple-600 to-navy-900',
+      'theme': 'from-brand-600 to-navy-800',
+      'image_url': _photoDokyu.url,
     },
     {
       'id': 3,
-      'title': 'Balita from the City',
-      'subtitle': 'Advisories, programs and notices from the City of Pilar.',
-      'cta_label': 'Read Balita',
-      'cta_route': 'citizen.announcements',
+      'title': 'Paskuhan sa Pilar',
+      'subtitle': 'Christmas tree lighting at the Town Plaza, with performances and food stalls.',
+      'cta_label': 'See events',
+      'cta_route': 'citizen.events',
       'theme': 'from-gold-500 to-orange-700',
+      'image_url': _photoChristmas.url,
     },
   ]);
 }

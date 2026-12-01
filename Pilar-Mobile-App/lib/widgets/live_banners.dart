@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../utils/app_image.dart';
 
 import '../screens/home/root_shell.dart';
 import '../services/api_client.dart';
@@ -167,7 +168,7 @@ class _BannerCard extends StatelessWidget {
         fit: StackFit.expand,
         children: [
           if (image != null)
-            Image.network(
+            appImage(
               image,
               fit: BoxFit.cover,
               alignment: Alignment.center,

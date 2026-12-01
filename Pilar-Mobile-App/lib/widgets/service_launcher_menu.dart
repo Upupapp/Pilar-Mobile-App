@@ -11,7 +11,7 @@ import '../theme/app_spacing.dart';
 /// Tulong no longer have their own permanent nav slots (see root_shell.dart).
 enum ServiceLauncherTarget {
   dokyu(label: 'Dokyu', icon: Icons.description_rounded, glyph: ClayGlyph.document, accent: AppColors.brand500),
-  tulong(label: 'Tulong', icon: Icons.volunteer_activism_rounded, glyph: ClayGlyph.heart, accent: AppColors.purple500);
+  tulong(label: 'Tulong', icon: Icons.volunteer_activism_rounded, glyph: ClayGlyph.heart, accent: AppColors.tulongBright);
 
   const ServiceLauncherTarget({required this.label, required this.icon, required this.glyph, required this.accent});
 

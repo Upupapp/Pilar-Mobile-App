@@ -1,6 +1,7 @@
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
+import '../utils/app_image.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_spacing.dart';
 import '../theme/app_typography.dart';
@@ -229,7 +230,7 @@ class _BirthdayPopupState extends State<BirthdayPopup> with TickerProviderStateM
                                     constraints: BoxConstraints(maxHeight: size.height * 0.36),
                                     child: ClipRRect(
                                       borderRadius: BorderRadius.circular(AppRadius.md),
-                                      child: Image.network(
+                                      child: appImage(
                                         image,
                                         fit: BoxFit.contain,
                                         semanticLabel: widget.imageAlt ?? title,

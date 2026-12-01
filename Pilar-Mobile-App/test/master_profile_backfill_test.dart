@@ -60,7 +60,7 @@ Future<ResidentProfileService> _pumpSoloParentWizard(WidgetTester tester, {requi
         home: ServiceRequestWizardScreen(
           category: ServiceCategory.tulong,
           item: _soloParentItem,
-          accent: AppColors.purple700,
+          accent: AppColors.tulong,
         ),
       ),
     ),

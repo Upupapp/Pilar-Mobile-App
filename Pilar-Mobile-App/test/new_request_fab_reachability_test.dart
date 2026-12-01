@@ -57,7 +57,7 @@ RequestListScreen _tulongList() => RequestListScreen(
       title: 'Tulong',
       subtitle: 'Submit and follow up assistance program requests.',
       catalog: MockCatalog.assistanceTypes,
-      accent: AppColors.purple700,
+      accent: AppColors.tulong,
       icon: Icons.volunteer_activism_rounded,
     );
 

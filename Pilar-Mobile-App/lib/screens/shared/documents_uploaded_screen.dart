@@ -443,7 +443,7 @@ class _UploadCard extends StatelessWidget {
                     runSpacing: 4,
                     crossAxisAlignment: WrapCrossAlignment.center,
                     children: [
-                      _tag(document.isDokyu ? 'Dokyu' : 'Tulong', document.isDokyu ? AppColors.brand600 : AppColors.purple700),
+                      _tag(document.isDokyu ? 'Dokyu' : 'Tulong', document.isDokyu ? AppColors.brand600 : AppColors.tulong),
                       if (document.service != null) _tag(document.service!, AppColors.slate600),
                       _tag(document.ref, AppColors.slate600),
                       if (!document.current) _tag(tr('Replaced'), AppColors.slate500),
@@ -713,7 +713,7 @@ class _DocumentCardState extends State<_DocumentCard> {
                     runSpacing: 4,
                     crossAxisAlignment: WrapCrossAlignment.center,
                     children: [
-                      _tag(document.origin, _isDokyu ? AppColors.brand600 : AppColors.purple700),
+                      _tag(document.origin, _isDokyu ? AppColors.brand600 : AppColors.tulong),
                       if (document.serviceName != null) _tag(document.serviceName!, AppColors.slate600),
                       Text(
                         '${document.attachment.category.shortLabel} · ${DateFormat('MMM d, y').format(document.uploadedAt)}',

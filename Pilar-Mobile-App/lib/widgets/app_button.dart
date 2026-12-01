@@ -18,7 +18,7 @@ enum AppButtonSize { sm, md, lg }
 /// (2026-10-09).
 ///
 /// - [AppButtonVariant.primary] / [AppButtonVariant.gold]: gold with navy
-///   text, the main action. A module accent (Tulong's purple) overrides it.
+///   text, the main action. A module accent (Tulong's green) overrides it.
 /// - [AppButtonVariant.navy]: navy with white text, the strong secondary.
 /// - [AppButtonVariant.secondary]: the outline button — light, navy edge,
 ///   navy text (Back, Cancel, Upload).
@@ -35,7 +35,7 @@ class AppButton extends StatefulWidget {
   final bool fullWidth;
 
   /// Overrides the primary fill for a module with its own colour (Tulong's
-  /// purple). Null keeps the standard gold. Must carry white text at AA,
+  /// green). Null keeps the standard gold. Must carry white text at AA,
   /// which every module accent does.
   final Color? accent;
 

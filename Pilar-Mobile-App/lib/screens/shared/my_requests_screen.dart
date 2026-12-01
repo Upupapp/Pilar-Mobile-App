@@ -161,7 +161,7 @@ class _MyRequestCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final categoryColor = switch (request.category) {
       ServiceCategory.dokyu => AppColors.brand600,
-      ServiceCategory.tulong => AppColors.purple700,
+      ServiceCategory.tulong => AppColors.tulong,
       ServiceCategory.sakunaIncident => AppColors.rose600,
       ServiceCategory.unknown => AppColors.slate600,
     };

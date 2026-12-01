@@ -1,7 +1,7 @@
-// Tulong is purple everywhere in the app (its tab, cards, request list and
+// Tulong is green (AppColors.tulong) everywhere in the app (its tab, cards, request list and
 // confirmation), but its request form drew the step bar, the Continue /
 // Submit button, the prefill note and the edit links in Dokyu's blue. The
-// form now takes Tulong's purple; Dokyu keeps exactly the blues it had.
+// form now takes Tulong's green; Dokyu keeps exactly the blues it had.
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:provider/provider.dart';
@@ -39,7 +39,7 @@ Future<void> _pumpWizard(WidgetTester tester, ServiceCategory category) async {
         home: ServiceRequestWizardScreen(
           category: category,
           item: item,
-          accent: category == ServiceCategory.tulong ? AppColors.purple700 : AppColors.brand600,
+          accent: category == ServiceCategory.tulong ? AppColors.tulong : AppColors.brand600,
         ),
       ),
     ),
@@ -50,10 +50,10 @@ Future<void> _pumpWizard(WidgetTester tester, ServiceCategory category) async {
 AppButton _continue(WidgetTester tester) => tester.widget<AppButton>(find.widgetWithText(AppButton, 'Continue'));
 
 void main() {
-  testWidgets('the Tulong form is Tulong purple', (tester) async {
+  testWidgets('the Tulong form is Tulong green', (tester) async {
     await _pumpWizard(tester, ServiceCategory.tulong);
-    expect(tester.widget<OnboardingStepIndicator>(find.byType(OnboardingStepIndicator)).accent, AppColors.purple700);
-    expect(_continue(tester).accent, AppColors.purple700);
+    expect(tester.widget<OnboardingStepIndicator>(find.byType(OnboardingStepIndicator)).accent, AppColors.tulong);
+    expect(_continue(tester).accent, AppColors.tulong);
   });
 
   testWidgets('the Dokyu form keeps its blues', (tester) async {

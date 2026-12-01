@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'package:flutter/widgets.dart';
+import 'app_image.dart';
 import '../models/citizen_account.dart';
 import '../models/resident_profile.dart';
 
@@ -63,7 +64,7 @@ ImageProvider? demoProfileImageFor(CitizenAccount? account) {
 ImageProvider? profileImageFor(CitizenAccount? account, Individual? personal, {String? approvedUrl}) {
   if (account == null) return null;
   if (approvedUrl != null && approvedUrl.isNotEmpty) {
-    return ResizeImage.resizeIfNeeded(_avatarDecodeWidth, null, NetworkImage(approvedUrl));
+    return ResizeImage.resizeIfNeeded(_avatarDecodeWidth, null, appImageProvider(approvedUrl));
   }
   final b64 = personal?.photoBytesBase64;
   if (b64 != null && b64.isNotEmpty) {

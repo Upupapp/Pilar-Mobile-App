@@ -52,6 +52,14 @@ to claim: the birth certificate copy; Released: the Certificate of Indigency (an
 Financial Assistance); a document flagged: the Barangay Certification; Rejected: the Real
 Property Tax Clearance.
 
+Juan's birthdate is always today (`DemoIdentity.birthdate`), so every time the app is shown
+the birthday greeting opens first after sign-in, then the City's welcome greeting.
+
+The banners, seven Balita posts, the events and Juan's profile and Digital ID carry photos,
+bundled in `assets/images/demo/` and sent as `asset:` URLs (`utils/app_image.dart`). Their
+sources are listed in that folder's README: AI-generated, or an owner-supplied photo with
+no people in it.
+
 In a build with a real backend, a gold **DEMO** ribbon shows in the corner of every screen
 while the demo is on (`main.dart`); a demo build (no `API_BASE_URL`) shows none. Every
 screen, public ones included, shows demo data. Writes (a new request, a comment, a read

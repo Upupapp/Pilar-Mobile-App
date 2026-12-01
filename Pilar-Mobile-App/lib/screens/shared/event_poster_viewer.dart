@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../utils/app_image.dart';
 import '../../models/announcement.dart';
 import '../../widgets/image_viewer_scaffold.dart';
 
@@ -21,7 +22,7 @@ class EventPosterViewer extends StatelessWidget {
   @override
   Widget build(BuildContext context) => ImageViewerScaffold(
     title: event.title,
-    image: event.imagePath != null ? AssetImage(event.imagePath!) : NetworkImage(event.imageUrl!),
+    image: event.imagePath != null ? AssetImage(event.imagePath!) : appImageProvider(event.imageUrl!),
     semanticLabel: 'Poster for ${event.title}',
   );
 }

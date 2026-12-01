@@ -141,6 +141,13 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
       final account = context.read<CitizenSessionService>().account;
       final wentOn = await OccasionGreetingPopup.showIfAny(context, account);
       if (!mounted || wentOn) return;
+      // A demo build shows the welcome poster at every launch and sign-in
+      // (owner, 2026-12-02): it is part of what a demonstration shows, and
+      // once per phone meant it was gone after the first run.
+      if (demoBuild) {
+        HomeWelcomeBanner.show(context);
+        return;
+      }
       BannerMemory.showOnce(HomeWelcomeBanner.assetPath, () {
         if (mounted) HomeWelcomeBanner.show(context);
       });

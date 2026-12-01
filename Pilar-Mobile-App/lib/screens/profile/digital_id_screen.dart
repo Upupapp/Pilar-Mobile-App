@@ -2,6 +2,7 @@ import 'dart:math' as math;
 import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
+import '../../utils/app_image.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:intl/intl.dart';
 import 'package:qr_flutter/qr_flutter.dart';
@@ -615,7 +616,7 @@ class _CardPhoto extends StatelessWidget {
     if (url == null) return placeholder;
     return ClipRRect(
       borderRadius: BorderRadius.circular(10),
-      child: Image.network(
+      child: appImage(
         url!,
         width: w,
         height: h,
@@ -1137,7 +1138,7 @@ class _FrontPhoto extends StatelessWidget {
     if (url == null) return placeholder;
     return ClipRRect(
       borderRadius: BorderRadius.circular(8),
-      child: Image.network(
+      child: appImage(
         url!,
         width: 62,
         height: 74,
@@ -2449,7 +2450,7 @@ class _RetryingImageState extends State<_RetryingImage> {
   @override
   Widget build(BuildContext context) {
     final crop = widget.crop;
-    return Image.network(
+    return appImage(
       widget.url,
       key: ValueKey(_attempt),
       fit: crop == null ? widget.fit : BoxFit.fill,
@@ -2563,7 +2564,7 @@ class _WalletIdDetailScreenState extends State<_WalletIdDetailScreen> {
         fullscreenDialog: true,
         builder: (_) => ImageViewerScaffold(
           title: '${_doc.name} — $side',
-          image: NetworkImage(url),
+          image: appImageProvider(url),
           semanticLabel: '${_doc.name}, ${side.toLowerCase()} side',
         ),
       ),

@@ -27,7 +27,7 @@ class RequirementUploader extends StatelessWidget {
   final Attachment? attachment;
 
   /// The calling module's own identity color (Pilar blue for Dokyu,
-  /// purple for Tulong) — used for the upload prompt and the "Replace"
+  /// green for Tulong) — used for the upload prompt and the "Replace"
   /// action, so both modules share this widget's structure/behavior
   /// without becoming visually identical. Status colors (emerald for an
   /// existing-document offer, rose for Remove) stay fixed regardless of

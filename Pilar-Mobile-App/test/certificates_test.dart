@@ -371,7 +371,7 @@ void main() {
             title: 'Tulong',
             subtitle: 's',
             catalog: [],
-            accent: AppColors.purple700,
+            accent: AppColors.tulong,
             icon: Icons.volunteer_activism_outlined,
             pushed: true,
           ),

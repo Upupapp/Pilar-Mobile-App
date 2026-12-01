@@ -1,6 +1,7 @@
 import '../utils/barangay_name.dart';
 import 'package:flutter/material.dart';
 import '../utils/app_image.dart';
+import 'package:intl/intl.dart';
 import '../models/announcement.dart';
 import '../screens/events/event_detail_screen.dart';
 import '../theme/app_colors.dart';
@@ -42,7 +43,29 @@ class EventCard extends StatelessWidget {
             child: GlassSurface.glass(
               radius: AppRadius.xl,
               padding: const EdgeInsets.all(AppSpacing.md),
-              child: Column(
+              // Home's preview leads with the day and month (2026-12
+              // refresh), so upcoming dates read at a glance.
+              child: compact && event.startsAt != null
+                  ? Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        EventDateBlock(at: event.startsAt!),
+                        const SizedBox(width: AppSpacing.md),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.stretch,
+                            children: [
+                              Padding(
+                                padding: const EdgeInsets.fromLTRB(2, 0, 2, AppSpacing.sm),
+                                child: EventTitleRow(event: event),
+                              ),
+                              EventMeta(event: event),
+                            ],
+                          ),
+                        ),
+                      ],
+                    )
+                  : Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   if (!compact) EventPoster(event: event),
@@ -61,6 +84,46 @@ class EventCard extends StatelessWidget {
             ),
           ),
         ),
+      ),
+    );
+  }
+}
+
+/// The day and month on a gold-tinted tile, at the head of Home's compact
+/// event card.
+class EventDateBlock extends StatelessWidget {
+  const EventDateBlock({super.key, required this.at});
+
+  final DateTime at;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: 52,
+      padding: const EdgeInsets.symmetric(vertical: AppSpacing.sm),
+      decoration: BoxDecoration(
+        color: AppColors.gold50,
+        borderRadius: BorderRadius.circular(AppRadius.md),
+        border: Border.all(color: AppColors.gold100),
+      ),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          FittedBox(
+            fit: BoxFit.scaleDown,
+            child: Text(
+              DateFormat('MMM').format(at).toUpperCase(),
+              style: const TextStyle(fontSize: AppTextSize.fine, fontWeight: FontWeight.w700, color: AppColors.gold700, letterSpacing: 0.4),
+            ),
+          ),
+          FittedBox(
+            fit: BoxFit.scaleDown,
+            child: Text(
+              DateFormat('dd').format(at),
+              style: const TextStyle(fontSize: AppTextSize.section, fontWeight: FontWeight.w700, color: AppColors.textPrimary, height: 1.15),
+            ),
+          ),
+        ],
       ),
     );
   }

@@ -6,6 +6,7 @@ import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
 import '../../models/announcement.dart';
 import '../../models/citizen_account.dart';
+import '../../models/request_milestones.dart';
 import '../../models/service_request.dart';
 import '../../services/api_client.dart';
 import '../../services/balita_service.dart';
@@ -24,7 +25,6 @@ import '../../utils/demo_resident_photo.dart';
 import '../../widgets/app_button.dart';
 import '../../widgets/app_card.dart';
 import '../../widgets/app_dialogs.dart';
-import '../../widgets/empty_state.dart';
 import '../../widgets/pilar_art.dart';
 import '../../widgets/event_card.dart';
 import '../../utils/banner_memory.dart';
@@ -35,7 +35,6 @@ import '../../widgets/live_refresh.dart';
 import '../../widgets/sakuna_alerts_ui.dart';
 import '../../widgets/resident_profile_status_card.dart';
 import '../../widgets/section_header.dart';
-import '../../widgets/stat_tile.dart';
 import '../../widgets/service_launcher_menu.dart';
 import '../../widgets/status_chip.dart';
 import '../auth/login_screen.dart';
@@ -319,64 +318,35 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                       ),
                       const SizedBox(height: AppSpacing.sectionGap),
                       SectionHeader(title: tr('Overview')),
-                      // Content-sized rows, not GridView.count's fixed aspect
-                      // ratio, which overflowed at large text sizes ("BOTTOM
-                      // OVERFLOWED BY 19 PIXELS"); IntrinsicHeight keeps both
-                      // tiles in a row the same height.
-                      IntrinsicHeight(
-                        child: Row(
-                          crossAxisAlignment: CrossAxisAlignment.stretch,
-                          children: [
-                            Expanded(
-                              child: StatTile(
-                                label: tr('Dokyu Requests'),
-                                value: '${requests.byCategory(ServiceCategory.dokyu).length}',
-                                icon: Icons.description_outlined,
-                                color: StatTileColor.azure,
-                                onTap: () => RootShell.openService(context, ServiceLauncherTarget.dokyu),
-                              ),
-                            ),
-                            const SizedBox(width: AppSpacing.md),
-                            Expanded(
-                              child: StatTile(
-                                label: tr('Tulong Requests'),
-                                value: '${requests.byCategory(ServiceCategory.tulong).length}',
-                                icon: Icons.volunteer_activism_outlined,
-                                color: StatTileColor.indigo,
-                                onTap: () => RootShell.openService(context, ServiceLauncherTarget.tulong),
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                      const SizedBox(height: AppSpacing.md),
-                      IntrinsicHeight(
-                        child: Row(
-                          crossAxisAlignment: CrossAxisAlignment.stretch,
-                          children: [
-                            Expanded(
-                              child: StatTile(
-                                label: tr('Active Requests'),
-                                value: '${activeRequests.length}',
-                                icon: Icons.hourglass_top_outlined,
-                                color: StatTileColor.amber,
-                              ),
-                            ),
-                            const SizedBox(width: AppSpacing.md),
-                            Expanded(
-                              child: StatTile(
-                                // "Account Details", not "Profile Complete": the
-                                // server's profile_completeness, the same figure
-                                // as the Resident Profile card above and the
-                                // website (one rule since 20 Nov).
-                                label: tr('Account Details'),
-                                value: '${account.profileCompleteness}%',
-                                icon: Icons.badge_outlined,
-                                color: StatTileColor.gold,
-                              ),
-                            ),
-                          ],
-                        ),
+                      // One glass strip of four figures (2026-12 refresh),
+                      // in place of four large gradient tiles; the same
+                      // figures, labels and taps.
+                      _OverviewStrip(
+                        figures: [
+                          _OverviewFigure(
+                            label: tr('Dokyu Requests'),
+                            value: '${requests.byCategory(ServiceCategory.dokyu).length}',
+                            onTap: () => RootShell.openService(context, ServiceLauncherTarget.dokyu),
+                          ),
+                          _OverviewFigure(
+                            label: tr('Tulong Requests'),
+                            value: '${requests.byCategory(ServiceCategory.tulong).length}',
+                            onTap: () => RootShell.openService(context, ServiceLauncherTarget.tulong),
+                          ),
+                          _OverviewFigure(
+                            label: tr('Active Requests'),
+                            value: '${activeRequests.length}',
+                          ),
+                          _OverviewFigure(
+                            // "Account Details", not "Profile Complete": the
+                            // server's profile_completeness, the same figure
+                            // as the Resident Profile card above and the
+                            // website (one rule since 20 Nov).
+                            label: tr('Account Details'),
+                            value: '${account.profileCompleteness}%',
+                            progress: account.profileCompleteness / 100,
+                          ),
+                        ],
                       ),
                       const SizedBox(height: AppSpacing.xxl),
                       SectionHeader(
@@ -388,17 +358,12 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                         onAction: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const MyRequestsScreen())),
                       ),
                       if (activeRequests.isEmpty)
-                        // The same 12 below it as below a request tile.
-                        Padding(
-                          padding: const EdgeInsets.only(bottom: AppSpacing.itemGap),
-                          child: AppCard(
-                            child: EmptyState(
-                              icon: Icons.inbox_outlined,
-                              title: tr('No active requests'),
-                              description: tr('Start a Dokyu or Tulong request and track it here.'),
-                              padding: const EdgeInsets.symmetric(vertical: AppSpacing.xxl, horizontal: AppSpacing.xl),
-                            ),
-                          ),
+                        // The same 12 below it as below a request tile. One
+                        // short row with a way to start (2026-12 refresh),
+                        // not a tall card.
+                        const Padding(
+                          padding: EdgeInsets.only(bottom: AppSpacing.itemGap),
+                          child: _NoActiveRequests(),
                         )
                       else
                         ...activeRequests.take(3).map((r) => _RequestPreviewTile(request: r)),
@@ -469,14 +434,34 @@ class _Hero extends StatelessWidget {
   /// How far the shortcuts panel rides up over the hero.
   static const double overlap = 64;
 
+  /// The city seal, as the opening animation shows it.
+  static const _sealAsset = 'assets/images/Logo/pilar-seal.png';
+
   @override
   Widget build(BuildContext context) {
     final top = MediaQuery.paddingOf(context).top;
     return Stack(
       children: [
         const Positioned.fill(child: CustomPaint(painter: _HeroWavePainter())),
+        // The seal, faint in the corner (2026-12 refresh): Home picks up
+        // where the opening animation ends, on the seal over the navy sea.
+        Positioned(
+          top: top + AppSpacing.xxl,
+          right: -34,
+          child: IgnorePointer(
+            child: Opacity(
+              opacity: 0.09,
+              child: Image.asset(
+                _sealAsset,
+                width: 190,
+                excludeFromSemantics: true,
+                errorBuilder: (context, error, stackTrace) => const SizedBox.shrink(),
+              ),
+            ),
+          ),
+        ),
         Padding(
-          padding: EdgeInsets.fromLTRB(AppSpacing.lg, top + AppSpacing.sm, AppSpacing.lg, overlap + AppSpacing.xxxl),
+          padding: EdgeInsets.fromLTRB(AppSpacing.lg, top + AppSpacing.sm, AppSpacing.lg, overlap + AppSpacing.xxl),
           child: account != null ? _signedInContent(context, account!) : _guestContent(context),
         ),
       ],
@@ -565,14 +550,16 @@ class _Hero extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    'Magandang araw, ${account.firstName} 👋',
+                    'Magandang araw, ${account.firstName}',
                     // Wraps, never truncates: on a 390pt phone one line cut
                     // the greeting at "Magandang araw,…" and the name, the
-                    // whole point of it, never showed.
+                    // whole point of it, never showed. Lora, the opening's
+                    // display face, since the 2026-12 refresh.
                     style: const TextStyle(
+                      fontFamily: AppTypography.display,
                       color: AppColors.surface,
                       fontSize: AppTextSize.section,
-                      fontWeight: FontWeight.w700,
+                      fontWeight: FontWeight.w600,
                       height: 1.2,
                     ),
                   ),
@@ -654,77 +641,95 @@ class _Hero extends StatelessWidget {
   }
 }
 
-/// The hero's ground: navy gradient with a wave for its lower edge, a
-/// lighter swell inside it, a gold trim along the wave and a warm glow.
+/// The hero's ground (2026-12 refresh): the sea the opening animation ends
+/// on. A navy body lit softly from below, two calm wave layers in Pilar Blue
+/// along its lower edge, and a hairline of gold on the last one (gold used
+/// sparingly, as the brand asks).
 class _HeroWavePainter extends CustomPainter {
   const _HeroWavePainter();
 
   @override
   void paint(Canvas canvas, Size size) {
     final w = size.width, h = size.height;
-    Path wave(double lift) => Path()
+
+    // The lower edge: a long, low swell.
+    final body = Path()
       ..moveTo(0, 0)
       ..lineTo(w, 0)
-      ..lineTo(w, h - 70 - lift)
-      ..cubicTo(w * 0.72, h - 10 - lift, w * 0.35, h - 110 - lift, 0, h - 30 - lift)
+      ..lineTo(w, h - 40)
+      ..cubicTo(w * 0.83, h - 22, w * 0.69, h - 54, w * 0.5, h - 38)
+      ..cubicTo(w * 0.31, h - 22, w * 0.17, h - 14, 0, h - 34)
       ..close();
 
-    final body = wave(0);
     canvas.drawPath(
       body.shift(const Offset(0, 8)),
       Paint()
-        ..color = AppColors.navy900.withValues(alpha: 0.25)
+        ..color = AppColors.navy900.withValues(alpha: 0.22)
         ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 14),
     );
     canvas.drawPath(
       body,
       Paint()
         ..shader = const LinearGradient(
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-          colors: [AppColors.navy950, AppColors.navy800, AppColors.brand800],
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          colors: [AppColors.navy950, AppColors.navy900, AppColors.navy800],
+          stops: [0, 0.7, 1],
         ).createShader(Offset.zero & size),
     );
+
     canvas.save();
     canvas.clipPath(body);
-    // A lighter swell, the second wave in the design.
+    // Light from below, as off the water's surface.
+    final glow = Rect.fromCircle(center: Offset(w / 2, h), radius: w * 0.75);
+    canvas.drawCircle(
+      glow.center,
+      glow.width / 2,
+      Paint()..shader = RadialGradient(colors: [AppColors.brand400.withValues(alpha: 0.35), AppColors.brand400.withValues(alpha: 0)]).createShader(glow),
+    );
+    // The upper wave layer, translucent Pilar Blue brightening to the right.
     canvas.drawPath(
       Path()
-        ..moveTo(0, h * 0.55)
-        ..cubicTo(w * 0.35, h * 0.35, w * 0.65, h * 0.85, w, h * 0.50)
+        ..moveTo(0, h - 76)
+        ..cubicTo(w * 0.17, h - 94, w * 0.31, h - 64, w * 0.5, h - 80)
+        ..cubicTo(w * 0.69, h - 96, w * 0.83, h - 104, w, h - 86)
         ..lineTo(w, h)
         ..lineTo(0, h)
         ..close(),
-      Paint()..color = AppColors.brand600.withValues(alpha: 0.22),
+      Paint()
+        ..shader = LinearGradient(
+          colors: [
+            AppColors.brand400.withValues(alpha: 0.15),
+            AppColors.brand300.withValues(alpha: 0.35),
+            AppColors.brand50.withValues(alpha: 0.25),
+          ],
+          stops: const [0, 0.6, 1],
+        ).createShader(Offset.zero & size),
     );
-    // A cool highlight in the corner (gold over navy reads olive).
-    final g = Rect.fromCircle(center: Offset(w * 0.95, h * 0.02), radius: w * 0.55);
-    canvas.drawCircle(
-      g.center,
-      g.width / 2,
-      Paint()..shader = RadialGradient(colors: [AppColors.brand400.withValues(alpha: 0.38), AppColors.brand400.withValues(alpha: 0)]).createShader(g),
+    // A thin crest of light between the two layers.
+    canvas.drawPath(
+      Path()
+        ..moveTo(0, h - 54)
+        ..cubicTo(w * 0.19, h - 68, w * 0.33, h - 44, w * 0.53, h - 58)
+        ..cubicTo(w * 0.72, h - 72, w * 0.86, h - 66, w, h - 62),
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 1
+        ..color = AppColors.brand50.withValues(alpha: 0.35),
     );
     canvas.restore();
 
-    // Gold trim riding the wave.
-    final trim = Path()
-      ..moveTo(0, h - 30)
-      ..cubicTo(w * 0.35, h - 110, w * 0.72, h - 10, w, h - 70);
+    // The gold hairline riding the lower edge.
     canvas.drawPath(
-      trim,
+      Path()
+        ..moveTo(0, h - 34)
+        ..cubicTo(w * 0.17, h - 14, w * 0.31, h - 22, w * 0.5, h - 38)
+        ..cubicTo(w * 0.69, h - 54, w * 0.83, h - 22, w, h - 40),
       Paint()
         ..style = PaintingStyle.stroke
-        ..strokeWidth = 10
-        ..color = AppColors.gold400.withValues(alpha: 0.35)
-        ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 6),
-    );
-    canvas.drawPath(
-      trim,
-      Paint()
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = 3.5
+        ..strokeWidth = 1.4
         ..strokeCap = StrokeCap.round
-        ..shader = const LinearGradient(colors: [AppColors.gold300, AppColors.gold500]).createShader(Offset.zero & size),
+        ..color = AppColors.gold400.withValues(alpha: 0.9),
     );
   }
 
@@ -1085,24 +1090,214 @@ class _UpdateTile extends StatelessWidget {
   }
 }
 
+/// Home's Overview (2026-12 refresh): the four figures on one glass strip,
+/// with hairlines between them. Four across where they fit; two by two on a
+/// narrow phone or at a large text size, so a figure never overflows.
+class _OverviewStrip extends StatelessWidget {
+  final List<_OverviewFigure> figures;
+  const _OverviewStrip({required this.figures});
+
+  /// The narrowest a figure's column may be at 1x text.
+  static const double _minColumn = 76;
+
+  @override
+  Widget build(BuildContext context) {
+    final scale = MediaQuery.textScalerOf(context).scale(1);
+    return GlassSurface.glass(
+      radius: 24,
+      padding: const EdgeInsets.symmetric(horizontal: AppSpacing.xs, vertical: AppSpacing.md),
+      child: LayoutBuilder(
+        builder: (context, constraints) {
+          final perRow = constraints.maxWidth / figures.length >= _minColumn * scale ? figures.length : 2;
+          final rows = <List<_OverviewFigure>>[
+            for (var i = 0; i < figures.length; i += perRow) figures.sublist(i, i + perRow > figures.length ? figures.length : i + perRow),
+          ];
+          return Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              for (var r = 0; r < rows.length; r++) ...[
+                if (r > 0)
+                  Padding(
+                    padding: const EdgeInsets.symmetric(vertical: AppSpacing.sm, horizontal: AppSpacing.md),
+                    child: Container(height: 1, color: AppColors.slate200),
+                  ),
+                IntrinsicHeight(
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      for (var i = 0; i < rows[r].length; i++) ...[
+                        if (i > 0) Container(width: 1, color: AppColors.slate200),
+                        Expanded(child: rows[r][i]),
+                      ],
+                    ],
+                  ),
+                ),
+              ],
+            ],
+          );
+        },
+      ),
+    );
+  }
+}
+
+class _OverviewFigure extends StatelessWidget {
+  final String label;
+  final String value;
+  final VoidCallback? onTap;
+
+  /// 0-1: a thin gold bar under the figure (Account Details).
+  final double? progress;
+
+  const _OverviewFigure({required this.label, required this.value, this.onTap, this.progress});
+
+  @override
+  Widget build(BuildContext context) {
+    final content = Padding(
+      padding: const EdgeInsets.symmetric(horizontal: AppSpacing.xs, vertical: AppSpacing.xs),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          FittedBox(
+            fit: BoxFit.scaleDown,
+            child: Text(
+              value,
+              style: const TextStyle(
+                fontSize: AppTextSize.section,
+                fontWeight: FontWeight.w700,
+                color: AppColors.textPrimary,
+                height: 1.1,
+                fontFeatures: [ui.FontFeature.tabularFigures()],
+              ),
+            ),
+          ),
+          const SizedBox(height: 2),
+          Text(
+            label,
+            textAlign: TextAlign.center,
+            style: const TextStyle(fontSize: AppTextSize.fine, fontWeight: FontWeight.w600, color: AppColors.slate600, height: 1.25),
+          ),
+          if (progress != null) ...[
+            const SizedBox(height: AppSpacing.xs),
+            ClipRRect(
+              borderRadius: BorderRadius.circular(AppRadius.full),
+              child: SizedBox(
+                width: 44,
+                height: 4,
+                child: ColoredBox(
+                  color: AppColors.slate100,
+                  child: Align(
+                    alignment: Alignment.centerLeft,
+                    child: FractionallySizedBox(
+                      widthFactor: progress!.clamp(0.0, 1.0).toDouble(),
+                      heightFactor: 1,
+                      child: const ColoredBox(color: AppColors.gold500),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ],
+        ],
+      ),
+    );
+    return Semantics(
+      button: onTap != null,
+      label: '$value $label',
+      excludeSemantics: true,
+      child: onTap == null
+          ? content
+          : InkWell(onTap: onTap, borderRadius: BorderRadius.circular(AppRadius.md), child: content),
+    );
+  }
+}
+
+/// Active Requests with none active: one short row and a way to start,
+/// through the same Dokyu / Tulong choice as the navbar's "+".
+class _NoActiveRequests extends StatelessWidget {
+  const _NoActiveRequests();
+
+  @override
+  Widget build(BuildContext context) {
+    return AppCard(
+      padding: const EdgeInsets.all(AppSpacing.md),
+      child: Row(
+        children: [
+          const ClayTile(size: 44, radius: 14, child: ClayIcon(ClayGlyph.box, size: 28)),
+          const SizedBox(width: AppSpacing.md),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  tr('No active requests'),
+                  style: const TextStyle(fontSize: AppTextSize.body, fontWeight: FontWeight.w700, color: AppColors.textPrimary),
+                ),
+                const SizedBox(height: 2),
+                Text(
+                  tr('Start a Dokyu or Tulong request and track it here.'),
+                  style: const TextStyle(fontSize: AppTextSize.label, color: AppColors.textMuted, height: 1.3),
+                ),
+                const SizedBox(height: AppSpacing.sm),
+                AppButton(
+                  label: tr('Start a request'),
+                  size: AppButtonSize.sm,
+                  onPressed: () => ServiceLauncherMenu.show(
+                    context,
+                    onSelect: (target) => RootShell.openService(context, target),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// One active request: its service's icon, the name and reference, how far
+/// along it is, and its status.
 class _RequestPreviewTile extends StatelessWidget {
   final ServiceRequest request;
   const _RequestPreviewTile({required this.request});
 
+  /// The steps reached, of the request's forward sequence (the same
+  /// sequence and reading as its tracking timeline); 0 when unknown.
+  (int, int) _progress() {
+    final isTulong = request.category == ServiceCategory.tulong;
+    final sequence = isTulong ? TulongStatus.mainSequence : RequestMilestones.sequence;
+    var at = sequence.indexOf(isTulong ? TulongStatus.stepFor(request.status) : request.status);
+    if (at < 0) {
+      for (final e in request.statusHistory) {
+        final i = sequence.indexOf(e.status);
+        if (i > at) at = i;
+      }
+    }
+    return (at + 1, sequence.length);
+  }
+
   @override
   Widget build(BuildContext context) {
+    final isDokyu = request.category == ServiceCategory.dokyu;
+    final (done, total) = _progress();
     return Padding(
       padding: const EdgeInsets.only(bottom: AppSpacing.itemGap),
       child: AppCard(
         padding: const EdgeInsets.all(AppSpacing.md),
         onTap: () {
-          final target = request.category == ServiceCategory.dokyu
-              ? ServiceLauncherTarget.dokyu
-              : ServiceLauncherTarget.tulong;
+          final target = isDokyu ? ServiceLauncherTarget.dokyu : ServiceLauncherTarget.tulong;
           RootShell.openService(context, target);
         },
         child: Row(
           children: [
+            ClayTile(
+              size: 40,
+              radius: 12,
+              warm: !isDokyu,
+              child: ClayIcon(isDokyu ? ClayGlyph.document : ClayGlyph.heart, size: 26),
+            ),
+            const SizedBox(width: AppSpacing.md),
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -1115,9 +1310,31 @@ class _RequestPreviewTile extends StatelessWidget {
                   ),
                   const SizedBox(height: AppSpacing.xs),
                   Text(request.referenceNumber, style: const TextStyle(fontSize: AppTextSize.fine, color: AppColors.textMuted)),
+                  if (total > 0) ...[
+                    const SizedBox(height: AppSpacing.xs + 2),
+                    ExcludeSemantics(
+                      child: Row(
+                        children: [
+                          for (var i = 0; i < total; i++) ...[
+                            if (i > 0) const SizedBox(width: 3),
+                            Expanded(
+                              child: Container(
+                                height: 4,
+                                decoration: BoxDecoration(
+                                  color: i < done ? AppColors.brand400 : AppColors.slate200,
+                                  borderRadius: BorderRadius.circular(AppRadius.full),
+                                ),
+                              ),
+                            ),
+                          ],
+                        ],
+                      ),
+                    ),
+                  ],
                 ],
               ),
             ),
+            const SizedBox(width: AppSpacing.sm),
             StatusChip.request(request.status, small: true, label: request.statusLabel),
           ],
         ),

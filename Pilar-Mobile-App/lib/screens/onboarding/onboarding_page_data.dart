@@ -95,9 +95,11 @@ final onboardingScenes = <OnboardingSceneSpec>[
     headline: 'Mag-request.\nHindi na pumila.',
     subtext:
         'Send Dokyu and Tulong requests, upload your requirements, and follow every update from your phone.',
+    // AI-generated for Pilar (Figma AI, 2026-12-02; no real person), in place
+    // of the photo carried over from Esperanza. So is page three's.
     backgroundAsset: 'assets/images/welcome/page_2_bg.jpg',
     semanticDescription:
-        'Page 2 of 3: a City Hall staff member reviewing a document at her desk',
+        'Page 2 of 3: a resident sending a request from her phone at home, by a window over the sea',
     features: [
       OnboardingFeature(icon: Icons.description_rounded, label: 'Submit Requirements'),
       OnboardingFeature(icon: Icons.trending_up_rounded, label: 'Track Status'),
@@ -111,7 +113,7 @@ final onboardingScenes = <OnboardingSceneSpec>[
         'Official news and events, emergency hotlines, evacuation centers, and incident reporting — ready when you need them.',
     backgroundAsset: 'assets/images/welcome/page_3_bg.jpg',
     semanticDescription:
-        'Page 3 of 3: an emergency response team assisting a family during a flood',
+        'Page 3 of 3: rescue responders helping a family off a boat to an evacuation centre in the rain',
     features: [
       OnboardingFeature(icon: Icons.campaign_rounded, label: 'Official Balita', motion: FeatureMotion.wobble),
       OnboardingFeature(icon: Icons.calendar_month_rounded, label: 'Upcoming Events'),

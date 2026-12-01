@@ -228,8 +228,15 @@ class _OnboardingScreenState extends State<OnboardingScreen> with SingleTickerPr
                                 Flexible(
                                   child: SingleChildScrollView(
                                     padding: const EdgeInsets.symmetric(horizontal: 24),
+                                    // Centred, not top-aligned (owner,
+                                    // 2026-12-02): the cell is as tall as the
+                                    // tallest page, so a shorter page (page
+                                    // one) pooled its spare room at the bottom
+                                    // while its headline crowded the photo's
+                                    // ribbon. Centred, the spare room splits
+                                    // above and below.
                                     child: Stack(
-                                      alignment: Alignment.topCenter,
+                                      alignment: Alignment.center,
                                       children: [
                                         for (var i = 0; i < onboardingScenes.length; i++)
                                           _Pane(
@@ -242,7 +249,11 @@ class _OnboardingScreenState extends State<OnboardingScreen> with SingleTickerPr
                                             gap: vh(1.1, 6, 10),
                                             listGap: vh(1, 6, 8),
                                             topGap: vh(1.2, 6, 12),
-                                            tileHeight: vh(12.5, 96, 108),
+                                            // Taller than the design's 12.5vh (owner, 2026-12-02): page
+                                            // one's three tiles now fill about the height of
+                                            // the other pages' three rows, so no page leaves a
+                                            // gap above the dots.
+                                            tileHeight: vh(15, 108, 132),
                                             rowHeight: vh(5.4, 42, 46),
                                           ),
                                       ],

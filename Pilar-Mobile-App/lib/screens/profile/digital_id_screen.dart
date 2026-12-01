@@ -296,7 +296,7 @@ Widget _fieldLabel(String text) => Text(text, style: AppTypography.eyebrow.copyW
 
 /// The Senior Citizen, PWD and Solo Parent IDs the LGU released: the number
 /// the office wrote on the card, how long it is valid, and a QR code that
-/// opens the public Verify page (MSWDO forms, 2026-10-26).
+/// opens the public Verify page (CSWDO forms, 2026-10-26).
 class _LguIds extends StatelessWidget {
   const _LguIds({required this.ids});
 

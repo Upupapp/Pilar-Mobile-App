@@ -301,7 +301,7 @@ class _RootShellState extends State<RootShell> with WidgetsBindingObserver {
     // banner costs the citizen one tap. On Risk Reduction & Emergency it costs
     // time during an emergency: observed on a device 2026-08-30, the
     // full-screen popup covered the red "In a life-threatening emergency, call
-    // 911 or MDRRMO directly" banner and the evacuation-centre list, and had to
+    // 911 or CDRRMO directly" banner and the evacuation-centre list, and had to
     // be dismissed before either could be read or used.
     //
     // assets/images/Emergency.png is still declared and still shipped — it is

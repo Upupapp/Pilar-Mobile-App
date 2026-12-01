@@ -29,7 +29,7 @@ Future<void> _pump(WidgetTester tester, {bool barangaysFail = false, bool signed
           'contact': '0917 555 0100',
           'email': 'mayor@pilar.invalid',
         },
-        {'office': 'MSWDO', 'contact': 'To follow'},
+        {'office': 'CSWDO', 'contact': 'To follow'},
         {'official_name': 'no office name: skipped'},
       ];
     }
@@ -67,7 +67,7 @@ void main() {
     expect(email, findsOneWidget);
     expect(tester.getSize(call).height, greaterThanOrEqualTo(AppSizes.minTouchTarget));
     // No number, no call button.
-    expect(find.byTooltip('Call MSWDO'), findsNothing);
+    expect(find.byTooltip('Call CSWDO'), findsNothing);
   });
 
   testWidgets('search narrows the offices', (tester) async {
@@ -75,7 +75,7 @@ void main() {
     await tester.enterText(find.byType(TextField), 'mayor');
     await tester.pump();
     expect(find.text('Office of the Mayor'), findsOneWidget);
-    expect(find.text('MSWDO'), findsNothing);
+    expect(find.text('CSWDO'), findsNothing);
   });
 
   testWidgets('the Barangays tab lists them, the citizen\'s own first', (tester) async {

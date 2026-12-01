@@ -79,7 +79,7 @@ void main() {
   testWidgets('an assistance with an open application still opens its form, as on the website', (tester) async {
     await _pumpTulongCatalog(tester, seededRequests: [_activeMedicalAssistance()]);
 
-    await tester.tap(find.text('Municipal Social Welfare and Development Office'));
+    await tester.tap(find.text('City Social Welfare and Development Office'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Medical Assistance (AICS)'));
     await tester.pumpAndSettle();
@@ -92,7 +92,7 @@ void main() {
     await _pumpTulongCatalog(tester, seededRequests: [_activeMedicalAssistance()]);
 
     // Educational Assistance is sourced/formSpec'd -> opens the wizard.
-    await tester.tap(find.text('Office of the Municipal Mayor'));
+    await tester.tap(find.text('Office of the City Mayor'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Educational Assistance'));
     await tester.pumpAndSettle();
@@ -105,7 +105,7 @@ void main() {
   testWidgets('with no prior requests at all, a Tulong item opens immediately with no dialog', (tester) async {
     await _pumpTulongCatalog(tester, seededRequests: const []);
 
-    await tester.tap(find.text('Municipal Social Welfare and Development Office'));
+    await tester.tap(find.text('City Social Welfare and Development Office'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Medical Assistance (AICS)'));
     await tester.pumpAndSettle();

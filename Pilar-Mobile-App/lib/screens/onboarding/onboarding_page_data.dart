@@ -83,7 +83,7 @@ final onboardingScenes = <OnboardingSceneSpec>[
     subtext:
         'City services, local news, and your resident account — all in one app.',
     backgroundAsset: 'assets/images/welcome/page_1_bg.jpg',
-    semanticDescription: 'Page 1 of 3: the Pilar Municipal Hall',
+    semanticDescription: 'Page 1 of 3: the Pilar City Hall',
     features: [
       OnboardingFeature(icon: Icons.person_outline_rounded, label: 'Resident Profile'),
       OnboardingFeature(icon: Icons.badge_outlined, label: 'Digital ID'),
@@ -125,6 +125,6 @@ const onboardingBrandName = 'Lungsod ng Pilar';
 
 /// `rectangle_cityhall.jpg` is deliberately unused here. It used to be a
 /// different LGU's hall (inherited from the app this one was copied from);
-/// since 2026-12-01 it is the Pilar Municipal Hall photo, the same as the
+/// since 2026-12-01 it is the Pilar City Hall photo, the same as the
 /// sign-in screen's. The welcome pages keep their own plates.
 const onboardingExcludedAsset = 'assets/images/rectangle_cityhall.jpg';

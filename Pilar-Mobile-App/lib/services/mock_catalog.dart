@@ -198,15 +198,15 @@ class MockCatalog {
     CatalogItem(
       key: 'dokyu_indigency',
       name: 'Certificate of Indigency',
-      office: 'Municipal Social Welfare and Development Office',
+      office: 'City Social Welfare and Development Office',
       fee: 'Free',
       days: '2-3 working days',
       requirements: [
         'One (1) valid government-issued ID',
         'Barangay Certification of Indigency',
-        'Brief interview / case assessment with the Municipal Social Welfare and Development Office',
+        'Brief interview / case assessment with the City Social Welfare and Development Office',
       ],
-      process: ['Submit Request', 'Municipal Social Welfare and Development Office Interview', 'Case Assessment', 'Release'],
+      process: ['Submit Request', 'City Social Welfare and Development Office Interview', 'Case Assessment', 'Release'],
       icon: 'heart-handshake',
       // Sourced: BRGY.INDIGENCY 2024-1.docx (official).
       formSpec: ServiceFormSpec(
@@ -236,7 +236,7 @@ class MockCatalog {
       // select default above; surfaced verbatim on Additional Notes too.
       demoPurpose: 'For scholarship and financial assistance application requirement.',
       demoRejectionReason:
-          'The Municipal Social Welfare and Development Office interview/case assessment found your '
+          'The City Social Welfare and Development Office interview/case assessment found your '
           'household income above the indigency threshold for this certification. You may reapply if your '
           'circumstances change.',
     ),
@@ -284,7 +284,7 @@ class MockCatalog {
     CatalogItem(
       key: 'mcro_live_birth',
       name: 'Certificate of Live Birth (Certified Copy)',
-      office: 'Office of the Municipal Civil Registrar',
+      office: 'Office of the City Civil Registrar',
       fee: '₱155.00',
       days: '3-5 working days',
       requirements: ['One (1) valid government-issued ID', 'Details of the record being requested'],
@@ -431,7 +431,7 @@ class MockCatalog {
       ],
       process: ['Submit Requirements', 'Office for Senior Citizens Affairs Verification', 'Approval', 'ID Release'],
       icon: 'id-card',
-      // Sourced: MSWD - Senior Citizen Application Form.docx, OSCA
+      // Sourced: CSWD - Senior Citizen Application Form.docx, OSCA
       // Membership Application (official). Distinct from the existing
       // Social Pension item, which is a cash-benefit program, not plain
       // membership/ID registration.
@@ -526,7 +526,7 @@ class MockCatalog {
     CatalogItem(
       key: 'dokyu_marriage_license',
       name: 'Application for Marriage License',
-      office: 'Office of the Municipal Civil Registrar',
+      office: 'Office of the City Civil Registrar',
       fee: '₱300.00',
       days: '10 working days (includes 10-day posting period)',
       requirements: [
@@ -633,7 +633,7 @@ class MockCatalog {
     CatalogItem(
       key: 'dokyu_marriage_certificate_copy',
       name: 'Certified Copy of Marriage Certificate',
-      office: 'Office of the Municipal Civil Registrar',
+      office: 'Office of the City Civil Registrar',
       fee: '₱155.00',
       days: '3-5 working days',
       requirements: [
@@ -715,7 +715,7 @@ class MockCatalog {
     CatalogItem(
       key: 'dokyu_delayed_birth_registration',
       name: 'Delayed Registration of Birth',
-      office: 'Office of the Municipal Civil Registrar',
+      office: 'Office of the City Civil Registrar',
       fee: '₱200.00',
       days: '5-7 working days',
       requirements: [
@@ -726,7 +726,7 @@ class MockCatalog {
       ],
       process: [
         'Submit Application',
-        'Office of the Municipal Civil Registrar Evaluation',
+        'Office of the City Civil Registrar Evaluation',
         'Posting (if required)',
         'Registration & Release',
       ],
@@ -766,7 +766,7 @@ class MockCatalog {
     CatalogItem(
       key: 'dokyu_delayed_death_registration',
       name: 'Delayed Registration of Death',
-      office: 'Office of the Municipal Civil Registrar',
+      office: 'Office of the City Civil Registrar',
       fee: '₱200.00',
       days: '5-7 working days',
       requirements: [
@@ -777,7 +777,7 @@ class MockCatalog {
       ],
       process: [
         'Submit Application',
-        'Office of the Municipal Civil Registrar Evaluation',
+        'Office of the City Civil Registrar Evaluation',
         'Posting (if required)',
         'Registration & Release',
       ],
@@ -833,7 +833,7 @@ class MockCatalog {
     CatalogItem(
       key: 'dokyu_fetal_death',
       name: 'Certificate of Fetal Death',
-      office: 'Office of the Municipal Civil Registrar',
+      office: 'Office of the City Civil Registrar',
       fee: '₱200.00',
       days: '5-7 working days',
       requirements: [
@@ -844,7 +844,7 @@ class MockCatalog {
       ],
       process: [
         'Submit Application',
-        'Office of the Municipal Civil Registrar Evaluation',
+        'Office of the City Civil Registrar Evaluation',
         'Posting (if required)',
         'Registration & Release',
       ],
@@ -1189,7 +1189,7 @@ class MockCatalog {
     CatalogItem(
       key: 'dokyu_pet_registration',
       name: 'Pet Registration',
-      office: 'Municipal Agriculture Office',
+      office: 'City Agriculture Office',
       fee: '₱50.00',
       days: 'Same day',
       requirements: ['Proof of rabies vaccination, if applicable', 'One (1) valid government-issued ID of owner'],
@@ -1300,7 +1300,7 @@ class MockCatalog {
     CatalogItem(
       key: 'dokyu_locational_clearance',
       name: 'Locational Clearance',
-      office: 'Municipal Planning & Development Office (MPDO)',
+      office: 'City Planning & Development Office (CPDO)',
       fee: '₱500.00 and up (based on project)',
       days: '5-7 working days',
       requirements: [
@@ -1315,7 +1315,7 @@ class MockCatalog {
       // Clearance.pdf — no official Pilar Locational Clearance form
       // was found, so this Placeholder is used (see audit doc). Adapted:
       // office renamed from the source's City CPDO to the municipal-level
-      // equivalent, MPDO; no other City-specific details carried over.
+      // equivalent, CPDO; no other City-specific details carried over.
       formSpec: ServiceFormSpec(
         steps: [
           ServiceFormStep(
@@ -1428,7 +1428,7 @@ class MockCatalog {
     CatalogItem(
       key: 'msw_solo_parent_id',
       name: 'Solo Parent ID (SPIC)',
-      office: 'Municipal Social Welfare & Development Office',
+      office: 'City Social Welfare & Development Office',
       fee: 'Free',
       days: '5-7 working days',
       // The server's list carries each category's own documents with its rule
@@ -1438,10 +1438,10 @@ class MockCatalog {
         "Affidavit of a barangay official: a resident of the barangay, with the child or children under the solo parent's care",
         '1x1 ID pictures (two for a new or renewed ID, one for a lost ID)',
       ],
-      process: ['Submit Application', 'Interview / Home Visit', 'MSWDO Assessment', 'SPIC Release'],
+      process: ['Submit Application', 'Interview / Home Visit', 'CSWDO Assessment', 'SPIC Release'],
       icon: 'id-card',
-      // Sourced: MSWD - Solo Parent application form, DSWD Annex B (2023),
-      // with its second sheet of categories and their documents (MSWDO
+      // Sourced: CSWD - Solo Parent application form, DSWD Annex B (2023),
+      // with its second sheet of categories and their documents (CSWDO
       // forms, 2026-10-26). The keys are the server's, as its document rules
       // read application_type and solo_parent_category.
       formSpec: ServiceFormSpec(
@@ -1544,7 +1544,7 @@ class MockCatalog {
           ),
           ServiceFormStep(
             label: 'Your Situation',
-            description: 'The MSWDO records your family members at the interview or home visit.',
+            description: 'The CSWDO records your family members at the interview or home visit.',
             fields: [
               ServiceFormField(
                 key: 'solo_parent_circumstance',
@@ -1584,7 +1584,7 @@ class MockCatalog {
     CatalogItem(
       key: 'tulong_medical',
       name: 'Medical Assistance (AICS)',
-      office: 'Municipal Social Welfare and Development Office',
+      office: 'City Social Welfare and Development Office',
       fee: 'Free',
       days: '3-5 working days',
       amount: '₱1,000 – ₱150,000 per case',
@@ -1596,7 +1596,7 @@ class MockCatalog {
       ],
       process: [
         'Submit Request',
-        'Municipal Social Welfare and Development Office Assessment',
+        'City Social Welfare and Development Office Assessment',
         'Approval',
         'Cash / Guarantee Letter Release',
       ],
@@ -1612,7 +1612,7 @@ class MockCatalog {
     CatalogItem(
       key: 'tulong_burial',
       name: 'Burial Assistance (AICS)',
-      office: 'Municipal Social Welfare and Development Office',
+      office: 'City Social Welfare and Development Office',
       fee: 'Free',
       days: '2-3 working days',
       amount: 'Up to ₱5,000',
@@ -1634,7 +1634,7 @@ class MockCatalog {
     CatalogItem(
       key: 'tulong_educational',
       name: 'Educational Assistance',
-      office: 'Office of the Municipal Mayor',
+      office: 'Office of the City Mayor',
       fee: 'Free',
       days: '10-15 working days',
       amount: 'Tuition + allowance per semester',
@@ -1772,14 +1772,14 @@ class MockCatalog {
     CatalogItem(
       key: 'tulong_financial',
       name: 'Financial Assistance (AICS)',
-      office: 'Municipal Social Welfare and Development Office',
+      office: 'City Social Welfare and Development Office',
       fee: 'Free',
       days: '3-5 working days',
       amount: 'Based on social worker assessment',
       requirements: [
         'One (1) valid government-issued ID',
         'Barangay Certificate of Indigency',
-        'Brief interview / social case study with the Municipal Social Welfare and Development Office',
+        'Brief interview / social case study with the City Social Welfare and Development Office',
       ],
       process: ['Submit Request', 'Social Case Study', 'Approval', 'Release'],
       icon: 'wallet',
@@ -1788,13 +1788,13 @@ class MockCatalog {
       demoPurpose: 'Livelihood capital support.',
       demoRejectionReason:
           'The social case study found an active source of household income that was not disclosed in '
-          'your request. Please coordinate with the Municipal Social Welfare and Development Office to '
+          'your request. Please coordinate with the City Social Welfare and Development Office to '
           'clarify your household situation.',
     ),
     CatalogItem(
       key: 'tulong_food',
       name: 'Food / Relief Assistance',
-      office: 'Municipal Disaster Risk Reduction and Management Office',
+      office: 'City Disaster Risk Reduction and Management Office',
       fee: 'Free',
       days: '1-2 working days',
       amount: 'Relief goods package',
@@ -1836,19 +1836,19 @@ class MockCatalog {
     CatalogItem(
       key: 'tulong_solo_parent',
       name: 'Solo Parent Cash Assistance',
-      office: 'Municipal Social Welfare and Development Office',
+      office: 'City Social Welfare and Development Office',
       fee: 'Free',
       days: '3-5 working days',
       amount: 'Cash grant + goods, per assessment',
       requirements: ['Solo Parent ID', 'PSA Birth Certificate(s) of children', 'Barangay Certification'],
       process: [
         'Submit Requirements',
-        'Municipal Social Welfare and Development Office Assessment',
+        'City Social Welfare and Development Office Assessment',
         'Approval',
         'Release',
       ],
       icon: 'heart-handshake',
-      // Sourced: MSWD - SOLO Parent Application Form.xlsx, DSWD Annex B
+      // Sourced: CSWD - SOLO Parent Application Form.xlsx, DSWD Annex B
       // 2023 (official) — the richest single source found in the audit.
       formSpec: ServiceFormSpec(
         steps: [
@@ -2014,7 +2014,7 @@ class MockCatalog {
         'ID Release',
       ],
       icon: 'accessibility',
-      // Sourced: MSWD - PRPWD Form 2.pdf, DOH Philippine Registry for
+      // Sourced: CSWD - PRPWD Form 2.pdf, DOH Philippine Registry for
       // Persons with Disability v3.0 (official).
       formSpec: ServiceFormSpec(
         steps: [
@@ -2031,7 +2031,7 @@ class MockCatalog {
                 options: ['Single', 'Married', 'Widowed', 'Separated'],
               ),
               ServiceFormField(key: 'bloodType', label: 'Blood Type', type: ServiceFieldType.text, required: false),
-              // PRPWD items 8 and 9 (MSWDO forms, 2026-10-26).
+              // PRPWD items 8 and 9 (CSWDO forms, 2026-10-26).
               ServiceFormField(key: 'ethnicGroup', label: 'Ethnic Group', type: ServiceFieldType.text, required: false),
               ServiceFormField(key: 'landlineNo', label: 'Landline No.', type: ServiceFieldType.text, required: false),
             ],
@@ -2154,7 +2154,7 @@ class MockCatalog {
     CatalogItem(
       key: 'tulong_tupad',
       name: 'TUPAD Emergency Employment',
-      office: 'Municipal Public Employment Service Office',
+      office: 'City Public Employment Service Office',
       fee: 'Free',
       days: '5-10 working days',
       amount: 'Minimum wage x days engaged',
@@ -2165,12 +2165,12 @@ class MockCatalog {
       ],
       process: [
         'Submit Profile',
-        'Municipal Public Employment Service Office Screening',
+        'City Public Employment Service Office Screening',
         'Approval',
         'Deployment & Payout',
       ],
       icon: 'briefcase',
-      // Sourced: MPESO - DOLE TUPAD PROFILE FORM.pdf, TSSD-EFIS03-010
+      // Sourced: PESO - DOLE TUPAD PROFILE FORM.pdf, TSSD-EFIS03-010
       // (official).
       formSpec: ServiceFormSpec(
         steps: [
@@ -2278,18 +2278,18 @@ class MockCatalog {
     CatalogItem(
       key: 'tulong_tesda_registration',
       name: 'TESDA Skills Training Registration',
-      office: 'Municipal Public Employment Service Office',
+      office: 'City Public Employment Service Office',
       fee: 'Free',
       days: '3-5 working days',
       requirements: ['Valid government-issued ID or Birth Certificate', '2x2 ID photo'],
       process: [
         'Submit Profile',
-        'Municipal Public Employment Service Office / TESDA Screening',
+        'City Public Employment Service Office / TESDA Screening',
         'Enrollment',
         'Training Start',
       ],
       icon: 'graduation-cap',
-      // Sourced: MPESO - TESDA-DPA Form 1 Registration Form (MIS 03-01).pdf
+      // Sourced: PESO - TESDA-DPA Form 1 Registration Form (MIS 03-01).pdf
       // (official).
       formSpec: ServiceFormSpec(
         steps: [
@@ -2397,18 +2397,18 @@ class MockCatalog {
     CatalogItem(
       key: 'tulong_erpat_registration',
       name: "ERPAT Program Registration (Fathers' Empowerment)",
-      office: 'Municipal Social Welfare and Development Office',
+      office: 'City Social Welfare and Development Office',
       fee: 'Free',
       days: '3-5 working days',
       requirements: ['Valid government-issued ID', 'Barangay Certification'],
       process: [
         'Submit Registration',
-        'Municipal Social Welfare and Development Office Review',
+        'City Social Welfare and Development Office Review',
         'Enrollment',
         'Program Orientation',
       ],
       icon: 'users',
-      // Sourced: MSWD - ERPAT FORMS.docx — Registration Form portion only
+      // Sourced: CSWD - ERPAT FORMS.docx — Registration Form portion only
       // (official); the file's meeting-minutes portions are internal
       // staff records and excluded, see audit doc.
       formSpec: ServiceFormSpec(
@@ -2501,7 +2501,7 @@ class MockCatalog {
       totalCapacity: 300,
       services: ['Emergency Shelter', 'Medical Aid Station', 'Relief Goods Distribution'],
       amenities: ['Restrooms', 'Drinking Water', 'Electricity', 'Covered Sleeping Area'],
-      contactNumber: '(056) 000 1090 (demo)',
+      contactNumber: '(056) 000 1090',
     ),
     EvacuationCenter(
       name: 'Santa Fe Elementary School',
@@ -2509,7 +2509,7 @@ class MockCatalog {
       totalCapacity: 180,
       services: ['Emergency Shelter', 'Feeding Program'],
       amenities: ['Restrooms', 'Drinking Water', 'Classrooms for Families'],
-      contactNumber: '(056) 000 1056 (demo)',
+      contactNumber: '(056) 000 1056',
     ),
     EvacuationCenter(
       name: 'Lipason Barangay Hall',
@@ -2517,24 +2517,24 @@ class MockCatalog {
       totalCapacity: 120,
       services: ['Emergency Shelter'],
       amenities: ['Restrooms', 'Drinking Water'],
-      contactNumber: '(056) 000 1021 (demo)',
+      contactNumber: '(056) 000 1021',
     ),
   ];
 
   static const emergencyHotlines = [
-    ('MDRRMO Pilar', '(056) 000 1090 (demo)'),
-    ('Municipal Health Office', '(056) 000 1056 (demo)'),
-    ('Bureau of Fire Protection', '(056) 000 1077 (demo)'),
-    ('PNP Pilar', '(056) 000 1000 (demo)'),
+    ('CDRRMO Pilar', '(056) 000 1090'),
+    ('City Health Office', '(056) 000 1056'),
+    ('Bureau of Fire Protection', '(056) 000 1077'),
+    ('PNP Pilar', '(056) 000 1000'),
   ];
 
   static final directoryOffices = [
-    ('Office of the Municipal Mayor', 'City Mayor', '(056) 000 1021 (demo)'),
-    ('Municipal Social Welfare & Development Office', 'Office Head', '(056) 000 1044 (demo)'),
-    ("Municipal Treasurer's Office", 'City Treasurer', '(056) 000 1032 (demo)'),
-    ('Municipal Health Office', 'City Health Officer', '(056) 000 1056 (demo)'),
-    ('Office of the Municipal Civil Registrar', 'City Civil Registrar', '(056) 000 1067 (demo)'),
-    ('ICT Office', 'Office Head', '(056) 000 1099 (demo)'),
+    ('Office of the City Mayor', 'City Mayor', '(056) 000 1021'),
+    ('City Social Welfare & Development Office', 'Office Head', '(056) 000 1044'),
+    ("City Treasurer's Office", 'City Treasurer', '(056) 000 1032'),
+    ('City Health Office', 'City Health Officer', '(056) 000 1056'),
+    ('Office of the City Civil Registrar', 'City Civil Registrar', '(056) 000 1067'),
+    ('ICT Office', 'Office Head', '(056) 000 1099'),
   ];
 
   /// Section 8 of the Resident Profiling spec — a static "we found a

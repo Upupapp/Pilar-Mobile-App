@@ -94,7 +94,7 @@ class StatusHistoryEntry {
   final String status;
   final DateTime at;
   final String? remarks;
-  final String actor; // 'Citizen' or an admin role label, e.g. 'MSWDO Staff'
+  final String actor; // 'Citizen' or an admin role label, e.g. 'CSWDO Staff'
 
   StatusHistoryEntry({
     required this.status,

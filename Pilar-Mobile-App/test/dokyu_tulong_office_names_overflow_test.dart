@@ -1,6 +1,6 @@
-// Regression test for the Dokyu/Tulong office-name cleanup: MSWD/MSWDO and
-// the other abbreviated/combined office labels (PDAO, MDRRMO, MPESO, OSCA,
-// BPLO, MCRO, "MSWDO / Mayor's Office", etc.) were replaced with their full
+// Regression test for the Dokyu/Tulong office-name cleanup: CSWD/CSWDO and
+// the other abbreviated/combined office labels (PDAO, CDRRMO, PESO, OSCA,
+// BPLO, MCRO, "CSWDO / Mayor's Office", etc.) were replaced with their full
 // names in mock_catalog.dart and requests_service.dart. Full names are much
 // longer than the abbreviations they replaced, so this file checks — at a
 // spread of narrow device widths, same technique as
@@ -31,14 +31,14 @@ import 'support/fake_api.dart';
 // The longest full office names now in the catalog — the ones most likely
 // to trigger a wrap-related overflow if a card/row isn't set up to grow.
 const _longOfficeNames = [
-  'Municipal Social Welfare and Development Office',
-  'Municipal Disaster Risk Reduction and Management Office',
+  'City Social Welfare and Development Office',
+  'City Disaster Risk Reduction and Management Office',
   'Persons with Disability Affairs Office',
-  'Municipal Public Employment Service Office',
+  'City Public Employment Service Office',
   'Office for Senior Citizens Affairs',
-  'Office of the Municipal Mayor',
+  'Office of the City Mayor',
   'Business Permits and Licensing Office',
-  'Office of the Municipal Civil Registrar',
+  'Office of the City Civil Registrar',
 ];
 
 const _narrowSizes = <String, Size>{
@@ -56,13 +56,13 @@ final _seededTulongRequest = <String, dynamic>{
   'service': 'Medical Assistance (AICS)',
   'status': 'Under Verification',
   'submitted': '2026-01-01T00:00:00Z',
-  'office': 'Municipal Social Welfare and Development Office',
+  'office': 'City Social Welfare and Development Office',
   'history': [
     {
       'from': null,
       'to': 'Submitted',
       'trigger': 'citizen_submit',
-      'actor_name': 'Municipal Social Welfare and Development Office Staff',
+      'actor_name': 'City Social Welfare and Development Office Staff',
       'at': '2026-01-01T00:00:00Z',
     },
   ],
@@ -119,13 +119,13 @@ void main() {
 
       // None of the old abbreviated/combined labels should survive.
       for (final stale in const [
-        'MSWDO',
-        'MSWD',
-        'MSWD / PDAO',
-        "MSWDO / Mayor's Office",
-        'MSWDO / MDRRMO',
+        'CSWDO',
+        'CSWD',
+        'CSWD / PDAO',
+        "CSWDO / Mayor's Office",
+        'CSWDO / CDRRMO',
         'OSCA',
-        'MPESO',
+        'PESO',
       ]) {
         expect(find.text(stale), findsNothing, reason: '"$stale" should have been expanded to a full office name');
       }
@@ -136,11 +136,11 @@ void main() {
       // scrollUntilVisible only drags forward and can't scroll back up to
       // an item it has already passed.
       for (final name in const [
-        'Municipal Disaster Risk Reduction and Management Office',
-        'Municipal Public Employment Service Office',
-        'Municipal Social Welfare and Development Office',
+        'City Disaster Risk Reduction and Management Office',
+        'City Public Employment Service Office',
+        'City Social Welfare and Development Office',
         'Office for Senior Citizens Affairs',
-        'Office of the Municipal Mayor',
+        'Office of the City Mayor',
         'Persons with Disability Affairs Office',
       ]) {
         await tester.scrollUntilVisible(find.text(name), 200, scrollable: find.byType(Scrollable).first);
@@ -173,22 +173,22 @@ void main() {
       );
       await tester.pumpAndSettle();
 
-      // Municipal Social Welfare and Development Office is the department
-      // with the most merged-in services (former MSWDO + former MSWD) —
+      // City Social Welfare and Development Office is the department
+      // with the most merged-in services (former CSWDO + former CSWD) —
       // its item list is the densest test of the office line wrapping
       // cleanly under several service cards in a row.
       await tester.scrollUntilVisible(
-        find.text('Municipal Social Welfare and Development Office'),
+        find.text('City Social Welfare and Development Office'),
         200,
         scrollable: find.byType(Scrollable).first,
       );
       // scrollUntilVisible only guarantees the target is on-screen as of
       // its last scroll step; warnIfMissed:false avoids a spurious
       // hit-test warning if settle nudged it by a pixel since then.
-      await tester.tap(find.text('Municipal Social Welfare and Development Office'), warnIfMissed: false);
+      await tester.tap(find.text('City Social Welfare and Development Office'), warnIfMissed: false);
       await tester.pumpAndSettle();
 
-      expect(find.text('Municipal Social Welfare and Development Office'), findsWidgets);
+      expect(find.text('City Social Welfare and Development Office'), findsWidgets);
       expect(tester.takeException(), isNull);
     });
   }
@@ -226,13 +226,13 @@ void main() {
       await _pumpWithProviders(tester, const RequestDetailScreen(requestId: 'demo-tulong-medical'));
 
       // Under the title, and again in Where to claim.
-      expect(find.text('Municipal Social Welfare and Development Office'), findsWidgets);
+      expect(find.text('City Social Welfare and Development Office'), findsWidgets);
       expect(tester.takeException(), isNull);
     });
   }
 
   test('sanity: every expected full office name is non-empty and none of them re-introduce a bare known abbreviation', () {
-    const knownAbbreviations = ['MPESO', 'MSWDO', 'MSWD', 'PDAO', 'MDRRMO', 'OSCA', 'BPLO', 'MCRO'];
+    const knownAbbreviations = ['PESO', 'CSWDO', 'CSWD', 'PDAO', 'CDRRMO', 'OSCA', 'BPLO', 'MCRO'];
     for (final name in _longOfficeNames) {
       expect(name, isNotEmpty);
       for (final abbr in knownAbbreviations) {

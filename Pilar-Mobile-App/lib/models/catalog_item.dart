@@ -34,7 +34,7 @@ class CatalogItem {
   final List<String> requirements;
 
   /// [requirements] with the rule of each one owed only for some answers
-  /// (the Solo Parent ID's category documents, MSWDO forms 2026-10-26), from
+  /// (the Solo Parent ID's category documents, CSWDO forms 2026-10-26), from
   /// the server's `requirement_rules`. Empty means every requirement applies.
   final List<RequirementRule> requirementRules;
   final List<String> process;

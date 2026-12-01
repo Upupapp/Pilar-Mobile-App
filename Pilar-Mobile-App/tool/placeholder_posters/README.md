@@ -10,7 +10,8 @@ Esperanza's seal, its town hall and its mayor.
 | `Dokyu Tab.png`, `Tulong Tab.png`, `Balita Tab.png`, `Balita tab_Events.png` | Pop-up on first opening each tab |
 | `Emergency.png` | Declared and shipped, not shown (see `root_shell.dart`) |
 
-Each one says **PLACEHOLDER ARTWORK** in its footer. Replace them with the LGU's approved
+They carry no "placeholder" label (owner, 2026-12-02: no dev notes in the demo), so keep
+this list as the record of which posters are stand-ins. Replace them with the LGU's approved
 artwork when it exists, at the same 2:3 portrait size (1024 × 1536).
 
 They contain no people, officials, phone numbers or slogans: nothing that could be mistaken

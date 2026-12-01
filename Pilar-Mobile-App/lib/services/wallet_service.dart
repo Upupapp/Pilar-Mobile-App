@@ -289,7 +289,7 @@ class WalletIdType {
 }
 
 /// A Senior Citizen, PWD or Solo Parent ID the LGU released to the resident,
-/// with the number the office wrote on it (MSWDO forms, 2026-10-26).
+/// with the number the office wrote on it (CSWDO forms, 2026-10-26).
 class WalletSectorId {
   const WalletSectorId({
     required this.sector,

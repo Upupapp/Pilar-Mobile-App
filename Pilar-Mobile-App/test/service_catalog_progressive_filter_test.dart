@@ -72,7 +72,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('Social Pension (Indigent Senior Citizen)'), findsOneWidget);
-    // Municipal Social Welfare and Development Office department
+    // City Social Welfare and Development Office department
     expect(find.text('Medical Assistance (AICS)'), findsNothing);
     expect(tester.takeException(), isNull);
   });

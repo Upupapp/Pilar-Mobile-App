@@ -28,10 +28,16 @@ class NotificationsService extends ChangeNotifier {
   static const _unverifiedDuplicateKey = 'pilar_unverified_duplicate_kept_account';
   static const _shownAlertsKey = 'pilar_shown_alert_ids';
 
+  /// Status pop-ups already shown, as `<request ref>|<status>` (services/
+  /// status_popup.dart): a pop-up shows the first time the resident opens the
+  /// notification for that step of that request, never again on this phone.
+  static const _statusPopupsKey = 'pilar_status_popups_seen';
+
   Set<String> _readIds = {};
   Map<String, String> _duplicateResolutions = {};
   String? _unverifiedDuplicateKeptAccountId;
   Set<int> _shownAlerts = {};
+  Set<String> _statusPopupsSeen = {};
   bool _loaded = false;
 
   bool get loaded => _loaded;
@@ -57,6 +63,10 @@ class NotificationsService extends ChangeNotifier {
       if (rawShown != null) {
         _shownAlerts = (jsonDecode(rawShown) as List).cast<int>().toSet();
       }
+      final rawPopups = prefs.getString(_statusPopupsKey);
+      if (rawPopups != null) {
+        _statusPopupsSeen = (jsonDecode(rawPopups) as List).cast<String>().toSet();
+      }
     } catch (error) {
       // A payload persisted by an earlier build can fail to decode after a
       // model or enum changes shape. Before this guard that throw escaped an
@@ -67,12 +77,13 @@ class NotificationsService extends ChangeNotifier {
       _readIds = {};
       _duplicateResolutions = {};
       _unverifiedDuplicateKeptAccountId = null;
-      // This service owns three keys and cannot tell which one failed, so all
-      // three go. Splitting the restore per key would narrow it further; that is
-      // a deliberate follow-up, not an oversight.
+      _statusPopupsSeen = {};
+      // This service owns several keys and cannot tell which one failed, so
+      // all of them go. Splitting the restore per key would narrow it further;
+      // that is a deliberate follow-up, not an oversight.
       await PersistenceRecovery.discardUnreadable(
         service: 'NotificationsService',
-        keys: const [_readKey, _duplicateKey, _unverifiedDuplicateKey, _shownAlertsKey],
+        keys: const [_readKey, _duplicateKey, _unverifiedDuplicateKey, _shownAlertsKey, _statusPopupsKey],
         error: error,
       );
     } finally {
@@ -94,8 +105,10 @@ class NotificationsService extends ChangeNotifier {
     _duplicateResolutions = {};
     _unverifiedDuplicateKeptAccountId = null;
     _shownAlerts = {};
+    _statusPopupsSeen = {};
     final prefs = await SharedPreferences.getInstance();
     await prefs.remove(_shownAlertsKey);
+    await prefs.remove(_statusPopupsKey);
     await prefs.remove(_readKey);
     await prefs.remove(_duplicateKey);
     await prefs.remove(_unverifiedDuplicateKey);
@@ -209,6 +222,20 @@ class NotificationsService extends ChangeNotifier {
   }
 
   bool isRead(String id) => _readIds.contains(id) || (_serverById(id)?.unread == false);
+
+  /// Whether the status pop-up [key] (services/status_popup.dart's
+  /// `statusPopupKey`) was already shown on this phone.
+  bool statusPopupSeen(String key) => _statusPopupsSeen.contains(key);
+
+  /// Remembers that the status pop-up [key] was shown, across restarts. Like
+  /// the read ids, it is forgotten at sign-out ([forgetAccount]): the keys
+  /// name the signed-out resident's requests.
+  Future<void> markStatusPopupSeen(String key) async {
+    if (_statusPopupsSeen.contains(key)) return;
+    _statusPopupsSeen = {..._statusPopupsSeen, key};
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString(_statusPopupsKey, jsonEncode(_statusPopupsSeen.toList()));
+  }
 
   /// Whether any of [ids] (the notification feed's current full ID set)
   /// is still unread — what the bell's red dot and the notification list

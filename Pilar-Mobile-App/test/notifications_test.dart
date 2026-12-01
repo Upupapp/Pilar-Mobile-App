@@ -300,7 +300,7 @@ void main() {
           'id': 7,
           'title': 'Libreng bakuna sa Sabado',
           'body': 'Bukas ang health center mula 8 AM.',
-          'author': 'MHO',
+          'author': 'CHO',
           'category': 'Health',
           'published_at': '2026-10-07T01:00:00Z',
           'likes': 0,

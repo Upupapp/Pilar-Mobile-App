@@ -24,17 +24,54 @@ without a real account or a Pilar backend (owner, 2026-12-01).
     posters, via the demo-only `image_asset` field), directory, hotlines, barangays,
     alerts, evacuation centres, site content.
 - `demo_clock.dart`: every demo date is relative to today, so the demo never goes stale.
+  A record is numbered in the year it was filed (`DemoClock.year(days)`).
 - `demo_identity.dart`: the demo resident and the city facts every handler shares.
+- Multipart uploads (an ID photo, a Papeles file, a report with photos) are read for their
+  text fields and file names (`DemoBackend.multipartFields`), so they are kept like any
+  other write; the files themselves are not.
 
-While the demo is on, a gold **DEMO** ribbon shows in the corner of every screen
-(`main.dart`), and every screen, public ones included, shows demo data. Writes (a new
-request, a comment, a read notification) last until the app closes.
+## The story the data tells
+
+The resident has used the app for about eleven months (`DemoIdentity.joinedDaysAgo`): the
+account and the PhilSys ID were verified then, and since then the household (wife Maria,
+son Jose in Grade 9, daughter Angela) has filed some twenty Dokyu and Tulong requests
+(cedula, clearances, birth and marriage certificate copies, medical, burial and
+educational assistance; one cancelled, two not approved), kept appointments (one missed),
+gone through a typhoon evacuation and a flood evacuation with their relief, joined events
+with e-certificates, written to support, and liked and commented on Balita. Everything in a
+given month agrees with everything else: a released request has its Papeles copy, its
+notification, its appointment and, where one was issued, its document.
+
+The Balita feed, events, the barangay profile, the terms and the FAQs read as the City's own.
+Nothing a viewer can see says "demo" or "sample".
+
+The bell holds one notification for each clay status pop-up (`services/status_popup.dart`):
+tapping it opens the request with that step's pop-up, once (signing out shows them again).
+Being checked: the Certificate of Residency; Approved: the Barangay Business Clearance; Ready
+to claim: the birth certificate copy; Released: the Certificate of Indigency (and Completed: the
+Financial Assistance); a document flagged: the Barangay Certification; Rejected: the Real
+Property Tax Clearance.
+
+In a build with a real backend, a gold **DEMO** ribbon shows in the corner of every screen
+while the demo is on (`main.dart`); a demo build (no `API_BASE_URL`) shows none. Every
+screen, public ones included, shows demo data. Writes (a new request, a comment, a read
+notification, an uploaded ID) last until the app closes.
 
 ## Rules
 
-- Everything here is **synthetic**. No real resident, official or phone number: offices
-  name roles, not people; local phone numbers are fake and say so. Only `911` is real.
-- Never point the demo at a network image or a real URL.
+- Everything here is **synthetic**. No real resident or official: City offices name roles,
+  not people; Barangay Dao's officials are invented, common Filipino names, NOT Pilar's
+  actual officials (`test/no_real_identities_test.dart` guards the retired real names).
+- Phone numbers: **never a made-up number on an emergency line.** The hotlines carry real
+  numbers only (911, the Philippine Red Cross's 143, the maritime police's published line).
+  City Hall offices show `(056) 000-01xx`, which cannot be dialled; the national agencies'
+  local offices keep their real published numbers. Where there is no real number (support,
+  the barangay hall), the app points to the Public Assistance Desk at City Hall instead.
+- No invented email at a real domain. The resident's address is at `example.com`.
+- Never point the demo at a network image. Issued documents' QR codes point at
+  `DemoIdentity.verifyBase` (a `.gov.ph` name, which only a government office can hold);
+  confirm the City's real verification address before a release. The API base stays on
+  `.invalid`, which is never shown.
 - The barangay list is demo data: check it against the PSA's PSGC before any of it is
   presented as official.
 - `test/demo_account_test.dart` covers sign-in, sign-out and the backend's guarantees.

@@ -67,7 +67,7 @@ class DocumentMeta {
   final bool purposeIsArray;
 }
 
-const _mcro = 'Office of the Municipal Civil Registrar';
+const _mcro = 'Office of the City Civil Registrar';
 
 /// The documents the website draws (config/pilar_barangay_documents.php,
 /// config/pilar_municipal_documents.php), keyed by service key.
@@ -191,25 +191,25 @@ const documentMetas = <String, DocumentMeta>{
     'AFFIDAVIT FOR DELAYED REGISTRATION',
     office: _mcro,
     officiant: 'City Civil Registrar',
-    officiantTitle: 'Municipal Civil Registrar',
+    officiantTitle: 'City Civil Registrar',
     nameField: 'subject_name',
   ),
   'municipal_pet_registration': DocumentMeta(
     'municipal_pet_registration',
     DocumentKind.municipal,
     'PET REGISTRATION FORM',
-    office: 'Municipal Agriculture Office',
+    office: 'City Agriculture Office',
     technician: 'Antonio G. Ejes',
     technicianTitle: 'Agri. II / Livestock Coordinator',
     verifier: 'Engr. Jever L. Malaras',
-    verifierTitle: 'Municipal Agriculturist',
+    verifierTitle: 'City Agriculturist',
     nameField: 'owner_name',
   ),
   'msw_pwd_id': DocumentMeta(
     'msw_pwd_id',
     DocumentKind.municipal,
     'PHILIPPINE REGISTRY FOR PERSONS WITH DISABILITY — APPLICATION FORM',
-    office: 'Municipal Social Welfare & Development Office',
+    office: 'City Social Welfare & Development Office',
     formNo: 'DOH PRPWD Version 3.0',
     nameField: 'full_name',
   ),
@@ -224,13 +224,13 @@ const documentMetas = <String, DocumentMeta>{
     'locational_clearance',
     DocumentKind.municipal,
     'APPLICATION FOR LOCATIONAL CLEARANCE',
-    office: 'Municipal Planning & Development Office',
+    office: 'City Planning & Development Office',
   ),
   'dokyu_cedula': DocumentMeta(
     'dokyu_cedula',
     DocumentKind.municipal,
     'CEDULA (COMMUNITY TAX CERTIFICATE)',
-    office: "Municipal Treasurer's Office",
+    office: "City Treasurer's Office",
     nameField: 'full_name',
   ),
   'dokyu_residency': DocumentMeta(
@@ -245,7 +245,7 @@ const documentMetas = <String, DocumentMeta>{
     'dokyu_indigency',
     DocumentKind.municipal,
     'CERTIFICATE OF INDIGENCY',
-    office: 'Municipal Social Welfare & Development Office',
+    office: 'City Social Welfare & Development Office',
     nameField: 'requester_name',
     purposeField: 'purpose',
   ),
@@ -267,7 +267,7 @@ const documentMetas = <String, DocumentMeta>{
     'dokyu_rpt',
     DocumentKind.municipal,
     'REAL PROPERTY TAX CLEARANCE',
-    office: "Municipal Treasurer's Office",
+    office: "City Treasurer's Office",
     nameField: 'owner_name',
   ),
 };
@@ -560,7 +560,7 @@ DocumentSheet buildDocument(
         p([
           'Issued this $date upon request of the herein interested party for the ',
           b('LATE REGISTRATION of his/her birth'),
-          ' at the Municipal Registry Office of Pilar, Sorsogon.',
+          ' at the City Civil Registry Office of Pilar, Sorsogon.',
         ]),
         const DocBoxes(['Right Thumbmark', 'Left Thumbmark', 'Picture']),
       ]);

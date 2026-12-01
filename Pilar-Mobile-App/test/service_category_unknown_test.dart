@@ -28,7 +28,7 @@ Map<String, dynamic> _persistedRequest({required String category}) => ServiceReq
       applicantName: 'Test Fixture',
       typeName: 'Medical Assistance',
       category: ServiceCategory.tulong,
-      office: 'MSWDO',
+      office: 'CSWDO',
       purpose: 'Category fallback fixture',
       submittedAt: DateTime(2026, 3, 1),
       status: 'Submitted',
@@ -48,7 +48,7 @@ void main() {
       // unreadable, and that is the only thing withheld.
       expect(request.referenceNumber, 'AR-2026-000042');
       expect(request.typeName, 'Medical Assistance');
-      expect(request.office, 'MSWDO');
+      expect(request.office, 'CSWDO');
     });
 
     test('it does not fall back to dokyu', () {

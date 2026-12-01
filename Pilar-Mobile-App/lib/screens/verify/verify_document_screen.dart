@@ -86,7 +86,11 @@ class VerifiedDocument {
 /// the verification code or the control number. Public: anyone handed an
 /// Pilar document can check it, signed in or not.
 class VerifyDocumentScreen extends StatefulWidget {
-  const VerifyDocumentScreen({super.key});
+  const VerifyDocumentScreen({super.key, this.initialCode});
+
+  /// A code to check as the screen opens: a document's own, from its
+  /// "Check online" button.
+  final String? initialCode;
 
   /// The code inside a scanned QR: the link's `code` or `token`, else its
   /// last path segment, else the text as it is.
@@ -107,10 +111,21 @@ class VerifyDocumentScreen extends StatefulWidget {
 }
 
 class _VerifyDocumentScreenState extends State<VerifyDocumentScreen> {
-  final _code = TextEditingController();
+  late final _code = TextEditingController(text: widget.initialCode);
   bool _checking = false;
   VerifiedDocument? _result;
   String? _problem;
+
+  @override
+  void initState() {
+    super.initState();
+    // Opened for a document's own code ("Check online"): checked at once.
+    if ((widget.initialCode ?? '').trim().isNotEmpty) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) _check();
+      });
+    }
+  }
 
   @override
   void dispose() {

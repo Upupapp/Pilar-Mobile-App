@@ -8,6 +8,8 @@ import 'package:qr_flutter/qr_flutter.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../models/request_release.dart';
+import '../screens/verify/verify_document_screen.dart';
+import '../services/api_client.dart' show demoBuild;
 import '../screens/shared/pdf_viewer_screen.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_spacing.dart';
@@ -379,7 +381,15 @@ class _IssuedDocumentState extends State<_IssuedDocument> {
               ),
             if (!d.revoked && d.verifyUrl != null)
               TextButton.icon(
-                onPressed: () => _launch(d.verifyUrl!),
+                // With no backend there is no public Verify page to open: the
+                // app's own Verify screen checks the code (lib/demo/).
+                onPressed: () => demoBuild
+                    ? Navigator.of(context).push(
+                        MaterialPageRoute<void>(
+                          builder: (_) => VerifyDocumentScreen(initialCode: VerifyDocumentScreen.codeFrom(d.verifyUrl!)),
+                        ),
+                      )
+                    : _launch(d.verifyUrl!),
                 icon: const Icon(Icons.open_in_new_rounded, size: AppSizes.iconSm),
                 label: const Text('Check online'),
               ),

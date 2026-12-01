@@ -33,7 +33,7 @@ void main() {
 
   test('a step the office or the hall does is never an upload', () {
     for (final label in [
-      'Brief interview / social case study with MSWDO',
+      'Brief interview / social case study with CSWDO',
       'Right Thumbmark (to be taken at Barangay Hall)',
       'None — self-assessment worksheet',
       'Details of the record being requested',

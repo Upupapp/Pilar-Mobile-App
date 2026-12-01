@@ -1,5 +1,5 @@
 // Verifies the new Certified Copy of Marriage Certificate Dokyu service: it
-// appears in the catalog under Office of the Municipal Civil Registrar right next to the
+// appears in the catalog under Office of the City Civil Registrar right next to the
 // pre-existing Application for Marriage License item, opens the
 // data-driven wizard with the right (lean, lookup-only) step count, and a
 // full fill-through run reaches the same request-submission gate every
@@ -54,7 +54,7 @@ Future<void> _pumpDokyuAsVerifiedDemo(WidgetTester tester) async {
   await tester.tap(find.text('LGU / City'));
   await tester.pumpAndSettle();
   await tester.scrollUntilVisible(
-    find.text('Office of the Municipal Civil Registrar'),
+    find.text('Office of the City Civil Registrar'),
     200,
     scrollable: find.byType(Scrollable).first,
   );
@@ -63,9 +63,9 @@ Future<void> _pumpDokyuAsVerifiedDemo(WidgetTester tester) async {
   // Tulong), so the delta-based scroll above can land this item just
   // outside the tappable viewport; ensureVisible resolves the exact
   // scroll offset needed instead of a fixed-size nudge.
-  await tester.ensureVisible(find.text('Office of the Municipal Civil Registrar'));
+  await tester.ensureVisible(find.text('Office of the City Civil Registrar'));
   await tester.pumpAndSettle();
-  await tester.tap(find.text('Office of the Municipal Civil Registrar'));
+  await tester.tap(find.text('Office of the City Civil Registrar'));
   await tester.pumpAndSettle();
 }
 

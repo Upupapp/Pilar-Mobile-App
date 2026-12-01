@@ -1,5 +1,5 @@
 /// A catalog's "asked only when" rule, the same as the server's ShowIf and the
-/// web's showIfMet (MSWDO forms, 2026-10-26): `{field, contains}` where
+/// web's showIfMet (CSWDO forms, 2026-10-26): `{field, contains}` where
 /// `contains` is a text or a list of texts, any of which the answer contains;
 /// or a list of such rules, all of which must hold. No rule means always.
 library;

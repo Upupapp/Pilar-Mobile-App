@@ -18,8 +18,8 @@ CatalogItem _item(String key, String name, String office) =>
 
 void main() {
   test('the three Civil Registrar spellings are one office', () {
-    expect(canonicalOffice('Civil Registrar'), 'Office of the Municipal Civil Registrar');
-    expect(canonicalOffice('Civil Registrar / appropriate local office'), 'Office of the Municipal Civil Registrar');
+    expect(canonicalOffice('Civil Registrar'), 'Office of the City Civil Registrar');
+    expect(canonicalOffice('Civil Registrar / appropriate local office'), 'Office of the City Civil Registrar');
     expect(canonicalOffice("Treasurer's Office"), "Treasurer's Office");
   });
 
@@ -31,7 +31,7 @@ void main() {
     addTearDown(tester.view.resetDevicePixelRatio);
     final catalog = [
       _item('a', 'Barangay Clearance', 'Office of the Punong Barangay'),
-      _item('b', 'Birth Certificate (CTC)', 'Office of the Municipal Civil Registrar'),
+      _item('b', 'Birth Certificate (CTC)', 'Office of the City Civil Registrar'),
       _item('c', 'Delayed Registration of Birth', 'Civil Registrar'),
       _item('d', 'Certificate of Fetal Death', 'Civil Registrar / appropriate local office'),
       _item('e', 'Cedula', "Treasurer's Office"),
@@ -51,10 +51,10 @@ void main() {
     await tester.tap(find.text('LGU / City'));
     await tester.pumpAndSettle();
 
-    expect(find.text('Office of the Municipal Civil Registrar'), findsOneWidget);
+    expect(find.text('Office of the City Civil Registrar'), findsOneWidget);
     expect(find.text('Civil Registrar'), findsNothing);
 
-    await tester.tap(find.text('Office of the Municipal Civil Registrar'));
+    await tester.tap(find.text('Office of the City Civil Registrar'));
     await tester.pumpAndSettle();
     expect(find.text('Birth Certificate (CTC)'), findsOneWidget);
     expect(find.text('Delayed Registration of Birth'), findsOneWidget);

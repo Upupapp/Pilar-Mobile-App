@@ -36,7 +36,7 @@ final _session = <String, dynamic>{
   'control_number': 'PMOC-2026-000007',
   'title': 'Certificate of Pre-Marriage Orientation',
   'issued_on': '2026-11-04',
-  'session': {'ref': 'SES-2026-0003', 'date': '2026-11-03', 'venue': 'MSWDO Hall'},
+  'session': {'ref': 'SES-2026-0003', 'date': '2026-11-03', 'venue': 'CSWDO Hall'},
   'request_ref': null,
   'role': 'partner',
   'verify_url': _sessionUrl,
@@ -51,12 +51,12 @@ final _session = <String, dynamic>{
     'field_values': {
       'cert_title': 'Certificate of Pre-Marriage Orientation',
       'cert_subtitle': 'Pre-Marriage Orientation and Counseling',
-      'body': 'This is to certify that Juan Halimbawa and Maria Sample attended the Pre-Marriage Orientation on 3 November 2026 at MSWDO Hall.',
+      'body': 'This is to certify that Juan Halimbawa and Maria Sample attended the Pre-Marriage Orientation on 3 November 2026 at CSWDO Hall.',
       'holder_names': ['Juan Halimbawa', 'Maria Sample'],
       'applicant': 'Juan Halimbawa and Maria Sample',
       'session_date': '2026-11-03',
-      'venue': 'MSWDO Hall',
-      'office_name': 'Municipal Social Welfare and Development Office',
+      'venue': 'CSWDO Hall',
+      'office_name': 'City Social Welfare and Development Office',
       'signed_by': 'team',
       'signatories': [
         {'name': 'Ana Facilitator', 'position': 'Social Welfare Officer II', 'accreditation_no': 'PMC-0001', 'accreditation_valid_until': '2027-12-31'},
@@ -145,7 +145,7 @@ void main() {
     expect(list.map((c) => c.controlNumber), ['PMOC-2026-000007', 'EVT-2026-000001']);
     expect(list[0].source, CertificateSource.session);
     expect(list[0].date, DateTime(2026, 11, 3));
-    expect(list[0].venue, 'MSWDO Hall');
+    expect(list[0].venue, 'CSWDO Hall');
     expect(list[1].source, CertificateSource.event);
     expect(list[1].eventTitle, 'Barangay Health Day');
     expect(list[1].verifyUrl, _eventUrl);
@@ -237,12 +237,12 @@ void main() {
       expect(find.byType(Image), findsOneWidget, reason: 'the city seal');
       expect(find.text('Republic of the Philippines'), findsOneWidget);
       expect(find.text('CITY OF PILAR'), findsOneWidget);
-      expect(find.text('Municipal Social Welfare and Development Office'), findsOneWidget);
+      expect(find.text('City Social Welfare and Development Office'), findsOneWidget);
       expect(find.text('CERTIFICATE OF PRE-MARRIAGE ORIENTATION'), findsOneWidget);
       expect(find.text('Pre-Marriage Orientation and Counseling'), findsOneWidget);
       expect(
         find.text(
-          'This is to certify that Juan Halimbawa and Maria Sample attended the Pre-Marriage Orientation on 3 November 2026 at MSWDO Hall.',
+          'This is to certify that Juan Halimbawa and Maria Sample attended the Pre-Marriage Orientation on 3 November 2026 at CSWDO Hall.',
         ),
         findsOneWidget,
       );
@@ -267,7 +267,7 @@ void main() {
         find.text('This is to certify that Maria Sample participated in Barangay Health Day held on 28 October 2026 at Municipal Plaza.'),
         findsOneWidget,
       );
-      expect(find.text('Municipal Social Welfare and Development Office'), findsNothing);
+      expect(find.text('City Social Welfare and Development Office'), findsNothing);
       expect(find.text('PEDRO HALIMBAWA'), findsOneWidget);
       expect(find.text('Municipal Mayor'), findsOneWidget);
       expect(find.text('Control No. EVT-2026-000001'), findsOneWidget);

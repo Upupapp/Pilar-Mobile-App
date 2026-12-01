@@ -535,7 +535,7 @@ class _DemoButton extends StatelessWidget {
           ),
           const SizedBox(height: 2),
           Text(
-            'A verified resident with sample data. Nothing is sent anywhere.',
+            'See the app as a verified Pilar resident.',
             textAlign: TextAlign.center,
             style: const TextStyle(fontFamily: AppTypography.sans, fontSize: AppTextSize.helper, fontWeight: FontWeight.w500).copyWith(color: AppColors.slate300),
           ),

@@ -334,7 +334,7 @@ void main() {
       expect(find.text('Enter who issued the ID.'), findsOneWidget);
 
       await tester.enterText(find.byType(TextField).at(0), 'Barangay Health Worker ID');
-      await tester.enterText(find.byType(TextField).at(1), 'Municipal Health Office');
+      await tester.enterText(find.byType(TextField).at(1), 'City Health Office');
       await tester.tap(find.text('Add to wallet'));
       await tester.pumpAndSettle();
       expect(find.text('Add a photo of the front of the ID.'), findsOneWidget);
@@ -513,7 +513,7 @@ void main() {
         idKind: 'other',
         front: (bytes: [1], filename: 'front.jpg'),
         name: '  Barangay Health Worker ID ',
-        issuer: 'Municipal Health Office',
+        issuer: 'City Health Office',
       );
       expect(body, contains('Barangay Health Worker ID\r\n'));
       expect(body, contains('name="issuer"'));

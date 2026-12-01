@@ -1,5 +1,5 @@
 // Verifies the new Certificate of Fetal Death Dokyu service: it appears in
-// the catalog under Office of the Municipal Civil Registrar, opens the data-driven wizard
+// the catalog under Office of the City Civil Registrar, opens the data-driven wizard
 // with the right step count/labels, its two conditional fields ("If
 // Multiple Delivery, Fetus Was" and "Attended By") only appear/require
 // input when their trigger field is set to a matching value, and a full
@@ -64,7 +64,7 @@ Future<RequestsService> _openFetalDeathWizard(WidgetTester tester) async {
   await tester.tap(find.text('LGU / City'));
   await tester.pumpAndSettle();
   await tester.scrollUntilVisible(
-    find.text('Office of the Municipal Civil Registrar'),
+    find.text('Office of the City Civil Registrar'),
     200,
     scrollable: find.byType(Scrollable).first,
   );
@@ -73,9 +73,9 @@ Future<RequestsService> _openFetalDeathWizard(WidgetTester tester) async {
   // Tulong), so the delta-based scroll above can land this item just
   // outside the tappable viewport; ensureVisible resolves the exact
   // scroll offset needed instead of a fixed-size nudge.
-  await tester.ensureVisible(find.text('Office of the Municipal Civil Registrar'));
+  await tester.ensureVisible(find.text('Office of the City Civil Registrar'));
   await tester.pumpAndSettle();
-  await tester.tap(find.text('Office of the Municipal Civil Registrar'));
+  await tester.tap(find.text('Office of the City Civil Registrar'));
   await tester.pumpAndSettle();
   await tester.scrollUntilVisible(
     find.text('Certificate of Fetal Death'),
@@ -102,7 +102,7 @@ void main() {
         'service': 'Certificate of Fetal Death',
         'status': 'Submitted',
         'submitted': '2026-01-01T00:00:00Z',
-        'office': 'Office of the Municipal Civil Registrar',
+        'office': 'Office of the City Civil Registrar',
       },
     );
   });

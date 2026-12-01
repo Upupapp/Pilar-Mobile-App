@@ -36,13 +36,17 @@ class DemoBackend {
     final path = uri.pathSegments.skip(2).map(Uri.decodeComponent).join('/');
     Map<String, dynamic>? body;
     final contentType = request.headers['content-type'] ?? '';
-    if (request.body.isNotEmpty && contentType.contains('json')) {
+    // Read as bytes: a photo upload is not text, and decoding it as UTF-8
+    // would throw.
+    if (request.bodyBytes.isNotEmpty && contentType.contains('json')) {
       try {
-        final decoded = jsonDecode(request.body);
+        final decoded = jsonDecode(utf8.decode(request.bodyBytes, allowMalformed: true));
         if (decoded is Map<String, dynamic>) body = decoded;
       } catch (_) {
         // Not JSON: treated as no body.
       }
+    } else if (contentType.startsWith('multipart/form-data')) {
+      body = multipartFields(request.bodyBytes, contentType);
     }
     final demo = DemoRequest(method: request.method, path: '/$path', query: uri.queryParameters, body: body);
 
@@ -71,6 +75,36 @@ class DemoBackend {
     );
   });
 
+  /// The text fields of a multipart upload, plus `_files`: each file field's
+  /// name -> the file's own name. Enough for the demo to keep what a
+  /// resident uploads (a Papeles name, an ID's details, a report's words)
+  /// without reading the file itself.
+  static Map<String, dynamic>? multipartFields(List<int> bytes, String contentType) {
+    final boundary = RegExp(r'boundary="?([^";]+)"?').firstMatch(contentType)?.group(1);
+    if (boundary == null) return null;
+    // latin1 maps every byte to one character, so binary parts never throw
+    // and text parts can be turned back into their UTF-8 bytes.
+    final text = latin1.decode(bytes);
+    final fields = <String, dynamic>{};
+    final files = <String, String>{};
+    for (final part in text.split('--$boundary')) {
+      final split = part.indexOf('\r\n\r\n');
+      if (split < 0) continue;
+      final head = part.substring(0, split);
+      final name = RegExp(r'\bname="([^"]*)"').firstMatch(head)?.group(1);
+      if (name == null) continue;
+      final filename = RegExp(r'\bfilename="([^"]*)"').firstMatch(head)?.group(1);
+      if (filename != null) {
+        files[name] = filename;
+        continue;
+      }
+      var value = part.substring(split + 4);
+      if (value.endsWith('\r\n')) value = value.substring(0, value.length - 2);
+      fields[name] = utf8.decode(latin1.encode(value), allowMalformed: true);
+    }
+    return {...fields, if (files.isNotEmpty) '_files': files};
+  }
+
   /// Sign-in, sign-out and the resident's own profile.
   static DemoReply? _auth(DemoRequest r) {
     if (r.path == '/auth/citizen/login' && r.method == 'POST') {
@@ -80,15 +114,15 @@ class DemoBackend {
         return const DemoReply.error(
           422,
           code: 'INVALID_CREDENTIALS',
-          en: 'This is the demo: use the demo account button.',
-          fil: 'Ito ang demo: gamitin ang button ng demo account.',
+          en: 'The email, mobile number or password is not correct.',
+          fil: 'Mali ang email, mobile number o password.',
         );
       }
       return const DemoReply({'token': DemoIdentity.token, 'account_no': DemoIdentity.accountNo});
     }
     if (r.path == '/auth/logout') return const DemoReply(<String, Object>{});
-    // New accounts and password resets need a real backend: the demo says so
-    // rather than pretending to send a code.
+    // New accounts and password resets are done at City Hall here: the app
+    // says so rather than pretending to send a code.
     if (r.method == 'POST' &&
         const {
           '/auth/citizen/email/send-code',
@@ -99,25 +133,32 @@ class DemoBackend {
       return const DemoReply.error(
         422,
         code: 'DEMO_ONLY',
-        en: "Registration isn't open in this demo. Use \"Try the demo account\" on the Sign In screen.",
-        fil: 'Hindi pa bukas ang pagpaparehistro sa demo na ito. Gamitin ang "Try the demo account" sa Sign In.',
+        en: 'Online sign-up is paused for now. Please register at the Public Assistance Desk, Pilar City Hall '
+            '(Mon–Fri, 8:00 AM – 5:00 PM).',
+        fil: 'Pansamantalang nakahinto ang online na pagpaparehistro. Magparehistro sa Public Assistance Desk, '
+            'Pilar City Hall (Lunes–Biyernes, 8:00 AM – 5:00 PM).',
       );
     }
     if (r.path == '/auth/citizen/password/forgot' || r.path == '/auth/citizen/password/reset') {
       return const DemoReply.error(
         422,
         code: 'DEMO_ONLY',
-        en: 'Password reset is not available in this demo. Use "Try the demo account" on the Sign In screen.',
-        fil: 'Hindi magagamit ang pag-reset ng password sa demo na ito. Gamitin ang "Try the demo account" sa Sign In.',
+        en: 'Password reset is not available right now. Please visit the Public Assistance Desk, Pilar City Hall '
+            '(Mon–Fri, 8:00 AM – 5:00 PM).',
+        fil: 'Hindi pa magagamit ang pag-reset ng password. Pumunta sa Public Assistance Desk, Pilar City Hall '
+            '(Lunes–Biyernes, 8:00 AM – 5:00 PM).',
       );
     }
     if (r.path == '/citizen/password') {
-      return const DemoReply.error(
-        422,
-        code: 'DEMO_ACCOUNT',
-        en: "The demo account's password can't be changed.",
-        fil: 'Hindi mapapalitan ang password ng demo account.',
-      );
+      if ((r.body?['current_password'] ?? '').toString() != DemoIdentity.loginPassword) {
+        return const DemoReply.error(
+          422,
+          code: 'VALIDATION_ERROR',
+          en: 'Your current password is not correct.',
+          fil: 'Mali ang kasalukuyan mong password.',
+        );
+      }
+      return const DemoReply(<String, Object>{});
     }
     if (r.path == '/citizen/profile') {
       // A PUT echoes the edits back, as the server does; they last until the

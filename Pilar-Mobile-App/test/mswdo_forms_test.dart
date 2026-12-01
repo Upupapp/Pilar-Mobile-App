@@ -1,4 +1,4 @@
-// The MSWD's own forms in the app (2026-10-26): a requirement owed only for
+// The CSWD's own forms in the app (2026-10-26): a requirement owed only for
 // some answers (the Solo Parent ID's category documents) is asked only when
 // the answers call for it, the same rule as the server and the web; the Solo
 // Parent ID has its form; and the IDs the LGU released show in the wallet.
@@ -97,7 +97,7 @@ void main() {
         {
           'sector': 'pwd',
           'name': 'PWD ID',
-          'issuer': 'MSWDO',
+          'issuer': 'CSWDO',
           'id_number': '05-4110-000-0000123',
           'holder_name': 'Juan Dela Cruz',
           'valid_until': '2031-10-26',

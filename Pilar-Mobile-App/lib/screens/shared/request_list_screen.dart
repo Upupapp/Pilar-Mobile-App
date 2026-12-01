@@ -203,7 +203,7 @@ class _RequestListScreenState extends State<RequestListScreen> {
         child: NewRequestFab(
           accent: widget.accent,
           // An incident is reported, not requested (flow guide 2026-11-13,
-          // MDRRMO bug 9): the website's own words for the button.
+          // CDRRMO bug 9): the website's own words for the button.
           label: widget.category == ServiceCategory.sakunaIncident ? tr('Report an Incident') : tr('New Request'),
           // Dokyu and Tulong's RequestListScreen instances are both mounted
           // at once (RootShell's IndexedStack), so the FAB's default hero tag

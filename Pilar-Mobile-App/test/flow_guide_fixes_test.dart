@@ -4,7 +4,7 @@ import 'package:pilar_mobile/services/message_language.dart';
 import 'package:pilar_mobile/widgets/registry_match_note.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-// Fixes found while mapping the residents and MDRRMO flows for the office
+// Fixes found while mapping the residents and CDRRMO flows for the office
 // guides (2026-11-13).
 void main() {
   tearDown(() => MessageLanguage.filipino.value = false);

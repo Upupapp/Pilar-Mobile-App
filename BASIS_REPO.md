@@ -40,7 +40,7 @@ These are real upstream services and repositories, not branding:
 
 `Home_Banner.png` and the five tab promos (`Dokyu Tab.png`, `Tulong Tab.png`, `Balita Tab.png`,
 `Balita tab_Events.png`, `Emergency.png`) are now **placeholders** drawn from the Pilar seal
-and palette, marked "PLACEHOLDER ARTWORK" (2026-12-01). The Esperanza originals showed
+and palette (2026-12-01; no on-image label since 2026-12-02). The Esperanza originals showed
 Esperanza's seal, hall and mayor. The five event posters (`Event 1.png`, `Eventt 1.2.png`,
 `Event 1.3.png`, `Event 2.jpg`, `Event 3.png`) are placeholders too, for Pilar's seed events.
 Generator and notes: `Pilar-Mobile-App/tool/placeholder_posters/`.
@@ -56,6 +56,22 @@ becoming a sign-up sheet) is left out by the owner's choice. The name reads "LUN
 PILAR" (the prototype said "BAYAN NG PILAR"), and the seal is the app's `SealBadge` so it
 flies into the welcome pages' header. The map outline was traced from paintmaps.com in the
 prototype: swap it for a verified boundary before release.
+
+## Status pop-ups and a lived-in demo (2026-12-02)
+
+- **Status pop-ups:** the Milagros app's animated "clay" pop-ups for request steps (being
+  checked, approved, ready to claim, released/completed, document flagged, rejected),
+  ported and redrawn from Pilar's own colour tokens (`lib/widgets/status_popup/`,
+  `lib/theme/status_popup_colors.dart`). Each step's accent is its status badge's colour.
+  They open once per request and step, from a status notification.
+- **Lived-in demo:** about eleven months of history in `lib/demo/` (22 requests, 30
+  notifications, 18 Balita posts, 14 events, tickets, incidents, shelter records, papers),
+  with no visible "demo"/"placeholder" wording anywhere, and no on-image poster labels.
+- **City offices:** the catalogue's offices are now City offices (Office of the City Mayor,
+  City Civil Registrar, CSWDO, CDRRMO, ...). National offices keep their real names
+  (Municipal Trial Court, Municipal Agrarian Reform Office), as do PSA "Municipal Form" titles.
+- **Emergency hotlines** list only real numbers (911, Red Cross 143, PNP Maritime); City
+  Hall office numbers in the directory are non-dialable stand-ins, `(056) 000-01xx`.
 
 ## The demo account
 

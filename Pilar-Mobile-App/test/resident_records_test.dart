@@ -44,7 +44,7 @@ Map<String, dynamic> _record({
   'type': type,
   'service': service,
   'service_key': null,
-  'office': type == 'tulong' ? 'Municipal Social Welfare and Development Office' : 'Barangay Office',
+  'office': type == 'tulong' ? 'City Social Welfare and Development Office' : 'Barangay Office',
   'status': status,
   'date': date,
   'amount': amount,
@@ -93,7 +93,7 @@ void main() {
       expect(r.fromOffice, isTrue);
       expect(r.amountValue, 3000);
       expect(r.date, DateTime(2025, 8, 14));
-      expect(r.source, 'Recorded by Municipal Social Welfare and Development Office');
+      expect(r.source, 'Recorded by City Social Welfare and Development Office');
       expect(ResidentRecord.fromApi(_records.last)!.source, 'Filed by you');
       expect(ResidentRecord.fromApi({'ref': 'INC-2026-00001', 'type': 'incident'}), isNull, reason: 'only Dokyu and Tulong');
     });
@@ -155,7 +155,7 @@ void main() {
     expect(find.text('Hospital bill'), findsOneWidget);
     expect(find.text('₱3,000.00'), findsOneWidget);
     expect(find.text('AICS-2025-0071'), findsOneWidget);
-    expect(find.text('Municipal Social Welfare and Development Office'), findsOneWidget);
+    expect(find.text('City Social Welfare and Development Office'), findsOneWidget);
     await tester.tapAt(const Offset(180, 20)); // the barrier closes it
     await tester.pumpAndSettle();
     expect(find.text('Hospital bill'), findsNothing);

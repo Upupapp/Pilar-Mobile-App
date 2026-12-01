@@ -181,7 +181,7 @@ Future<void> _completeDokyuRequest(WidgetTester tester) async {
 
   // Certificate of Indigency is Free, so there is no payment step.
   if (!await _tapIfPresent(tester, find.text('LGU / City'), 'Wizard: scope = LGU')) return;
-  await _tapIfPresent(tester, find.textContaining('Social Welfare'), 'Wizard: MSWDO department');
+  await _tapIfPresent(tester, find.textContaining('Social Welfare'), 'Wizard: CSWDO department');
   if (!await _tapIfPresent(tester, find.text('Certificate of Indigency'), 'Wizard: Certificate of Indigency')) {
     return;
   }

@@ -900,7 +900,7 @@ class _QuickAction extends StatelessWidget {
 class _PromoCard extends StatelessWidget {
   const _PromoCard();
 
-  /// The Pilar Municipal Hall, Pilar, Sorsogon (owner's photo, 2026-12-01;
+  /// The Pilar City Hall, Pilar, Sorsogon (owner's photo, 2026-12-01;
   /// no people in it), upscaled 2x. Also the sign-in photo.
   static const _townHallPhoto = 'assets/images/pilar_town_hall.jpg';
 

@@ -476,3 +476,91 @@ class AppTextSize {
   static const double label = 12;
   static const double fine = 11;
 }
+
+/// The clay status pop-ups' type (lib/widgets/status_popup/). What the
+/// resident reads is the app's own roles (the title a page title, the line
+/// under it body text, the button the gold action's label, the reason card
+/// an eyebrow and helper text), so a pop-up reads like every other screen.
+/// The rest is lettering drawn on the art, in the design's whole-point sizes:
+/// the few under 11 (the ticket's header, the stamp's city line) scale with
+/// their picture and are not read out.
+class StatusPopupType {
+  StatusPopupType._();
+
+  static const _monoFallback = ['Menlo', 'Roboto Mono', 'Courier New', 'Courier'];
+
+  static TextStyle _inter(double size, int weight, {double? height, double? spacing}) => TextStyle(
+    fontFamily: AppTypography.sans,
+    fontSize: size,
+    fontWeight: FontWeight.values[(weight ~/ 100) - 1],
+    fontVariations: [FontVariation.weight(weight.toDouble())],
+    height: height,
+    letterSpacing: spacing,
+  );
+
+  static TextStyle _mono(double size) => TextStyle(
+    fontFamily: 'monospace',
+    fontFamilyFallback: _monoFallback,
+    fontSize: size,
+    fontWeight: FontWeight.w800,
+    fontVariations: const [FontVariation('wght', 800)],
+  );
+
+  // What the resident reads: the app's roles.
+
+  /// The title: [AppTypography.pageTitle] (24/32, 700).
+  static const title = AppTypography.pageTitle;
+
+  /// The exceptions' title: the same role.
+  static const titleException = AppTypography.pageTitle;
+
+  /// The line under the title: [AppTypography.bodyText] (14/22).
+  static const subtitle = AppTypography.bodyText;
+
+  /// The main button: the gold action's label ([AppTypography.signInAction],
+  /// 17 / 700, as on Sign In).
+  static const button = AppTypography.signInAction;
+
+  /// "FLAGGED BY THE OFFICE · ...": [AppTypography.eyebrow], bolder.
+  static final reasonHeading = AppTypography.eyebrow.copyWith(fontWeight: FontWeight.w800);
+
+  /// The office's reason: [AppTypography.helper] (13/20).
+  static const reasonBody = AppTypography.helper;
+
+  /// A checklist row, and the flagged row: [AppTypography.helper] at 600 and
+  /// 800, one line.
+  static final checklistRow = AppTypography.helper.copyWith(fontWeight: FontWeight.w600, height: 1.2);
+  static final checklistRowFlagged = AppTypography.helper.copyWith(fontWeight: FontWeight.w800, height: 1.2);
+
+  /// 15 / 900: the "!" on the flagged row.
+  static final checklistBang = _inter(15, 900, height: 1);
+
+  // Lettering on the art.
+
+  /// 9 / 800, tracked .14em: "CLAIM TICKET · PILAR CITY".
+  static final ticketHeader = _inter(9, 800, spacing: 1.26);
+
+  /// 10 / 700, tracked .1em: "YOUR REFERENCE".
+  static final ticketLabel = _inter(10, 700, spacing: 1.0);
+
+  /// 22 / 800, tracked .08em: the APPROVED imprint.
+  static final stampInk = _inter(22, 800, spacing: 1.76);
+
+  /// 9 / 800, tracked .2em: "LUNGSOD NG PILAR" under the imprint.
+  static final stampSeal = _inter(9, 800, spacing: 1.8);
+
+  /// 17 / 800, tracked .12em: the RELEASED band.
+  static final ribbon = _inter(17, 800, spacing: 2.04);
+
+  /// 10 / 800: the words on the sticky note.
+  static final stickyNote = _inter(10, 800, height: 1.2);
+
+  /// 24 / 800 mono: the reference on the ticket.
+  static final code = _mono(24);
+
+  /// 12 / 800 mono: the reference on the folder.
+  static final folderReference = _mono(12);
+
+  /// 11 / 800 mono: the reference on the approved paper.
+  static final paperReference = _mono(11);
+}

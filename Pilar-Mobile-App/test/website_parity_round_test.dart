@@ -95,9 +95,9 @@ void main() {
   });
 
   test("an office's booking window is its own, 14 days when it does not say", () {
-    final own = AppointmentSchedule.fromApi({'id': 1, 'place': 'MSWDO', 'book_days_ahead': 30})!;
-    final unsaid = AppointmentSchedule.fromApi({'id': 2, 'place': 'MSWDO'})!;
-    final tooFar = AppointmentSchedule.fromApi({'id': 3, 'place': 'MSWDO', 'book_days_ahead': 400})!;
+    final own = AppointmentSchedule.fromApi({'id': 1, 'place': 'CSWDO', 'book_days_ahead': 30})!;
+    final unsaid = AppointmentSchedule.fromApi({'id': 2, 'place': 'CSWDO'})!;
+    final tooFar = AppointmentSchedule.fromApi({'id': 3, 'place': 'CSWDO', 'book_days_ahead': 400})!;
     expect(own.bookDaysAhead, 30);
     expect(unsaid.bookDaysAhead, 14);
     expect(tooFar.bookDaysAhead, 62);

@@ -14,7 +14,10 @@ import '../../models/service_request.dart';
 import '../../services/api_client.dart';
 import '../../services/citizen_session_service.dart';
 import '../../services/master_file_service.dart';
+import '../../services/notifications_service.dart';
 import '../../services/requests_service.dart';
+import '../../services/status_popup.dart';
+import '../../widgets/status_popup/status_popup_overlay.dart';
 import '../../theme/app_colors.dart';
 import '../../theme/app_haptics.dart';
 import '../../theme/app_spacing.dart';
@@ -66,7 +69,14 @@ class RequestDetailScreen extends StatefulWidget {
   /// screen just shows the request's current state instead.
   final String? focusFlaggedRequirementId;
 
-  const RequestDetailScreen({super.key, required this.requestId, this.focusFlaggedRequirementId});
+  /// Set only when opened from a status notification (notification_feed.dart
+  /// passes the notification's status pill): the status it announces. The
+  /// page then shows that step's clay pop-up (services/status_popup.dart)
+  /// over itself, the first time for this request and step, and only while
+  /// what the pop-up says is still true of the request.
+  final String? popupStatus;
+
+  const RequestDetailScreen({super.key, required this.requestId, this.focusFlaggedRequirementId, this.popupStatus});
 
   @override
   State<RequestDetailScreen> createState() => _RequestDetailScreenState();
@@ -83,6 +93,17 @@ class _RequestDetailScreenState extends State<RequestDetailScreen> {
   final _flaggedCardKeys = <String, GlobalKey>{};
 
   GlobalKey _keyFor(String flaggedId) => _flaggedCardKeys.putIfAbsent(flaggedId, () => GlobalKey());
+
+  /// Where and how to claim it (the pickup card, or the where-to-claim card
+  /// while the server sends no pickup details): the ready-to-claim pop-up's
+  /// button closes onto it.
+  final _claimKey = GlobalKey();
+
+  /// The status pop-up was looked at for this visit (see [_maybeShowStatusPopup]).
+  bool _popupChecked = false;
+
+  /// The request as the page last drew it.
+  ServiceRequest? _onScreen;
 
   /// The open request re-reads itself when requests change on the server
   /// (live updates, 2026-11-15; an incident report when Sakuna does): the
@@ -339,14 +360,77 @@ class _RequestDetailScreenState extends State<RequestDetailScreen> {
     }
   }
 
+  Color _accentFor(ServiceRequest request) => switch (request.category) {
+    ServiceCategory.dokyu => AppColors.brand600,
+    ServiceCategory.tulong => AppColors.purple700,
+    ServiceCategory.sakunaIncident => AppColors.rose600,
+    // Neutral: an accent borrowed from another service would imply one.
+    ServiceCategory.unknown => AppColors.slate600,
+  };
+
+  /// Scrolls the page to [key]'s card, once it is drawn.
+  void _scrollTo(GlobalKey? key) {
+    if (key == null) return;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      final ctx = key.currentContext;
+      if (ctx != null && mounted) {
+        Scrollable.ensureVisible(ctx, duration: const Duration(milliseconds: 300), alignment: 0.1);
+      }
+    });
+  }
+
+  /// The clay pop-up for the step the notification announced, the first time
+  /// the resident opens that notification for this request (once per request
+  /// and step, remembered across restarts), only while what it says is still
+  /// true ([statusPopupApplies]) and only while this page is on top. Its
+  /// buttons close onto the page: the claim details, the flagged document's
+  /// replace control, or Apply Again.
+  Future<void> _maybeShowStatusPopup() async {
+    final kind = statusPopupForStatus(widget.popupStatus);
+    if (kind == null || !mounted) return;
+    final seen = context.read<NotificationsService?>();
+    if (seen == null) return;
+    for (var i = 0; i < 200 && !seen.loaded && mounted; i++) {
+      await Future<void>.delayed(const Duration(milliseconds: 10));
+    }
+    final request = _onScreen;
+    if (!mounted || !seen.loaded || request == null) return;
+    if (!statusPopupApplies(request, kind)) return;
+    final key = statusPopupKey(request.id, kind);
+    if (seen.statusPopupSeen(key)) return;
+    if (!(ModalRoute.of(context)?.isCurrent ?? false)) {
+      // Covered meanwhile: try again when the page next draws.
+      _popupChecked = false;
+      return;
+    }
+    final content = StatusPopupContent.of(request, kind);
+    await seen.markStatusPopupSeen(key);
+    if (!mounted) return;
+    final action = await showStatusPopup(context, content);
+    if (!mounted) return;
+    final now = _onScreen ?? request;
+    switch (action) {
+      case StatusPopupAction.primary || StatusPopupAction.close:
+        return;
+      case StatusPopupAction.claimDetails:
+        return _scrollTo(_claimKey);
+      case StatusPopupAction.replace:
+        final open = openFlags(now);
+        return _scrollTo(open.isEmpty ? null : _flaggedCardKeys[open.first.id]);
+      case StatusPopupAction.applyAgain:
+        final service = context.read<RequestsService>();
+        await _applyAgain(context, service, now, _accentFor(now));
+        return;
+    }
+  }
+
   Widget _details(BuildContext context, RequestsService service, ServiceRequest request) {
-    final accent = switch (request.category) {
-      ServiceCategory.dokyu => AppColors.brand600,
-      ServiceCategory.tulong => AppColors.purple700,
-      ServiceCategory.sakunaIncident => AppColors.rose600,
-      // Neutral: an accent borrowed from another service would imply one.
-      ServiceCategory.unknown => AppColors.slate600,
-    };
+    _onScreen = request;
+    if (widget.popupStatus != null && !_popupChecked) {
+      _popupChecked = true;
+      WidgetsBinding.instance.addPostFrameCallback((_) => _maybeShowStatusPopup());
+    }
+    final accent = _accentFor(request);
     final usesMilestones = request.category != ServiceCategory.sakunaIncident;
     // Only while it is on its way: once released or closed there is no
     // date to expect (flows review, 2026-11-20; the website does the same).
@@ -540,6 +624,7 @@ class _RequestDetailScreenState extends State<RequestDetailScreen> {
         if (usesMilestones && request.pickup == null && request.office.isNotEmpty) ...[
           const SizedBox(height: AppSpacing.xl),
           WhereToClaimCard(
+            key: _claimKey,
             office: request.office,
             barangay: context.read<CitizenSessionService>().account?.barangay ?? '',
           ),
@@ -574,7 +659,7 @@ class _RequestDetailScreenState extends State<RequestDetailScreen> {
         // Ready: where and how to claim it (2026-10-15).
         if (request.pickup != null) ...[
           const SizedBox(height: AppSpacing.xl),
-          PickupCard(pickup: request.pickup!, reference: request.referenceNumber, accent: accent),
+          PickupCard(key: _claimKey, pickup: request.pickup!, reference: request.referenceNumber, accent: accent),
           Align(
             alignment: Alignment.centerLeft,
             child: TextButton.icon(
@@ -1360,7 +1445,7 @@ class _ManualVerificationCard extends StatelessWidget {
           const SizedBox(height: AppSpacing.sm),
           Text(
             needsRequirements
-                ? tr('The office needs more for this case. Read the remarks above, or contact the MSWDO. This is still an active request, not a rejection.')
+                ? tr('The office needs more for this case. Read the remarks above, or contact the CSWDO. This is still an active request, not a rejection.')
                 : onResubmit != null
                     ? tr('When you have done what the office asks, resubmit the request so they review it again.')
                     : tr('The request requires additional verification. This is still an active request, not a rejection — no action is needed from you at this time.'),

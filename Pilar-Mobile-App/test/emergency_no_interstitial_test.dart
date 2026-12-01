@@ -7,7 +7,7 @@
 //
 // It was wrong on exactly one tab. Observed on a device 2026-08-30: opening Risk
 // Reduction & Emergency raised a full-screen popup over the red "In a
-// life-threatening emergency, call 911 or MDRRMO directly" banner and the
+// life-threatening emergency, call 911 or CDRRMO directly" banner and the
 // evacuation-centre list. On every other tab an interstitial costs a tap. There
 // it costs time, to someone who may not have any.
 //
@@ -31,7 +31,7 @@ void main() {
       reason:
           'A promotional banner is registered for the Emergency page:\n'
           '  ${entry?.group(0)}\n\n'
-          'It covers the "call 911 or MDRRMO directly" banner and the evacuation '
+          'It covers the "call 911 or CDRRMO directly" banner and the evacuation '
           'centre list, and must be dismissed before either can be used. Every '
           'other tab may have one; this one may not.',
     );

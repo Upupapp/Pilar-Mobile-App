@@ -1,8 +1,8 @@
 /// The demo resident and the city facts every demo handler shares.
 ///
 /// SYNTHETIC. "Juan Dela Cruz" is the Philippines' stock placeholder name
-/// (the local "John Doe"); every id, address and number here is invented and
-/// self-evidently so. Never replace it with a real resident's record.
+/// (the local "John Doe"); every id, address and number here is invented.
+/// Never replace it with a real resident's record.
 class DemoIdentity {
   DemoIdentity._();
 
@@ -28,10 +28,24 @@ class DemoIdentity {
   static const purok = 'Purok 3';
   static const address = 'Purok 3, Barangay Dao, Pilar, Sorsogon';
 
-  /// The resident's household (used by family / shelter screens).
+  /// The resident's household (family and shelter screens, and the requests
+  /// filed for them): wife Maria, son Jose (Grade 9), daughter Angela.
   static const spouseFirstName = 'Maria';
   static const spouseLastName = 'Dela Cruz';
+  static const spouseBirthdate = '1990-11-21';
   static const childFirstName = 'Jose';
+  static const childBirthdate = '2011-07-23';
+  static const secondChildFirstName = 'Angela';
+  static const secondChildBirthdate = '2018-08-14';
+
+  /// The month the account was opened and verified, in days from today: the
+  /// resident has used the app for about eleven months.
+  static const joinedDaysAgo = 335;
+
+  /// Where an issued document's QR code points, and the host its paper
+  /// prints. A government-only .gov.ph name, so a scan can never lead to a
+  /// stranger's site; in the app the check is answered by GET /verify.
+  static const verifyBase = 'https://pilarsorsogon.gov.ph/verify';
 
   static const city = 'City of Pilar';
   static const province = 'Sorsogon';

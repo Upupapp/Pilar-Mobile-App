@@ -317,7 +317,7 @@ class RequestsService extends ChangeNotifier {
       ...?location?.toFields(),
       'client_uuid': clientUuid,
       // Staff see where a report came from: "Mobile App", not the website's
-      // "Citizen Portal" (flow guide 2026-11-13, MDRRMO bug 8).
+      // "Citizen Portal" (flow guide 2026-11-13, CDRRMO bug 8).
       'channel': 'app',
     };
     final res = photos.isEmpty

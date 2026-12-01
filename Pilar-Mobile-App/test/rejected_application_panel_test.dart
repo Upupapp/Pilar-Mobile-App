@@ -40,7 +40,7 @@ Map<String, dynamic> _rejectedEducationalAssistance({String? decisionRemarks = _
   'service': 'Educational Assistance',
   'status': 'Rejected',
   'submitted': '2026-01-01T00:00:00.000',
-  'office': 'Office of the Municipal Mayor',
+  'office': 'Office of the City Mayor',
   'decision_remarks': decisionRemarks,
 };
 
@@ -191,7 +191,7 @@ void main() {
         'service': 'Certificate of Indigency',
         'status': 'Rejected',
         'submitted': '2026-01-01T00:00:00.000',
-        'office': 'Municipal Social Welfare and Development Office',
+        'office': 'City Social Welfare and Development Office',
         'decision_remarks': null,
       };
       final requests = await _readyRequests(tester, [noReason]);

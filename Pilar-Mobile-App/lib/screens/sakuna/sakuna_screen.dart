@@ -128,7 +128,7 @@ class _SakunaScreenState extends State<SakunaScreen> {
             // says "call 911" should be the fastest way to do it.
             Semantics(
               button: true,
-              label: 'Call 911. In a life-threatening emergency, call 911 or MDRRMO directly.',
+              label: 'Call 911. In a life-threatening emergency, call 911.',
               excludeSemantics: true,
               child: Material(
                 color: AppColors.rose600,
@@ -146,7 +146,7 @@ class _SakunaScreenState extends State<SakunaScreen> {
                           // The website's two lines, in the chosen language.
                           child: Text(
                             '${tr('In a life-threatening emergency, call 911.')} '
-                            '${tr('Or call the MDRRMO directly, or one of the hotlines below.')}',
+                            '${tr('Or call one of the hotlines below.')}',
                             style: TextStyle(
                               color: Colors.white,
                               fontSize: AppTextSize.helper,
@@ -628,7 +628,7 @@ class _NearestPanel extends StatelessWidget {
               Text(tr('No open center is on the map right now.'), style: AppTypography.helper),
             const SizedBox(height: AppSpacing.sm),
             Text(
-              tr('Distances are straight lines, not by road. The nearest is not always the safest or quickest to reach — follow the MDRRMO and your barangay officials.'),
+              tr('Distances are straight lines, not by road. The nearest is not always the safest or quickest to reach — follow the CDRRMO and your barangay officials.'),
               style: AppTypography.captionSmallRegular.copyWith(color: AppColors.textMuted),
             ),
           ],
@@ -838,7 +838,7 @@ class _HotlineTile extends StatelessWidget {
 
 /// Emergency alerts the City has published (public GET /alerts):
 /// typhoon signals, evacuation orders, advisories. The tab used to show
-/// hotlines and centres only, so an alert the MDRRMO published never
+/// hotlines and centres only, so an alert the CDRRMO published never
 /// reached a resident through the app. Loaded on its own, so a failure here
 /// never hides the hotlines, and scoped to the citizen's barangay
 /// (municipality-wide alerts included).

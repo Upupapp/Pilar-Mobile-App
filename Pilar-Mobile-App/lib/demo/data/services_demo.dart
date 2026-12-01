@@ -171,10 +171,10 @@ Map<String, dynamic>? _workflow(String serviceKey, int done, {List<String> doneA
 /// Who acts for an office, as a role (never a person's name).
 String _officeRole(String office) => switch (office) {
   'Barangay Hall' => 'Barangay Secretary',
-  'Office of the Municipal Civil Registrar' => 'Civil Registry Clerk',
-  'Municipal Social Welfare and Development Office' => 'Social Welfare Officer',
+  'Office of the City Civil Registrar' => 'Civil Registry Clerk',
+  'City Social Welfare and Development Office' => 'Social Welfare Officer',
   "Treasurer's Office" => 'Revenue Collection Clerk',
-  'Office of the Municipal Mayor' => 'Scholarship Coordinator',
+  'Office of the City Mayor' => 'Scholarship Coordinator',
   _ => 'Records Officer',
 };
 
@@ -434,7 +434,7 @@ List<Map<String, dynamic>> _seedRequests() {
     form: paper,
     requirements: [
       _req(1, id, status: 'Approved', attachable: false, file: _file('philsys-id-front.jpg', 412300, resFiled)),
-      _req(2, 'Barangay Clearance', file: _file('barangay-clearance-2026.pdf', 188400, resFiled)),
+      _req(2, 'Barangay Clearance', file: _file('barangay-clearance.pdf', 188400, resFiled)),
       _req(3, 'Proof of residency (utility bill or lease contract)', file: _file('electric-bill-october.jpg', 296100, resFiled)),
     ],
     history: [
@@ -453,7 +453,7 @@ List<Map<String, dynamic>> _seedRequests() {
     key: 'brgy_cert_general',
     status: 'Under Review',
     submitted: certFiled,
-    purpose: 'Requirement for a fishing boat registration with the Municipal Agriculture Office',
+    purpose: 'Requirement for a fishing boat registration with the City Agriculture Office',
     form: {'subject_name': name, 'age': _age(), 'purok': _purokNo},
     requirements: [
       _req(
@@ -484,6 +484,50 @@ List<Map<String, dynamic>> _seedRequests() {
     ]
     ..['workflow'] = _workflow('brgy_cert_general', 1, doneAt: [certFiled]);
 
+  // 3b. Barangay Business Clearance for the family's fish stall: approved,
+  // being prepared for release (the Approved status pop-up's demo).
+  final bizFiled = DemoClock.iso(-6, hour: 8, minute: 15);
+  final bizSteps = [
+    bizFiled,
+    DemoClock.iso(-5, hour: 10, minute: 40),
+    DemoClock.iso(-1, hour: 11, minute: 5),
+  ];
+  final business = _base(
+    ref: 'PIL-DOC-$y-000121',
+    type: 'dokyu',
+    key: 'brgy_business_clearance',
+    status: 'Approved',
+    submitted: bizFiled,
+    purpose: 'Renewal of the stall permit at the Pilar public market',
+    // The keys the clearance's own paper reads (DocumentMeta
+    // 'brgy_business_clearance').
+    form: {
+      'applicant_name': name,
+      'age': _age(),
+      'purok': _purokNo,
+      'business_type': 'retail of fresh fish',
+      'years_operating': '4',
+      'capital_figures': '₱15,000.00',
+      'capital_words': 'Fifteen Thousand Pesos',
+    },
+    requirements: [
+      _req(1, id, status: 'Approved', attachable: false, file: _file('philsys-id-front.jpg', 412300, bizFiled)),
+      _req(
+        2,
+        'Proof of business location (lease contract or land title)',
+        status: 'Approved',
+        attachable: false,
+        file: _file('market-stall-lease.pdf', 233600, bizFiled),
+      ),
+    ],
+    history: [
+      _step('Submitted', 'Under Verification', bizSteps[1], 'Barangay Secretary'),
+      _step('Under Verification', 'Approved', bizSteps[2], 'Barangay Secretary'),
+    ],
+  )
+    ..['payment'] = {'amount': 100, 'status': 'Approved', 'receipt_no': 'OR-$y-0048377'}
+    ..['workflow'] = _workflow('brgy_business_clearance', 3, doneAt: bizSteps);
+
   // 4. Certified copy of a birth certificate: paid, ready to claim.
   final lbFiled = DemoClock.iso(-8, hour: 8, minute: 47);
   final lbSteps = [
@@ -501,8 +545,17 @@ List<Map<String, dynamic>> _seedRequests() {
     purpose: 'School enrollment requirement for my son',
     form: {
       'requester_name': name,
-      'subject_name': 'Jose Dela Cruz',
+      'subject_name': '${DemoIdentity.childFirstName} ${DemoIdentity.lastName}',
+      'child_name': '${DemoIdentity.childFirstName} ${DemoIdentity.lastName}',
+      'sex': 'Male',
+      'date_of_birth': DemoIdentity.childBirthdate,
+      'place_of_birth': 'Pilar, Sorsogon',
+      'mother_maiden_name': 'Maria Reyes Gonzales',
+      'mother_citizenship': 'Filipino',
+      'father_name': name,
+      'father_citizenship': 'Filipino',
       'relationship': 'Father',
+      'requester_relationship': 'Father',
       'number_of_copies': '1',
     },
     requirements: [
@@ -517,7 +570,7 @@ List<Map<String, dynamic>> _seedRequests() {
   )
     ..['payment'] = {'amount': 155, 'status': 'Approved', 'receipt_no': 'OR-$y-0048213'}
     ..['pickup'] = {
-      'office': 'Office of the Municipal Civil Registrar',
+      'office': 'Office of the City Civil Registrar',
       'office_hours': 'Mon-Fri, 8:00 AM - 5:00 PM',
       'office_hours_fil': 'Lunes-Biyernes, 8:00 AM - 5:00 PM',
       'ready_since': readySince,
@@ -546,7 +599,7 @@ List<Map<String, dynamic>> _seedRequests() {
     requirements: [
       _req(1, id, status: 'Approved', attachable: false, file: _file('philsys-id-front.jpg', 412300, indFiled)),
       _req(2, 'Barangay Certification of Indigency', status: 'Approved', attachable: false, file: _file('barangay-certification.pdf', 151800, indFiled)),
-      _req(3, 'Brief interview / case assessment with the Municipal Social Welfare and Development Office', status: 'Approved', attachable: false),
+      _req(3, 'Brief interview / case assessment with the City Social Welfare and Development Office', status: 'Approved', attachable: false),
     ],
     history: [
       _step('Submitted', 'Under Verification', indSteps[1], 'Barangay Secretary'),
@@ -559,7 +612,7 @@ List<Map<String, dynamic>> _seedRequests() {
       {
         'control_number': 'PIL-BI-$y-000087',
         'serial': 'PLR4-7KQM-2XDA',
-        'verify_url': 'https://demo.pilar.invalid/verify?code=PLR4-7KQM-2XDA',
+        'verify_url': '${DemoIdentity.verifyBase}?code=PLR4-7KQM-2XDA',
         'issued_on': indIssued,
         'valid_until': DemoClock.ymd(-18 + 90),
         'expired': false,
@@ -663,7 +716,7 @@ List<Map<String, dynamic>> _seedRequests() {
       'processing_kind': 'cash',
     }
     ..['pickup'] = {
-      'office': 'Office of the Municipal Mayor',
+      'office': 'Office of the City Mayor',
       'office_hours': 'Mon-Fri, 8:00 AM - 5:00 PM',
       'office_hours_fil': 'Lunes-Biyernes, 8:00 AM - 5:00 PM',
       'ready_since': eduReady,
@@ -686,7 +739,7 @@ List<Map<String, dynamic>> _seedRequests() {
     requirements: [
       _req(1, 'One (1) valid government-issued ID', status: 'Approved', attachable: false, file: _file('philsys-id-front.jpg', 412300, finFiled)),
       _req(2, 'Barangay Certificate of Indigency', status: 'Approved', attachable: false, file: _file('barangay-indigency.pdf', 151800, finFiled)),
-      _req(3, 'Brief interview / social case study with the Municipal Social Welfare and Development Office', status: 'Approved', attachable: false),
+      _req(3, 'Brief interview / social case study with the City Social Welfare and Development Office', status: 'Approved', attachable: false),
     ],
     history: [
       _step('Submitted', 'Initial Screening', DemoClock.iso(-44, hour: 9, minute: 0), 'Social Welfare Officer'),
@@ -706,7 +759,440 @@ List<Map<String, dynamic>> _seedRequests() {
     }
     ..['workflow'] = _workflow('tulong_financial', 4, doneAt: [finFiled, DemoClock.iso(-43, hour: 13, minute: 0), DemoClock.iso(-40, hour: 16, minute: 0), finReleased]);
 
-  return [clearance, residency, correction, liveBirth, medical, educational, indigency, rpt, financial];
+  final all = [clearance, residency, correction, business, liveBirth, medical, educational, indigency, rpt, financial, ..._pastRequests()];
+  all.sort((a, b) => (b['submitted'] as String).compareTo(a['submitted'] as String));
+  return all;
+}
+
+/// A reference numbered in the year the request was filed ([days] from
+/// today).
+String _refAt(String kind, int days, int seq) => 'PIL-$kind-${DemoClock.year(days)}-${seq.toString().padLeft(6, '0')}';
+
+/// A document the office issued on a request (IssuanceService): valid for
+/// [validDays] from [issuedDays] when it expires.
+Map<String, dynamic> _issued(String control, String serial, int issuedDays, {int? validDays}) => {
+  'control_number': control,
+  'serial': serial,
+  'verify_url': '${DemoIdentity.verifyBase}?code=$serial',
+  'issued_on': DemoClock.ymd(issuedDays),
+  'valid_until': validDays == null ? null : DemoClock.ymd(issuedDays + validDays),
+  'expired': validDays != null && issuedDays + validDays < 0,
+  'is_reprint': false,
+  'reprint_number': 0,
+  'revoked': false,
+  'revoked_at': null,
+  'revoked_reason': null,
+  'has_scan': false,
+  'scan_url': null,
+};
+
+/// A Dokyu request filed on day [filed], verified, approved, made ready and
+/// released on the days after (each [steps] entry is a day offset from
+/// [filed] and an hour): the shape every finished request has.
+Map<String, dynamic> _releasedDoc({
+  required String ref,
+  required String key,
+  required int filed,
+  required int filedHour,
+  required Object purpose,
+  required Map<String, dynamic> form,
+  required List<Map<String, dynamic>> Function(String filedAt) requirements,
+  required String checker,
+  required List<(int, int)> steps,
+  required Map<String, dynamic> issued,
+  num? fee,
+  String? receipt,
+}) {
+  final filedAt = DemoClock.iso(filed, hour: filedHour, minute: 12);
+  final at = [
+    for (var i = 0; i < steps.length; i++)
+      DemoClock.iso(filed + steps[i].$1, hour: steps[i].$2, minute: 5 + (i * 17 + steps[i].$1 * 13 + steps[i].$2 * 7) % 50),
+  ];
+  return _base(
+    ref: ref,
+    type: 'dokyu',
+    key: key,
+    status: 'Released',
+    submitted: filedAt,
+    purpose: purpose,
+    form: form,
+    requirements: requirements(filedAt),
+    history: [
+      _step('Submitted', 'Under Verification', at[0], checker),
+      _step('Under Verification', 'Approved', at[1], checker),
+      _step('Approved', 'Mark to Release', at[2], 'Records Officer'),
+      _step('Mark to Release', 'Released', at[3], 'Records Officer'),
+    ],
+  )
+    ..['payment'] = fee == null ? null : {'amount': fee, 'status': 'Approved', 'receipt_no': receipt}
+    ..['issued_documents'] = [issued]
+    ..['workflow'] = _workflow(key, 4, doneAt: [filedAt, at[0], at[1], at[3]]);
+}
+
+/// Requirement rows the office accepted: (label, file name, bytes); a null
+/// file name is one done in person (an interview).
+List<Map<String, dynamic>> Function(String) _accepted(List<(String, String?, int)> rows) => (filedAt) => [
+  for (var i = 0; i < rows.length; i++)
+    _req(
+      i + 1,
+      rows[i].$1,
+      status: 'Approved',
+      attachable: false,
+      file: rows[i].$2 == null ? null : _file(rows[i].$2!, rows[i].$3, filedAt),
+    ),
+];
+
+/// The resident's history before this month: about a year of documents and
+/// assistance, mostly released, one cancelled and one not approved, each
+/// with its fees, steps and issued papers.
+List<Map<String, dynamic>> _pastRequests() {
+  final name = DemoIdentity.fullName;
+  const id = 'One (1) valid government-issued ID';
+  const philsys = 'philsys-id-front.jpg';
+  final son = '${DemoIdentity.childFirstName} ${DemoIdentity.lastName}';
+  final daughter = '${DemoIdentity.secondChildFirstName} ${DemoIdentity.lastName}';
+  final paper = <String, dynamic>{
+    'requester_name': name,
+    'age': _age(),
+    'purok': _purokNo,
+    'residency_type': 'permanent',
+    'civil_status': DemoIdentity.civilStatus,
+  };
+
+  // Barangay Clearance for a deckhand job on a commercial fishing boat.
+  final jobClearance = _releasedDoc(
+    ref: _refAt('DOC', -48, 88),
+    key: 'brgy_clearance',
+    filed: -48,
+    filedHour: 7,
+    purpose: ['Local Employment'],
+    form: paper,
+    requirements: _accepted([(id, philsys, 412300), ('Proof of residency', 'electric-bill-september.jpg', 288700)]),
+    checker: 'Barangay Secretary',
+    steps: [(0, 10), (1, 9), (1, 15), (2, 9)],
+    // Reprinted the next morning with the middle name corrected (support
+    // ticket 0187).
+    issued: {
+      ..._issued('PIL-BC-${DemoClock.year(-46)}-000164', 'K3PD-8VNA-QX2M', -45, validDays: 180),
+      'is_reprint': true,
+      'reprint_number': 1,
+    },
+    fee: 50,
+    receipt: 'OR-${DemoClock.year(-48)}-0041952',
+  );
+
+  // Certificate of Residency for a Postal ID application.
+  final postalResidency = _releasedDoc(
+    ref: _refAt('DOC', -60, 81),
+    key: 'brgy_residency',
+    filed: -60,
+    filedHour: 13,
+    purpose: ['Postal I.D'],
+    form: paper,
+    requirements: _accepted([
+      (id, philsys, 412300),
+      ('Barangay Clearance', 'barangay-clearance-old.pdf', 176200),
+      ('Proof of residency (utility bill or lease contract)', 'water-bill-august.jpg', 241900),
+    ]),
+    checker: 'Barangay Secretary',
+    steps: [(1, 9), (1, 14), (2, 10), (3, 8)],
+    issued: _issued('PIL-CR-${DemoClock.year(-57)}-000203', 'R7WM-2HCT-9KBE', -57, validDays: 180),
+    fee: 50,
+    receipt: 'OR-${DemoClock.year(-60)}-0040311',
+  );
+
+  // Barangay Certification, cancelled: the Agriculture Office took the
+  // resident's FishR registration instead.
+  final certFiled = DemoClock.iso(-71, hour: 15, minute: 26);
+  final cancelledCert = _base(
+    ref: _refAt('DOC', -71, 72),
+    type: 'dokyu',
+    key: 'brgy_cert_general',
+    status: 'Cancelled',
+    submitted: certFiled,
+    purpose: 'Requirement for the fuel subsidy for registered fisherfolk',
+    form: {'subject_name': name, 'age': _age(), 'purok': _purokNo, 'civil_status': DemoIdentity.civilStatus},
+    requirements: [
+      _req(1, id, status: 'Pending Review', attachable: false, file: _file(philsys, 412300, certFiled)),
+    ],
+    history: [
+      _step('Submitted', 'Under Verification', DemoClock.iso(-70, hour: 9, minute: 20), 'Barangay Secretary'),
+      _step('Under Verification', 'Cancelled', DemoClock.iso(-70, hour: 14, minute: 45), 'Barangay Secretary'),
+    ],
+  )
+    ..['decision_remarks'] =
+        'Cancelled at your request: the City Agriculture Office accepted your FishR registration for the fuel subsidy, '
+        'so this certification is no longer needed. No fee was charged.'
+    ..['workflow'] = _workflow('brgy_cert_general', 2, doneAt: [certFiled, DemoClock.iso(-70, hour: 9, minute: 20)], stopped: true);
+
+  // Certified copy of the marriage certificate, for the SSS.
+  final marriage = _releasedDoc(
+    ref: _refAt('DOC', -90, 63),
+    key: 'mcro_marriage',
+    filed: -90,
+    filedHour: 8,
+    purpose: 'SSS requirement: naming my wife as my beneficiary',
+    form: {
+      'requester_name': name,
+      'relationship': 'Husband',
+      'husband_name': name,
+      'wife_name': 'Maria Reyes Gonzales',
+      'date_of_marriage': '2010-05-22',
+      'place_of_marriage': 'Pilar, Sorsogon',
+      'number_of_copies': '1',
+    },
+    requirements: _accepted([
+      (id, philsys, 412300),
+      ('Details of the record being requested (names of husband and wife, date of marriage)', 'marriage-record-details.pdf', 58100),
+    ]),
+    checker: 'Civil Registry Clerk',
+    steps: [(1, 10), (2, 15), (3, 9), (4, 14)],
+    issued: _issued('PIL-MC-${DemoClock.year(-86)}-000058', 'M4QX-7LRD-2PNA', -86),
+    fee: 155,
+    receipt: 'OR-${DemoClock.year(-90)}-0037104',
+  );
+
+  // Certified copy of the daughter's birth certificate, for school.
+  final daughterBirth = _releasedDoc(
+    ref: _refAt('DOC', -101, 57),
+    key: 'mcro_live_birth',
+    filed: -101,
+    filedHour: 9,
+    purpose: "School enrollment requirement for my daughter (Grade 2)",
+    form: {
+      'requester_name': name,
+      'requester_relationship': 'Father',
+      'relationship': 'Father',
+      'child_name': daughter,
+      'subject_name': daughter,
+      'sex': 'Female',
+      'date_of_birth': DemoIdentity.secondChildBirthdate,
+      'place_of_birth': 'Pilar, Sorsogon',
+      'mother_maiden_name': 'Maria Reyes Gonzales',
+      'mother_citizenship': 'Filipino',
+      'father_name': name,
+      'father_citizenship': 'Filipino',
+      'number_of_copies': '1',
+    },
+    requirements: _accepted([
+      (id, philsys, 412300),
+      ('Details of the record being requested', 'birth-record-details-angela.pdf', 61800),
+    ]),
+    checker: 'Civil Registry Clerk',
+    steps: [(1, 11), (2, 10), (4, 15), (6, 9)],
+    issued: _issued('PIL-LB-${DemoClock.year(-95)}-000412', 'B9KD-3TXW-6MQE', -95),
+    fee: 155,
+    receipt: 'OR-${DemoClock.year(-101)}-0035880',
+  );
+
+  // Barangay Certification for the City's fishing-gear assistance.
+  final gearCert = _releasedDoc(
+    ref: _refAt('DOC', -152, 40),
+    key: 'brgy_cert_general',
+    filed: -152,
+    filedHour: 14,
+    purpose: "Requirement for the City Agriculture Office's fishing-gear assistance for registered fisherfolk",
+    form: {'subject_name': name, 'age': _age(), 'purok': _purokNo, 'civil_status': DemoIdentity.civilStatus},
+    requirements: _accepted([(id, philsys, 412300)]),
+    checker: 'Barangay Secretary',
+    steps: [(1, 8), (1, 13), (1, 16), (2, 9)],
+    issued: _issued('PIL-BCT-${DemoClock.year(-150)}-000097', 'G2NV-8RKA-5WTD', -150, validDays: 90),
+    fee: 50,
+    receipt: 'OR-${DemoClock.year(-152)}-0029417',
+  );
+
+  // Barangay indigency, for the burial assistance (below).
+  final burialIndigency = _releasedDoc(
+    ref: _refAt('DOC', -208, 22),
+    key: 'brgy_indigency',
+    filed: -208,
+    filedHour: 8,
+    purpose: ['Burial Assistance'],
+    form: paper,
+    requirements: _accepted([
+      (id, philsys, 412300),
+      ('Barangay Certification of Indigency', 'barangay-certification-indigency.pdf', 149300),
+      ('Brief interview / case assessment with the City Social Welfare and Development Office', null, 0),
+    ]),
+    checker: 'Barangay Secretary',
+    steps: [(0, 13), (1, 10), (1, 15), (2, 8)],
+    issued: _issued('PIL-BI-${DemoClock.year(-206)}-000031', 'H6TA-4PQZ-8NVC', -206, validDays: 90),
+  );
+
+  // Cedula for the year: assessed on the resident's income, paid and
+  // released the same morning.
+  final cedulaFiled = DemoClock.year(-300);
+  final cedula = _releasedDoc(
+    ref: _refAt('DOC', -300, 6),
+    key: 'dokyu_cedula',
+    filed: -300,
+    filedHour: 8,
+    purpose: 'Community tax certificate for the year',
+    form: {
+      'full_name': name,
+      'address': DemoIdentity.address,
+      'citizenship': 'Filipino',
+      'civil_status': DemoIdentity.civilStatus,
+      'occupation': DemoIdentity.occupation,
+      'employer_or_business': 'Self-employed (fishing)',
+      'annual_income': '₱120,000.00',
+      'or_number': 'OR-$cedulaFiled-0002186',
+      'amount_paid': '₱125.00',
+    },
+    requirements: _accepted([
+      (id, philsys, 412300),
+      ('Proof of income or Certificate of Employment (if applicable)', 'income-declaration.pdf', 72400),
+    ]),
+    checker: 'Revenue Collection Clerk',
+    steps: [(0, 8), (0, 9), (0, 10), (0, 10)],
+    issued: _issued('CTC-$cedulaFiled-01842377', 'C5RW-9DKM-3HXA', -300),
+    fee: 125,
+    receipt: 'OR-$cedulaFiled-0002186',
+  );
+
+  // Last year's Barangay Business Clearance for the fish stall.
+  const lastYear = -357;
+  final oldBusiness = _releasedDoc(
+    ref: _refAt('DOC', lastYear, DemoClock.year(lastYear) == DemoClock.now.year ? 2 : 486),
+    key: 'brgy_business_clearance',
+    filed: lastYear,
+    filedHour: 9,
+    purpose: 'Renewal of the stall permit at the Pilar public market',
+    form: {
+      'applicant_name': name,
+      'age': '${int.parse(_age()) - 1}',
+      'purok': _purokNo,
+      'business_type': 'retail of fresh fish',
+      'years_operating': '3',
+      'capital_figures': '₱12,000.00',
+      'capital_words': 'Twelve Thousand Pesos',
+    },
+    requirements: _accepted([
+      (id, philsys, 412300),
+      ('Proof of business location (lease contract or land title)', 'market-stall-lease.pdf', 233600),
+    ]),
+    checker: 'Barangay Secretary',
+    steps: [(1, 10), (2, 11), (2, 15), (3, 9)],
+    issued: _issued('PIL-BBC-${DemoClock.year(lastYear + 3)}-000221', 'Z8LC-5MRQ-1VPW', lastYear + 3, validDays: 365),
+    fee: 100,
+    receipt: 'OR-${DemoClock.year(lastYear)}-0098815',
+  );
+
+  // Medical Assistance for the son's pneumonia admission: released.
+  final medFiled = DemoClock.iso(-272, hour: 8, minute: 4);
+  final medReleased = DemoClock.iso(-264, hour: 10, minute: 40);
+  final sonMedical = _base(
+    ref: _refAt('AST', -272, 5),
+    type: 'tulong',
+    key: 'tulong_medical',
+    status: 'Completed',
+    submitted: medFiled,
+    purpose: "Hospital bill after my son's four-day admission for pneumonia",
+    form: {'patient_name': son, 'relationship_to_patient': 'Father'},
+    requirements: _accepted([
+      (id, philsys, 412300),
+      ("Medical Abstract or Doctor's prescription", 'medical-abstract-jose.pdf', 301200),
+      ('Hospital bill or Statement of Account', 'statement-of-account-jose.jpg', 488000),
+      ('Barangay Certificate of Indigency', 'barangay-indigency-feb.pdf', 150700),
+    ])(medFiled),
+    history: [
+      _step('Submitted', 'Initial Screening', DemoClock.iso(-271, hour: 9, minute: 15), 'Social Welfare Officer'),
+      _step('Initial Screening', 'Assessment', DemoClock.iso(-270, hour: 10, minute: 30), 'Social Welfare Officer'),
+      _step('Assessment', 'For Approval', DemoClock.iso(-269, hour: 14, minute: 0), 'Social Welfare Officer'),
+      _step('For Approval', 'Assistance Processing', DemoClock.iso(-268, hour: 11, minute: 20), 'Approving Officer'),
+      _step('Assistance Processing', 'Ready for Release', DemoClock.iso(-266, hour: 9, minute: 0), 'Disbursing Officer'),
+      _step('Ready for Release', 'Completed', medReleased, 'Disbursing Officer'),
+    ],
+  )
+    ..['assistance'] = {
+      'approved_amount': '2500.00',
+      'released_amount': '2500.00',
+      'release_reference': 'DV-${DemoClock.year(-264)}-0005',
+      'released_at': medReleased,
+      'processing_kind': 'cash',
+    }
+    ..['workflow'] = _workflow('tulong_medical', 4, doneAt: [medFiled, DemoClock.iso(-270, hour: 10, minute: 30), DemoClock.iso(-268, hour: 11, minute: 20), medReleased]);
+
+  // Educational Assistance, first try: filed after the deadline.
+  final eduFiled = DemoClock.iso(-236, hour: 19, minute: 48);
+  final eduRejected = DemoClock.iso(-228, hour: 10, minute: 10);
+  final lateEducational = _base(
+    ref: _refAt('AST', -236, 9),
+    type: 'tulong',
+    key: 'tulong_educational',
+    status: 'Rejected',
+    submitted: eduFiled,
+    purpose: 'School expenses for my son, Grade 8',
+    form: {'student_name': son, 'yearOrGradeLevel': 'Grade 8', 'fatherOccupation': DemoIdentity.occupation},
+    requirements: _accepted([
+      ('Certificate of Enrollment', 'certificate-of-enrollment-g8.pdf', 121700),
+      ('Valid Government-Issued ID', philsys, 412300),
+      ('Barangay Certificate of Indigency', 'barangay-indigency-feb.pdf', 150700),
+    ])(eduFiled),
+    history: [
+      _step('Submitted', 'Initial Screening', DemoClock.iso(-233, hour: 9, minute: 40), 'Scholarship Coordinator'),
+      _step('Initial Screening', 'Rejected', eduRejected, 'Scholarship Coordinator'),
+    ],
+  )
+    ..['decision_remarks'] =
+        'Your application arrived after this round had closed, so the committee could not include it. Please apply '
+        'again when the next round opens; it will be announced in Balita.'
+    ..['workflow'] = _workflow('tulong_educational', 1, doneAt: [eduFiled], stopped: true);
+
+  // Burial Assistance for the resident's late father: released.
+  final burialFiled = DemoClock.iso(-205, hour: 9, minute: 22);
+  final burialReleased = DemoClock.iso(-199, hour: 14, minute: 5);
+  final burial = _base(
+    ref: _refAt('AST', -205, 11),
+    type: 'tulong',
+    key: 'tulong_burial',
+    status: 'Completed',
+    submitted: burialFiled,
+    purpose: 'Funeral expenses of my father',
+    form: {
+      'deceased_name': 'Rogelio Mercado Dela Cruz',
+      'relationship_to_deceased': 'Son',
+      'date_of_death': DemoClock.ymd(-210),
+      'claimant_name': name,
+    },
+    requirements: _accepted([
+      ('Death Certificate', 'death-certificate.pdf', 204500),
+      ('Valid ID of claimant', philsys, 412300),
+      ('Proof of relationship to the deceased', 'psa-birth-certificate-juan.pdf', 315392),
+      ('Barangay Certificate of Indigency', 'barangay-indigency-burial.pdf', 149300),
+    ])(burialFiled),
+    history: [
+      _step('Submitted', 'Initial Screening', DemoClock.iso(-205, hour: 13, minute: 30), 'Social Welfare Officer'),
+      _step('Initial Screening', 'Assessment', DemoClock.iso(-204, hour: 9, minute: 10), 'Social Welfare Officer'),
+      _step('Assessment', 'For Approval', DemoClock.iso(-203, hour: 11, minute: 0), 'Social Welfare Officer'),
+      _step('For Approval', 'Assistance Processing', DemoClock.iso(-202, hour: 15, minute: 25), 'Approving Officer'),
+      _step('Assistance Processing', 'Ready for Release', DemoClock.iso(-200, hour: 9, minute: 0), 'Disbursing Officer'),
+      _step('Ready for Release', 'Completed', burialReleased, 'Disbursing Officer'),
+    ],
+  )
+    ..['assistance'] = {
+      'approved_amount': '5000.00',
+      'released_amount': '5000.00',
+      'release_reference': 'DV-${DemoClock.year(-199)}-0011',
+      'released_at': burialReleased,
+      'processing_kind': 'cash',
+    }
+    ..['workflow'] = _workflow('tulong_burial', 4, doneAt: [burialFiled, DemoClock.iso(-204, hour: 9, minute: 10), DemoClock.iso(-202, hour: 15, minute: 25), burialReleased]);
+
+  return [
+    jobClearance,
+    postalResidency,
+    cancelledCert,
+    marriage,
+    daughterBirth,
+    gearCert,
+    burialIndigency,
+    cedula,
+    oldBusiness,
+    sonMedical,
+    lateEducational,
+    burial,
+  ];
 }
 
 /// A detail as the server sends it: the stored request plus what follows
@@ -947,11 +1433,11 @@ List<Map<String, dynamic>> _uploads() {
 final List<Map<String, dynamic>> _schedules = [
   {
     'id': 1,
-    'place': 'Office of the Municipal Civil Registrar',
+    'place': 'Office of the City Civil Registrar',
     'label': 'Civil registry filing and claiming',
     'service': null,
     'service_key': null,
-    'office': 'Office of the Municipal Civil Registrar',
+    'office': 'Office of the City Civil Registrar',
     'weekdays': [1, 2, 3, 4, 5],
     'start_time': '08:00',
     'end_time': '17:00',
@@ -961,11 +1447,11 @@ final List<Map<String, dynamic>> _schedules = [
   },
   {
     'id': 2,
-    'place': 'Municipal Social Welfare and Development Office',
+    'place': 'City Social Welfare and Development Office',
     'label': 'Assistance interviews and releases',
     'service': null,
     'service_key': null,
-    'office': 'Municipal Social Welfare and Development Office',
+    'office': 'City Social Welfare and Development Office',
     'weekdays': [1, 2, 3, 4, 5],
     'start_time': '08:00',
     'end_time': '12:00',
@@ -989,11 +1475,11 @@ final List<Map<String, dynamic>> _schedules = [
   },
   {
     'id': 4,
-    'place': 'Office of the Municipal Mayor',
+    'place': 'Office of the City Mayor',
     'label': 'Educational assistance payout',
     'service': 'Educational Assistance',
     'service_key': 'tulong_educational',
-    'office': 'Office of the Municipal Mayor',
+    'office': 'Office of the City Mayor',
     'weekdays': [2, 4],
     'start_time': '13:00',
     'end_time': '16:00',
@@ -1166,9 +1652,9 @@ List<Map<String, dynamic>> get _appointments => _appointmentsSeed ??= () {
       ref: 'APT-$y-000188',
       status: 'Cancelled',
       schedule: barangay,
-      date: DemoClock.day(-9),
+      date: _prevOpen(-9, barangay),
       start: '10:00',
-      purpose: 'Follow up on my barangay certification',
+      purpose: 'Ask what to bring for the renewal of our stall\'s business clearance',
       cancelReason: 'Went out to sea that day.',
       cancelledBy: 'resident',
     ),
@@ -1176,14 +1662,95 @@ List<Map<String, dynamic>> get _appointments => _appointmentsSeed ??= () {
       ref: 'APT-$y-000171',
       status: 'Completed',
       schedule: barangay,
-      date: DemoClock.day(-18),
+      date: _prevOpen(-18, barangay),
       start: '08:30',
       purpose: 'Claim my Certificate of Indigency',
       service: 'Certificate of Indigency',
       requestRef: 'PIL-DOC-$y-000102',
     ),
+    ..._pastAppointments(),
   ];
 }();
+
+/// The last day on or before [days] from today that [schedule] is open.
+DateTime _prevOpen(int days, Map<String, dynamic> schedule) {
+  final open = (schedule['weekdays'] as List).cast<int>();
+  var d = DemoClock.day(days);
+  while (!open.contains(d.weekday)) {
+    d = DateTime(d.year, d.month, d.day - 1);
+  }
+  return d;
+}
+
+/// Visits from earlier in the year: claims, interviews and one missed.
+List<Map<String, dynamic>> _pastAppointments() {
+  final mcro = _schedules[0];
+  final mswdo = _schedules[1];
+  final barangay = _schedules[2];
+  String apt(int days, int seq) => 'APT-${DemoClock.year(days)}-${seq.toString().padLeft(6, '0')}';
+  return [
+    _appointment(
+      ref: apt(-46, 147),
+      status: 'Completed',
+      schedule: barangay,
+      date: _prevOpen(-46, barangay),
+      start: '09:30',
+      purpose: 'Claim my Barangay Clearance',
+      service: 'Barangay Clearance',
+      requestRef: _refAt('DOC', -48, 88),
+    ),
+    _appointment(
+      ref: apt(-43, 152),
+      status: 'Completed',
+      schedule: mswdo,
+      date: _prevOpen(-43, mswdo),
+      start: '08:30',
+      purpose: 'Interview for my financial assistance',
+      service: 'Financial Assistance (AICS)',
+      requestRef: 'PIL-AST-${_year()}-000021',
+    ),
+    _appointment(
+      ref: apt(-95, 109),
+      status: 'Completed',
+      schedule: mcro,
+      date: _prevOpen(-95, mcro),
+      start: '14:00',
+      purpose: "Claim the certified copy of my daughter's birth certificate",
+      service: 'Certificate of Live Birth (Certified Copy)',
+      requestRef: _refAt('DOC', -101, 57),
+    ),
+    _appointment(
+      ref: apt(-87, 118),
+      status: 'No Show',
+      schedule: mcro,
+      date: _prevOpen(-87, mcro),
+      start: '10:30',
+      purpose: 'Claim the certified copy of our marriage certificate',
+      service: 'Certified Copy of Marriage Certificate',
+      requestRef: _refAt('DOC', -90, 63),
+    ),
+    _appointment(
+      ref: apt(-203, 51),
+      status: 'Completed',
+      schedule: mswdo,
+      date: _prevOpen(-203, mswdo),
+      start: '09:00',
+      purpose: 'Interview for the burial assistance for my father',
+      service: 'Burial Assistance (AICS)',
+      requestRef: _refAt('AST', -205, 11),
+    ),
+    _appointment(
+      ref: apt(-270, 24),
+      status: 'Completed',
+      schedule: mswdo,
+      date: _prevOpen(-270, mswdo),
+      start: '10:00',
+      purpose: "Assessment for my son's medical assistance",
+      service: 'Medical Assistance (AICS)',
+      requestRef: _refAt('AST', -272, 5),
+    ),
+  ];
+}
 
 int _nextAppointment = 215;
 
@@ -1272,12 +1839,61 @@ DemoReply _cancelAppointment(String ref, Map<String, dynamic>? body) {
 // GET /citizen/certificates (WelfareSessionsController::certificates)
 // ---------------------------------------------------------------------------
 
+/// An e-certificate from an event the resident attended (the same events,
+/// codes and dates as the Events tab: content_demo.dart).
+Map<String, dynamic> _eventCertificate({
+  required String key,
+  required String title,
+  required int eventDay,
+  required String venue,
+  required int seq,
+  required String serial,
+  required String office,
+  required String signedBy,
+}) {
+  final issuedDay = eventDay + 2;
+  final control = 'EVT-${DemoClock.year(issuedDay)}-${seq.toString().padLeft(6, '0')}';
+  final verifyUrl = '${DemoIdentity.verifyBase}?code=$serial';
+  return {
+    'source': 'event',
+    'event_key': key,
+    'control_number': control,
+    'title': 'Certificate of Participation',
+    'issued_on': DemoClock.ymd(issuedDay),
+    'event': {'key': key, 'title': title, 'date': DemoClock.ymd(eventDay), 'venue': venue},
+    'session': null,
+    'request_ref': null,
+    'role': 'attendee',
+    'verify_url': verifyUrl,
+    'verification_code': serial.replaceAll('-', ''),
+    'holder_names': [DemoIdentity.fullName],
+    'document': {
+      'control_number': control,
+      'serial': serial,
+      'verify_url': verifyUrl,
+      'issued_on': DemoClock.ymd(issuedDay),
+      'revoked': false,
+      'field_values': {
+        'cert_title': 'Certificate of Participation',
+        'cert_subtitle': title,
+        'applicant': DemoIdentity.fullName,
+        'event_date': DemoClock.ymd(eventDay),
+        'venue': venue,
+        'office': office,
+        'signatories': [
+          {'name': signedBy, 'position': office},
+        ],
+      },
+    },
+  };
+}
+
 final List<Map<String, dynamic>> _certificates = () {
-  final y = _year();
+  final y = DemoClock.year(-25);
   final couple = [DemoIdentity.fullName, '${DemoIdentity.spouseFirstName} ${DemoIdentity.spouseLastName}'];
   final sessionDay = DemoClock.ymd(-26);
-  final eventDay = DemoClock.ymd(-52);
-  const mswdo = 'Municipal Social Welfare and Development Office';
+  const mswdo = 'City Social Welfare and Development Office';
+  final verifyUrl = '${DemoIdentity.verifyBase}?code=RPFP-9M2K-4QXA';
   return <Map<String, dynamic>>[
     {
       'source': 'session',
@@ -1285,16 +1901,16 @@ final List<Map<String, dynamic>> _certificates = () {
       'control_number': 'PIL-RPFP-$y-000031',
       'title': 'Certificate of Attendance',
       'issued_on': DemoClock.ymd(-25),
-      'session': {'ref': 'SES-$y-0014', 'date': sessionDay, 'venue': 'MSWDO Function Room, ${DemoIdentity.cityHall}'},
+      'session': {'ref': 'SES-$y-0014', 'date': sessionDay, 'venue': 'CSWDO Function Room, ${DemoIdentity.cityHall}'},
       'request_ref': null,
       'role': 'applicant',
-      'verify_url': 'https://demo.pilar.invalid/verify?code=RPFP-9M2K-4QXA',
+      'verify_url': verifyUrl,
       'verification_code': 'RPFP9M2K4QXA',
       'holder_names': couple,
       'document': {
         'control_number': 'PIL-RPFP-$y-000031',
         'serial': 'RPFP-9M2K-4QXA',
-        'verify_url': 'https://demo.pilar.invalid/verify?code=RPFP-9M2K-4QXA',
+        'verify_url': verifyUrl,
         'issued_on': DemoClock.ymd(-25),
         'revoked': false,
         'field_values': {
@@ -1303,7 +1919,7 @@ final List<Map<String, dynamic>> _certificates = () {
           'holder_names': couple,
           'applicant': couple.join(' and '),
           'session_date': sessionDay,
-          'venue': 'MSWDO Function Room, ${DemoIdentity.cityHall}',
+          'venue': 'CSWDO Function Room, ${DemoIdentity.cityHall}',
           'office_name': mswdo,
           'signed_by': 'team',
           'signatories': [
@@ -1312,37 +1928,36 @@ final List<Map<String, dynamic>> _certificates = () {
         },
       },
     },
-    {
-      'source': 'event',
-      'event_key': 'coastal-cleanup-dao',
-      'control_number': 'EVT-$y-000058',
-      'title': 'Certificate of Participation',
-      'issued_on': DemoClock.ymd(-50),
-      'event': {'key': 'coastal-cleanup-dao', 'title': 'Coastal Clean-up Drive', 'date': eventDay, 'venue': 'Barangay ${DemoIdentity.barangay} shoreline'},
-      'session': null,
-      'request_ref': null,
-      'role': 'attendee',
-      'verify_url': 'https://demo.pilar.invalid/verify?code=EVT5-8HDR-7WQP',
-      'verification_code': 'EVT58HDR7WQP',
-      'holder_names': [DemoIdentity.fullName],
-      'document': {
-        'control_number': 'EVT-$y-000058',
-        'serial': 'EVT5-8HDR-7WQP',
-        'issued_on': DemoClock.ymd(-50),
-        'revoked': false,
-        'field_values': {
-          'cert_title': 'Certificate of Participation',
-          'cert_subtitle': 'Coastal Clean-up Drive',
-          'applicant': DemoIdentity.fullName,
-          'event_date': eventDay,
-          'venue': 'Barangay ${DemoIdentity.barangay} shoreline',
-          'office': 'Municipal Disaster Risk Reduction and Management Office',
-          'signatories': [
-            {'name': 'Disaster Risk Reduction Officer', 'position': 'Municipal Disaster Risk Reduction and Management Office'},
-          ],
-        },
-      },
-    },
+    _eventCertificate(
+      key: 'evt-tree-planting',
+      title: 'Tree Planting Activity',
+      eventDay: -40,
+      venue: 'Mangrove area, Barangay Calongay',
+      seq: 71,
+      serial: 'TRE7-4MXK-9PDA',
+      office: 'City Environment and Natural Resources Office',
+      signedBy: 'City Environment and Natural Resources Officer',
+    ),
+    _eventCertificate(
+      key: 'evt-coastal-cleanup-dao',
+      title: 'Coastal Clean-up Drive: Dao Shoreline',
+      eventDay: -58,
+      venue: 'Barangay Dao shoreline, Purok 1',
+      seq: 58,
+      serial: 'EVT5-8HDR-7WQP',
+      office: 'City Disaster Risk Reduction and Management Office',
+      signedBy: 'City DRRM Officer',
+    ),
+    _eventCertificate(
+      key: 'evt-fish-processing-training',
+      title: 'Fish Processing Training for Fisherfolk Families',
+      eventDay: -95,
+      venue: 'Barangay Dao Covered Court',
+      seq: 34,
+      serial: 'FPT3-6NWR-8KAC',
+      office: 'City Agriculture Office',
+      signedBy: 'City Agriculturist',
+    ),
   ];
 }();
 

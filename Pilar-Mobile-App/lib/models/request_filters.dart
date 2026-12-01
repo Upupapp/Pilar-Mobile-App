@@ -4,7 +4,7 @@ import 'service_request.dart';
 /// Barangay-level vs LGU/Municipality-level — derived from an office name.
 /// Matches how Philippine LGU offices are actually named: a "Barangay Hall"
 /// issues barangay-level documents/assistance; every other office
-/// (Treasurer's, Municipal Social Welfare and Development Office, Civil
+/// (Treasurer's, City Social Welfare and Development Office, Civil
 /// Registrar, Business Permits and Licensing Office, etc.) is a
 /// municipal/LGU-level office.
 ///

@@ -12,6 +12,10 @@ class DemoClock {
     return DateTime(n.year, n.month, n.day).add(Duration(days: days));
   }
 
+  /// The year of the day [days] from today: a record is numbered in the
+  /// year it was filed (`PIL-DOC-2026-...`) and keeps that year as it ages.
+  static int year(int days) => day(days).year;
+
   /// `2026-12-05`.
   static String ymd(int days) {
     final d = day(days);

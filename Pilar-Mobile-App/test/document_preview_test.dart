@@ -170,7 +170,7 @@ void main() {
       expect(sheet.body, isNotEmpty, reason: meta.key);
       expect(sheet.isBarangay, meta.key.startsWith('brgy_'), reason: meta.key);
     }
-    expect(buildDocument(documentMetas['dokyu_indigency']!, const {}, barangay: 'X').disclaimer, contains('Municipal Social Welfare'));
+    expect(buildDocument(documentMetas['dokyu_indigency']!, const {}, barangay: 'X').disclaimer, contains('City Social Welfare'));
   });
 
   test("Your Document leaves out the slip's form number and signatories, as the website's Track Request", () {

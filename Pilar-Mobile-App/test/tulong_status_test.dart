@@ -33,7 +33,7 @@ Map<String, dynamic> _case(String status, {Map<String, dynamic>? assistance, Lis
   'service_key': 'tulong_educational',
   'status': status,
   'submitted': '2026-10-04T00:00:00Z',
-  'office': 'MSWDO',
+  'office': 'CSWDO',
   'requirements': const [],
   'needs_correction': const [],
   'assistance': ?assistance,
@@ -145,7 +145,7 @@ void main() {
 
     expect(r.assistance?.approvedAmount, '4000.00');
     expect(r.assistance?.releaseReference, 'DV-2026-0042');
-    expect(r.assistance?.office, 'MSWDO');
+    expect(r.assistance?.office, 'CSWDO');
     expect(pesoText(r.assistance?.releasedAmount), '₱4,000.00');
   });
 

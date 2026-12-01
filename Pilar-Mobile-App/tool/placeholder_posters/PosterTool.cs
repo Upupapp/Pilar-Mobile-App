@@ -167,9 +167,7 @@ public static class PosterTool
             using (var b = new SolidBrush(Gold)) g.FillRectangle(b, 0, H - 76, W, 6);
             using (var b = new SolidBrush(Navy950)) g.FillRectangle(b, 0, H - 70, W, 70);
             using (var f = new Font("Segoe UI", 22, FontStyle.Bold, GraphicsUnit.Pixel))
-                Text(g, "Pilar City Mobile  ·  Serbisyong tapat, para sa lahat.", f, Color.White, new RectangleF(0, H - 64, W, 34));
-            using (var f = new Font("Segoe UI", 14, FontStyle.Bold, GraphicsUnit.Pixel))
-                Spaced(g, "PLACEHOLDER ARTWORK", f, Gold200, W / 2f, H - 28, 3f);
+                Text(g, "Pilar City Mobile  ·  Serbisyong tapat, para sa lahat.", f, Color.White, new RectangleF(0, H - 70, W, 70), StringAlignment.Center, StringAlignment.Center);
 
             bmp.Save(s.OutPath, s.OutPath.EndsWith(".jpg") ? ImageFormat.Jpeg : ImageFormat.Png);
         }
@@ -321,9 +319,7 @@ public static class PosterTool
             using (var b = new LinearGradientBrush(new Rectangle(0, 1462, W, 74), Navy, Navy700, 0f)) g.FillRectangle(b, 0, 1462, W, 74);
             using (var b = new SolidBrush(Gold)) g.FillRectangle(b, 0, 1456, W, 6);
             using (var f = new Font("Segoe UI", 22, FontStyle.Bold, GraphicsUnit.Pixel))
-                Text(g, "Pilar City Mobile  ·  Serbisyong tapat, para sa lahat.", f, Color.White, new RectangleF(0, 1470, W, 36));
-            using (var f = new Font("Segoe UI", 14, FontStyle.Bold, GraphicsUnit.Pixel))
-                Spaced(g, "PLACEHOLDER ARTWORK", f, Gold200, W / 2f, 1506, 3f);
+                Text(g, "Pilar City Mobile  ·  Serbisyong tapat, para sa lahat.", f, Color.White, new RectangleF(0, 1462, W, 74), StringAlignment.Center, StringAlignment.Center);
 
             bmp.Save(s.OutPath, ImageFormat.Png);
         }

@@ -177,7 +177,7 @@ class _NewRequestScreenState extends State<NewRequestScreen> {
 
   Future<void> _submit() async {
     // The purpose is optional, as on the website and the server (19 Nov
-    // MSWDO guide review: the app refused an empty one).
+    // CSWDO guide review: the app refused an empty one).
     final feeError = FeeInputs.validate(widget.item.feeInputs, _feeControllers);
     if (feeError != null) {
       setState(() => _error = feeError);

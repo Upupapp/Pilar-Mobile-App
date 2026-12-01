@@ -40,13 +40,21 @@ DemoReply? handleRecordsDemo(DemoRequest r) {
 
 String get _yr => '${DemoClock.now.year}';
 
+/// The year of a record made [days] from today.
+int _yrAt(int days) => DemoClock.year(days);
+
 String _seq(int n, [int width = 5]) => n.toString().padLeft(width, '0');
 
 /// The demo resident's household, as every record here names them.
 const _spouseName = '${DemoIdentity.spouseFirstName} ${DemoIdentity.spouseLastName}';
 const _childName = '${DemoIdentity.childFirstName} ${DemoIdentity.lastName}';
-const _childDob = '2016-02-09';
-const _spouseDob = '1992-09-21';
+const _daughterName = '${DemoIdentity.secondChildFirstName} ${DemoIdentity.lastName}';
+const _childDob = DemoIdentity.childBirthdate;
+const _daughterDob = DemoIdentity.secondChildBirthdate;
+const _spouseDob = DemoIdentity.spouseBirthdate;
+
+/// When the account was opened and verified (about eleven months ago).
+const _joined = -DemoIdentity.joinedDaysAgo;
 
 DemoReply _notFound(String what) => DemoReply.error(
   404,
@@ -108,12 +116,24 @@ final Map<String, dynamic> _profileView = {
         'relation': 'Son',
         'occupation': 'Student',
         'livelihood': null,
+        'education': 'High School',
+        'contact': null,
+      },
+      {
+        'ref': 'RES-2026-900004',
+        'name': _daughterName,
+        'sex': 'Female',
+        'dob': _daughterDob,
+        'civil_status': 'Single',
+        'relation': 'Daughter',
+        'occupation': 'Student',
+        'livelihood': null,
         'education': 'Elementary',
         'contact': null,
       },
     ],
   },
-  'submitted_at': DemoClock.iso(-45, hour: 10),
+  'submitted_at': DemoClock.iso(_joined + 13, hour: 10),
   'review': null,
   'registry_match': null,
 };
@@ -166,10 +186,10 @@ Map<String, dynamic> _card() => {
   'civil_status': DemoIdentity.civilStatus,
   'status': 'Approved',
   'valid': true,
-  'issued_at': DemoClock.ymd(-40),
+  'issued_at': DemoClock.ymd(_joined + 6),
   // The signed payload staff check at /verify-id/{payload}; the app only
   // draws it (test/support/wallet_fixture.dart's shape).
-  'qr': 'PILID|${DemoIdentity.accountNo}|demo-signature',
+  'qr': 'PILID|${DemoIdentity.accountNo}|q7Xk2NwR9tLm4VbE8sJc',
   'photo_url': null,
 };
 
@@ -193,17 +213,17 @@ final Map<int, Map<String, dynamic>> _walletDocs = {
     'name': 'Philippine National ID (PhilSys)',
     'issuer': 'Philippine Statistics Authority',
     'expires_on': null,
-    'uploaded_at': DemoClock.iso(-42, hour: 8, minute: 15),
+    'uploaded_at': DemoClock.iso(_joined, hour: 8, minute: 15),
     'front_url': null,
     'back_url': null,
     'has_back': true,
     'document_status': 'checked_by_didit',
     'identity_check': 'checked',
-    'checked_at': DemoClock.iso(-42, hour: 8, minute: 17),
+    'checked_at': DemoClock.iso(_joined, hour: 8, minute: 17),
     'check_source': 'didit',
-    'number_last4': '0001',
+    'number_last4': '4318',
     'agency_verification': 'not_available',
-    'verified_at': DemoClock.iso(-42, hour: 8, minute: 17),
+    'verified_at': DemoClock.iso(_joined, hour: 8, minute: 17),
     'lgu_remarks': null,
     'id_number': null,
     'holder_name': DemoIdentity.fullName.toUpperCase(),
@@ -219,7 +239,7 @@ final Map<int, Map<String, dynamic>> _walletDocs = {
     'name': 'PhilHealth ID',
     'issuer': 'Philippine Health Insurance Corporation',
     'expires_on': null,
-    'uploaded_at': DemoClock.iso(-30, hour: 14, minute: 5),
+    'uploaded_at': DemoClock.iso(-300, hour: 14, minute: 5),
     'front_url': null,
     'back_url': null,
     'has_back': false,
@@ -227,11 +247,38 @@ final Map<int, Map<String, dynamic>> _walletDocs = {
     'identity_check': 'not_checked',
     'checked_at': null,
     'check_source': null,
-    'number_last4': null,
+    'number_last4': '7726',
     'agency_verification': 'not_available',
-    'verified_at': DemoClock.iso(-28, hour: 10),
+    'verified_at': DemoClock.iso(-298, hour: 10),
     'lgu_remarks': null,
-    'id_number': '00-000000000-1',
+    'id_number': null,
+    'holder_name': DemoIdentity.fullName.toUpperCase(),
+    'birthdate': DemoIdentity.birthdate,
+    'sex': DemoIdentity.sex,
+    'address': DemoIdentity.address,
+    'details': <String, dynamic>{},
+    'portrait_box': null,
+  },
+  // The Postal ID applied for with the barangay's residency certificate.
+  43: {
+    'id': 43,
+    'id_kind': 'postal',
+    'name': 'Postal ID',
+    'issuer': 'Philippine Postal Corporation',
+    'expires_on': DemoClock.ymd(-38 + 3 * 365),
+    'uploaded_at': DemoClock.iso(-31, hour: 18, minute: 40),
+    'front_url': null,
+    'back_url': null,
+    'has_back': true,
+    'document_status': 'verified_by_lgu',
+    'identity_check': 'not_checked',
+    'checked_at': null,
+    'check_source': null,
+    'number_last4': '5093',
+    'agency_verification': 'not_available',
+    'verified_at': DemoClock.iso(-29, hour: 11, minute: 20),
+    'lgu_remarks': null,
+    'id_number': null,
     'holder_name': DemoIdentity.fullName.toUpperCase(),
     'birthdate': DemoIdentity.birthdate,
     'sex': DemoIdentity.sex,
@@ -241,16 +288,18 @@ final Map<int, Map<String, dynamic>> _walletDocs = {
   },
 };
 
+int _nextWalletId = 300;
+
 Map<String, dynamic> _wallet() => {
   'identity': {
     'status': 'Verified',
     'source': 'didit',
-    'decided_at': DemoClock.iso(-42, hour: 8, minute: 20),
+    'decided_at': DemoClock.iso(_joined, hour: 8, minute: 20),
     'checked_document': {
       'type': 'Identity Card',
       'issuing_country': 'Philippines',
-      'number_last4': '0001',
-      'checked_at': DemoClock.iso(-42, hour: 8, minute: 17),
+      'number_last4': '4318',
+      'checked_at': DemoClock.iso(_joined, hour: 8, minute: 17),
     },
   },
   'residency': {'status': 'Approved', 'approval_revoked': false},
@@ -261,6 +310,54 @@ Map<String, dynamic> _wallet() => {
   'didit_check': {'kinds': <String>[]},
   'sector_ids': <Object>[],
 };
+
+/// A new ID from the Add ID form's fields (WalletService.addId); the
+/// server's own name and issuer for a listed kind.
+Map<String, dynamic> _addWalletId(Map<String, dynamic> b) {
+  String? text(String k) {
+    final v = b[k]?.toString().trim();
+    return v == null || v.isEmpty ? null : v;
+  }
+
+  final kind = text('id_kind') ?? 'other';
+  final listed = _walletIdTypes.where((t) => t['key'] == kind).firstOrNull;
+  final files = b['_files'] is Map ? b['_files'] as Map : const {};
+  final details = <String, dynamic>{
+    for (final e in b.entries)
+      if (e.key.startsWith('details[') && e.key.endsWith(']')) e.key.substring(8, e.key.length - 1): e.value,
+  };
+  final replaces = int.tryParse('${b['replaces']}');
+  if (replaces != null) _walletDocs.remove(replaces);
+  final id = _nextWalletId++;
+  final doc = <String, dynamic>{
+    'id': id,
+    'id_kind': kind,
+    'name': kind == 'other' || listed == null ? text('name') ?? 'Other ID' : listed['name'],
+    'issuer': kind == 'other' || listed == null ? text('issuer') : listed['issuer'],
+    'expires_on': text('expires_on'),
+    'uploaded_at': DemoClock.minutesAgo(0),
+    'front_url': null,
+    'back_url': null,
+    'has_back': files.containsKey('back'),
+    'document_status': 'uploaded',
+    'identity_check': 'not_checked',
+    'checked_at': null,
+    'check_source': null,
+    'number_last4': null,
+    'agency_verification': 'not_available',
+    'verified_at': null,
+    'lgu_remarks': null,
+    'id_number': text('id_number'),
+    'holder_name': text('holder_name'),
+    'birthdate': text('birthdate'),
+    'sex': text('sex'),
+    'address': text('address'),
+    'details': details,
+    'portrait_box': text('portrait_box'),
+  };
+  _walletDocs[id] = doc;
+  return doc;
+}
 
 DemoReply? _walletRoute(DemoRequest r) {
   final s = r.segments;
@@ -277,15 +374,10 @@ DemoReply? _walletRoute(DemoRequest r) {
     if (body['details'] is Map<String, dynamic>) doc['details'] = body['details'];
     return DemoReply(doc);
   }
-  // POST /citizen/wallet/ids (a photo upload, multipart): not kept by the demo.
-  if (s.length == 3 && s[2] == 'ids' && r.method == 'POST') {
-    return const DemoReply.error(
-      422,
-      code: 'DEMO_READ_ONLY',
-      en: 'The demo does not keep ID photos. Your demo wallet already has two IDs.',
-      fil: 'Hindi nag-iingat ng larawan ng ID ang demo. May dalawang ID na ang iyong demo wallet.',
-    );
-  }
+  // POST /citizen/wallet/ids (a photo upload, multipart): the ID joins the
+  // wallet, waiting for the City to check it, until the app closes. The
+  // photos themselves are not kept.
+  if (s.length == 3 && s[2] == 'ids' && r.method == 'POST') return DemoReply(_addWalletId(r.body ?? const {}));
   // POST /citizen/wallet/ids/check/{session}/sync: the scan's outcome.
   if (s.length == 6 && s[2] == 'ids' && s[3] == 'check' && s[5] == 'sync' && r.method == 'POST') {
     return DemoReply({'outcome': 'checked', 'reasons': <String>[], 'document': _walletDocs[41]});
@@ -297,73 +389,53 @@ DemoReply? _walletRoute(DemoRequest r) {
 // POST .../{id}/archive (also how a wallet ID is removed) -------------------
 // MasterFileService._fromPapeles; `category` is the origin tab (Dokyu/Tulong).
 
+Map<String, dynamic> _paper(int id, String name, String category, int bytes, String uploadedAt, {String status = 'Verified', String fileType = 'pdf'}) => {
+  'id': id,
+  'name': name,
+  'type': name,
+  'category': category,
+  'file_type': fileType,
+  'bytes': bytes,
+  'uploaded_at': uploadedAt,
+  'status': status,
+};
+
+/// Newest first: the papers the resident kept from a year of requests.
 final List<Map<String, dynamic>> _papeles = [
-  {
-    'id': 51,
-    'name': 'Barangay Clearance',
-    'type': 'Barangay Clearance',
-    'category': 'Dokyu',
-    'file_type': 'pdf',
-    'bytes': 184320,
-    'uploaded_at': DemoClock.iso(-12, hour: 15, minute: 40),
-    'status': 'Verified',
-  },
-  {
-    'id': 52,
-    'name': 'Certificate of Residency',
-    'type': 'Certificate of Residency',
-    'category': 'Dokyu',
-    'file_type': 'pdf',
-    'bytes': 162816,
-    'uploaded_at': DemoClock.iso(-60, hour: 11, minute: 5),
-    'status': 'Verified',
-  },
-  {
-    'id': 53,
-    'name': 'Medical Certificate',
-    'type': 'Medical Certificate',
-    'category': 'Tulong',
-    'file_type': 'pdf',
-    'bytes': 241664,
-    'uploaded_at': DemoClock.iso(-3, hour: 9, minute: 20),
-    'status': 'Pending Review',
-  },
-  {
-    'id': 54,
-    'name': 'Hospital Bill',
-    'type': 'Hospital Bill',
-    'category': 'Tulong',
-    'file_type': 'pdf',
-    'bytes': 98304,
-    'uploaded_at': DemoClock.iso(-3, hour: 9, minute: 22),
-    'status': 'Pending Review',
-  },
-  {
-    'id': 55,
-    'name': 'PSA Birth Certificate',
-    'type': 'PSA Birth Certificate',
-    'category': 'Supporting Documents',
-    'file_type': 'pdf',
-    'bytes': 315392,
-    'uploaded_at': DemoClock.iso(-90, hour: 13),
-    'status': 'Verified',
-  },
+  _paper(53, 'Medical Certificate', 'Tulong', 241664, DemoClock.iso(-3, hour: 9, minute: 20), status: 'Pending Review'),
+  _paper(54, 'Hospital Bill', 'Tulong', 98304, DemoClock.iso(-3, hour: 9, minute: 22), status: 'Pending Review'),
+  _paper(66, 'Certificate of Indigency', 'Dokyu', 151552, DemoClock.iso(-18, hour: 11, minute: 2)),
+  _paper(65, 'Certificate of Enrollment', 'Tulong', 128300, DemoClock.iso(-15, hour: 13, minute: 18)),
+  _paper(51, 'Barangay Clearance', 'Dokyu', 184320, DemoClock.iso(-46, hour: 15, minute: 40)),
+  _paper(52, 'Certificate of Residency', 'Dokyu', 162816, DemoClock.iso(-57, hour: 11, minute: 5)),
+  _paper(63, 'Certified Copy of Marriage Certificate', 'Dokyu', 204800, DemoClock.iso(-84, hour: 16, minute: 12)),
+  _paper(62, 'Certificate of Live Birth: Angela', 'Dokyu', 196608, DemoClock.iso(-95, hour: 14, minute: 30)),
+  _paper(61, 'FishR Registration (BFAR)', 'Supporting Documents', 143360, DemoClock.iso(-153, hour: 19, minute: 5), fileType: 'jpg'),
+  _paper(60, 'Death Certificate', 'Tulong', 204500, DemoClock.iso(-205, hour: 9, minute: 18)),
+  _paper(57, 'Cedula (Community Tax Certificate)', 'Dokyu', 88064, DemoClock.iso(-300, hour: 11, minute: 30), fileType: 'jpg'),
+  _paper(55, 'PSA Birth Certificate', 'Supporting Documents', 315392, DemoClock.iso(-318, hour: 13)),
 ];
 
-int _nextPapelesId = 60;
+int _nextPapelesId = 80;
 
 DemoReply? _papelesRoute(DemoRequest r) {
   final s = r.segments;
   if (s.length == 2) {
     if (r.isGet) return DemoReply(_papeles);
     if (r.method == 'POST') {
-      // MasterFileService.addToWallet (multipart: the name is not readable here).
+      // MasterFileService.addToWallet (multipart: the name and the file's
+      // own name are read; the file itself is not kept).
+      final b = r.body ?? const <String, dynamic>{};
+      final files = b['_files'] is Map ? b['_files'] as Map : const {};
+      final fileName = '${files['file'] ?? ''}';
+      final dot = fileName.lastIndexOf('.');
+      final name = '${b['name'] ?? ''}'.trim();
       final row = {
         'id': _nextPapelesId++,
-        'name': (r.body?['name'] as String?) ?? 'Supporting document',
-        'type': 'Supporting document',
+        'name': name.isEmpty ? 'Supporting document' : name,
+        'type': name.isEmpty ? 'Supporting document' : name,
         'category': 'Supporting Documents',
-        'file_type': 'pdf',
+        'file_type': dot < 0 ? 'pdf' : fileName.substring(dot + 1).toLowerCase(),
         'bytes': 120000,
         'uploaded_at': DemoClock.minutesAgo(0),
         'status': 'Pending Review',
@@ -393,48 +465,78 @@ DemoReply? _papelesRoute(DemoRequest r) {
 // ---- Office records: GET /citizen/records ---------------------------------
 // ResidentRecord.fromApi (type dokyu/tulong only).
 
+/// What offices recorded for the resident at their own counters, or brought
+/// over from their files from before the app.
 List<Map<String, dynamic>> _records() => [
   {
-    'ref': 'PIL-AST-$_yr-000017',
-    'type': 'tulong',
-    'service': 'Medical Assistance (AICS)',
-    'service_key': null,
-    'office': 'City Social Welfare and Development Office',
-    'status': 'Completed',
-    'date': DemoClock.ymd(-9),
-    'amount': '3000.00',
-    'purpose': 'Hospital bill',
-    'reference': 'AICS-$_yr-0117',
-    'from_office': true,
-    'imported': true,
-  },
-  {
-    'ref': 'PIL-AST-2025-000094',
+    'ref': 'PIL-AST-${_yrAt(-23)}-000029',
     'type': 'tulong',
     'service': 'Food / Relief Assistance',
     'service_key': null,
-    'office': 'City Social Welfare and Development Office',
+    'office': 'City Disaster Risk Reduction and Management Office',
     'status': 'Completed',
-    'date': DemoClock.ymd(-390),
+    'date': DemoClock.ymd(-23),
     'amount': null,
-    'purpose': 'Typhoon relief',
-    'reference': 'REL-2025-0412',
+    'purpose': 'Flood evacuation: family food pack and hygiene kit',
+    'reference': 'REL-${_yrAt(-23)}-00118',
     'from_office': true,
-    'imported': true,
+    'imported': false,
   },
   {
-    'ref': 'PIL-DOC-$_yr-000019',
+    'ref': 'PIL-AST-${_yrAt(-130)}-000014',
+    'type': 'tulong',
+    'service': 'Food / Relief Assistance',
+    'service_key': null,
+    'office': 'City Disaster Risk Reduction and Management Office',
+    'status': 'Completed',
+    'date': DemoClock.ymd(-130),
+    'amount': null,
+    'purpose': 'Typhoon evacuation: family food packs and a sleeping kit',
+    'reference': 'REL-${_yrAt(-130)}-00064',
+    'from_office': true,
+    'imported': false,
+  },
+  {
+    'ref': 'PIL-DOC-${_yrAt(-265)}-000019',
     'type': 'dokyu',
     'service': 'Certificate of Residency',
     'service_key': null,
     'office': 'Barangay Dao',
     'status': 'Released',
     'date': DemoClock.ymd(-265),
-    'amount': null,
+    'amount': '50.00',
     'purpose': 'Bank account opening',
-    'reference': null,
+    'reference': 'OR-${_yrAt(-265)}-0011873',
     'from_office': true,
     'imported': false,
+  },
+  {
+    'ref': 'PIL-AST-${_yrAt(-390)}-000094',
+    'type': 'tulong',
+    'service': 'Food / Relief Assistance',
+    'service_key': null,
+    'office': 'City Disaster Risk Reduction and Management Office',
+    'status': 'Completed',
+    'date': DemoClock.ymd(-390),
+    'amount': null,
+    'purpose': 'Typhoon relief',
+    'reference': 'REL-${_yrAt(-390)}-00412',
+    'from_office': true,
+    'imported': true,
+  },
+  {
+    'ref': 'PIL-AST-${_yrAt(-455)}-000117',
+    'type': 'tulong',
+    'service': 'Medical Assistance (AICS)',
+    'service_key': null,
+    'office': 'City Social Welfare and Development Office',
+    'status': 'Completed',
+    'date': DemoClock.ymd(-455),
+    'amount': '3000.00',
+    'purpose': 'Hospital bill',
+    'reference': 'AICS-${_yrAt(-455)}-0117',
+    'from_office': true,
+    'imported': true,
   },
 ];
 
@@ -464,14 +566,14 @@ Map<String, dynamic> _verificationView() => {
     'id_type': 'Philippine National ID (PhilSys)',
     'status': 'Accepted',
     'remarks': null,
-    'submitted_at': DemoClock.iso(-42, hour: 8, minute: 15),
-    'reviewed_at': DemoClock.iso(-42, hour: 8, minute: 20),
+    'submitted_at': DemoClock.iso(_joined, hour: 8, minute: 15),
+    'reviewed_at': DemoClock.iso(_joined, hour: 8, minute: 20),
   },
   'identity': {
     'status': 'Verified',
     'reasons': <String>[],
     'awaiting_check': false,
-    'updated_at': DemoClock.iso(-42, hour: 8, minute: 20),
+    'updated_at': DemoClock.iso(_joined, hour: 8, minute: 20),
   },
   'capture': 'hosted',
 };
@@ -512,7 +614,11 @@ DemoReply? _verificationRoute(DemoRequest r) {
 
 const _day = 60 * 24;
 
-final Set<int> _readNotifications = {1001, 1002, 1003, 1004, 1005};
+/// Read already: everything but this week's few.
+final Set<int> _readNotifications = {
+  1001, 1002, 1003, 1004, 1005, 1012, 1013, //
+  1014, 1015, 1017, 1018, 1019, 1020, 1021, 1022, 1023, 1024, 1025, 1026, 1027, 1028, 1029,
+};
 
 List<Map<String, dynamic>> _notifications() {
   Map<String, dynamic> n(
@@ -522,7 +628,8 @@ List<Map<String, dynamic>> _notifications() {
     required String fil,
     required String bodyEn,
     required String bodyFil,
-    required int minutesAgo,
+    int minutesAgo = 0,
+    String? at,
     String? pill,
     String? ref,
     String? link,
@@ -537,9 +644,40 @@ List<Map<String, dynamic>> _notifications() {
     'unread': !_readNotifications.contains(id),
     'pinned': false,
     'popup': false,
-    'time': DemoClock.minutesAgo(minutesAgo),
+    'time': at ?? DemoClock.minutesAgo(minutesAgo),
   };
+  final incident = 'INC-$_yr-00031';
+  final flood = 'INC-${_yrAt(-24)}-00012';
+  // Every request status notification opens its request with that step's
+  // clay pop-up the first time (services/status_popup.dart): 1010 being
+  // checked, 1011 approved, 1009 ready to claim, 1012 released and 1003
+  // completed, 1007 a document flagged, 1013 rejected. Each request is in the
+  // matching state (services_demo.dart). The rest are the months before.
   return [
+    n(
+      1011,
+      category: 'dokyu',
+      pill: 'Approved',
+      ref: 'PIL-DOC-$_yr-000121',
+      link: '/citizen/document-requests/PIL-DOC-$_yr-000121',
+      en: 'Approved: Barangay Business Clearance',
+      fil: 'Na-approve: Barangay Business Clearance',
+      bodyEn: 'The Barangay Hall approved your request. We will tell you when it is ready to claim.',
+      bodyFil: 'Na-approve ng Barangay Hall ang iyong request. Sasabihan ka namin kapag handa na itong kunin.',
+      minutesAgo: _day - 60,
+    ),
+    n(
+      1010,
+      category: 'dokyu',
+      pill: 'Under Verification',
+      ref: 'PIL-DOC-$_yr-000127',
+      link: '/citizen/document-requests/PIL-DOC-$_yr-000127',
+      en: 'Your Certificate of Residency request is being checked',
+      fil: 'Chine-check na ang iyong request para sa Certificate of Residency',
+      bodyEn: 'The Barangay Hall is checking your documents. No need to call or visit.',
+      bodyFil: 'Chine-check na ng Barangay Hall ang iyong mga dokumento. Hindi mo na kailangang tumawag o pumunta.',
+      minutesAgo: 2 * _day + 30,
+    ),
     n(
       1009,
       category: 'dokyu',
@@ -556,8 +694,8 @@ List<Map<String, dynamic>> _notifications() {
       1008,
       category: 'sakuna',
       pill: 'Processing',
-      ref: 'INC-$_yr-00031',
-      link: '/citizen/emergency?incident=INC-$_yr-00031',
+      ref: incident,
+      link: '/citizen/emergency?incident=$incident',
       en: 'Responders are on the way',
       fil: 'Papunta na ang tulong',
       bodyEn: 'The City DRRM Office sent a team for the fallen tree you reported in Purok 3.',
@@ -588,15 +726,15 @@ List<Map<String, dynamic>> _notifications() {
       minutesAgo: 2 * _day + 300,
     ),
     n(
-      1005,
-      category: 'events',
-      pill: 'Event',
-      link: '/citizen/events',
-      en: 'Reminder: an event you signed up for is coming up',
-      fil: 'Paalala: malapit na ang event na pinag-sign-up-an mo',
-      bodyEn: 'See the Events tab for the time and place.',
-      bodyFil: 'Tingnan ang Events tab para sa oras at lugar.',
-      minutesAgo: 3 * _day + 60,
+      1030,
+      category: 'community',
+      pill: 'Balita',
+      link: '/citizen/announcements?post=107',
+      en: 'New in Balita: Livelihood and Job Fair at City Hall',
+      fil: 'Bago sa Balita: Livelihood and Job Fair sa City Hall',
+      bodyEn: 'Employers will hold on-the-spot interviews. Bring copies of your résumé and a valid ID.',
+      bodyFil: 'May on-the-spot na interview ang mga employer. Magdala ng kopya ng résumé at valid ID.',
+      at: DemoClock.iso(-4, hour: 14, minute: 2),
     ),
     n(
       1004,
@@ -609,6 +747,117 @@ List<Map<String, dynamic>> _notifications() {
       minutesAgo: 5 * _day + 200,
     ),
     n(
+      1005,
+      category: 'community',
+      pill: 'Event',
+      link: '/citizen/events?event=evt-medical-dental-mission',
+      en: "You're registered: Libreng Medical at Dental Mission",
+      fil: 'Nakarehistro ka na: Libreng Medical at Dental Mission',
+      bodyEn: 'Show your registration code at the Rural Health Unit. We will remind you the day before.',
+      bodyFil: 'Ipakita ang iyong registration code sa Rural Health Unit. Paaalalahanan ka namin isang araw bago nito.',
+      at: DemoClock.iso(-1, hour: 19, minute: 13),
+    ),
+    n(
+      1014,
+      category: 'community',
+      pill: 'Balita',
+      link: '/citizen/announcements?post=100',
+      en: 'New in Balita: Dengue cases are up in coastal barangays',
+      fil: 'Bago sa Balita: Tumaas ang kaso ng dengue sa mga barangay sa baybayin',
+      bodyEn: 'The City Health Office asks every household to clean out water containers this week.',
+      bodyFil: 'Hinihiling ng City Health Office na linisin ng bawat sambahayan ang mga lalagyan ng tubig ngayong linggo.',
+      at: DemoClock.iso(-12, hour: 10, minute: 15),
+    ),
+    n(
+      1012,
+      category: 'dokyu',
+      pill: 'Released',
+      ref: 'PIL-DOC-$_yr-000102',
+      link: '/citizen/document-requests/PIL-DOC-$_yr-000102',
+      en: 'Released: Certificate of Indigency',
+      fil: 'Naibigay na: Certificate of Indigency',
+      bodyEn: 'You received your Certificate of Indigency. Thank you.',
+      bodyFil: 'Natanggap mo na ang iyong Certificate of Indigency. Salamat.',
+      minutesAgo: 18 * _day,
+    ),
+    n(
+      1029,
+      category: 'support',
+      ref: 'TKT-${_yrAt(-20)}-0214',
+      link: '/citizen/help/support',
+      en: 'The office replied to your ticket',
+      fil: 'Sumagot ang opisina sa iyong ticket',
+      bodyEn: 'TKT-${_yrAt(-20)}-0214: "Yes, the barangay hall releases documents until 5:00 PM on weekdays."',
+      bodyFil: 'TKT-${_yrAt(-20)}-0214: "Oo, nagbibigay ang barangay hall ng dokumento hanggang 5:00 PM tuwing weekday."',
+      at: DemoClock.iso(-19, hour: 9, minute: 31),
+    ),
+    n(
+      1016,
+      category: 'sakuna',
+      link: '/citizen/emergency#my-records',
+      en: 'Did your family receive the hygiene kit?',
+      fil: 'Natanggap ba ng iyong pamilya ang hygiene kit?',
+      bodyEn: 'A hygiene kit was released to your household at Barangay Dao Covered Court. Tell us if it reached you.',
+      bodyFil: 'May hygiene kit na inilabas para sa inyong sambahayan sa Barangay Dao Covered Court. Sabihin sa amin kung natanggap ninyo.',
+      at: DemoClock.iso(-21, hour: 14, minute: 5),
+    ),
+    n(
+      1028,
+      category: 'account',
+      link: '/citizen/settings?tab=privacy',
+      en: 'Your data request was answered',
+      fil: 'Nasagot na ang iyong data request',
+      bodyEn: 'DRQ-${_yrAt(-25)}-0008: open My data requests to read the reply.',
+      bodyFil: 'DRQ-${_yrAt(-25)}-0008: buksan ang My data requests para mabasa ang sagot.',
+      at: DemoClock.iso(-21, hour: 14, minute: 1),
+    ),
+    n(
+      1015,
+      category: 'sakuna',
+      link: '/citizen/emergency#my-records',
+      en: 'Relief released to your family',
+      fil: 'Naibigay na ang relief sa inyong pamilya',
+      bodyEn: 'One family food pack was released to your household at Barangay Dao Covered Court.',
+      bodyFil: 'Isang family food pack ang naibigay sa inyong sambahayan sa Barangay Dao Covered Court.',
+      at: DemoClock.iso(-23, hour: 10, minute: 5),
+    ),
+    n(
+      1018,
+      category: 'sakuna',
+      pill: 'Completed',
+      ref: flood,
+      link: '/citizen/emergency?incident=$flood',
+      en: 'Your flood report was resolved',
+      fil: 'Naresolba na ang iniulat mong baha',
+      bodyEn: 'The water on the coastal road has gone down and the road is open again. Thank you for reporting.',
+      bodyFil: 'Humupa na ang tubig sa coastal road at bukas na muli ang daan. Salamat sa pag-uulat.',
+      at: DemoClock.iso(-24, hour: 11, minute: 31),
+    ),
+    n(
+      1017,
+      category: 'sakuna',
+      link: '/citizen/emergency',
+      en: 'Pre-emptive evacuation for the coastal puroks of Barangay Dao',
+      fil: 'Pre-emptive evacuation sa mga purok sa baybayin ng Barangay Dao',
+      bodyEn: 'High tide and heavy rain tonight. Families in Puroks 1 to 3, go to Barangay Dao Covered Court before 8:00 PM.',
+      bodyFil:
+          'Mataas na tubig at malakas na ulan ngayong gabi. Mga pamilya sa Purok 1 hanggang 3, pumunta sa Barangay Dao '
+          'Covered Court bago mag-8:00 PM.',
+      at: DemoClock.iso(-25, hour: 17, minute: 30),
+    ),
+    n(
+      1013,
+      category: 'dokyu',
+      pill: 'Rejected',
+      ref: 'PIL-DOC-$_yr-000095',
+      link: '/citizen/document-requests/PIL-DOC-$_yr-000095',
+      en: 'Not approved: Real Property Tax Clearance',
+      fil: 'Hindi na-approve: Real Property Tax Clearance',
+      bodyEn: "The tax declaration is in another owner's name. Open the request to see the reason.",
+      bodyFil: 'Nasa pangalan ng ibang may-ari ang tax declaration. Buksan ang request para makita ang dahilan.',
+      at: DemoClock.iso(-32, hour: 15, minute: 46),
+    ),
+    n(
       1003,
       category: 'tulong',
       pill: 'Completed',
@@ -618,7 +867,110 @@ List<Map<String, dynamic>> _notifications() {
       fil: 'Naibigay na ang iyong Financial Assistance',
       bodyEn: 'PIL-AST-$_yr-000021 is complete. Thank you.',
       bodyFil: 'Kumpleto na ang PIL-AST-$_yr-000021. Salamat.',
-      minutesAgo: 9 * _day,
+      at: DemoClock.iso(-37, hour: 14, minute: 16),
+    ),
+    n(
+      1019,
+      category: 'community',
+      pill: 'Event',
+      link: '/citizen/events?event=evt-tree-planting',
+      en: 'Your e-certificate is ready: Tree Planting Activity',
+      fil: 'Handa na ang iyong e-certificate: Tree Planting Activity',
+      bodyEn: 'Thank you for joining. Open the event to view or save your Certificate of Participation.',
+      bodyFil: 'Salamat sa pakikilahok. Buksan ang event para makita o i-save ang iyong Certificate of Participation.',
+      at: DemoClock.iso(-38, hour: 9, minute: 0),
+    ),
+    n(
+      1024,
+      category: 'events',
+      link: '/citizen/appointments',
+      en: 'Reminder: your appointment is tomorrow',
+      fil: 'Paalala: bukas na ang iyong appointment',
+      bodyEn: 'City Social Welfare and Development Office, 8:30 AM. Bring a valid ID and your reference number.',
+      bodyFil: 'City Social Welfare and Development Office, 8:30 AM. Magdala ng valid ID at ng iyong reference number.',
+      at: DemoClock.iso(-44, hour: 16, minute: 0),
+    ),
+    n(
+      1020,
+      category: 'dokyu',
+      pill: 'Released',
+      ref: 'PIL-DOC-${_yrAt(-48)}-000088',
+      link: '/citizen/document-requests/PIL-DOC-${_yrAt(-48)}-000088',
+      en: 'Released: Barangay Clearance',
+      fil: 'Naibigay na: Barangay Clearance',
+      bodyEn: 'You received your Barangay Clearance. Thank you.',
+      bodyFil: 'Natanggap mo na ang iyong Barangay Clearance. Salamat.',
+      at: DemoClock.iso(-46, hour: 9, minute: 46),
+    ),
+    n(
+      1025,
+      category: 'community',
+      pill: 'Balita',
+      link: '/citizen/announcements?post=95',
+      en: 'New in Balita: 1.2 tonnes of waste cleared from the Dao shoreline',
+      fil: 'Bago sa Balita: 1.2 toneladang basura, nalinis sa baybayin ng Dao',
+      bodyEn: 'Thank you to the 46 volunteers who joined the coastal clean-up.',
+      bodyFil: 'Salamat sa 46 na volunteer na sumali sa coastal clean-up.',
+      at: DemoClock.iso(-57, hour: 16, minute: 0),
+    ),
+    n(
+      1021,
+      category: 'dokyu',
+      pill: 'Mark to Release',
+      ref: 'PIL-DOC-${_yrAt(-101)}-000057',
+      link: '/citizen/document-requests/PIL-DOC-${_yrAt(-101)}-000057',
+      en: 'Ready to claim: certified copy of a birth certificate',
+      fil: 'Handa nang kunin: certified copy ng birth certificate',
+      bodyEn: 'Your copy is ready. Bring a valid ID to the Civil Registrar at Pilar City Hall.',
+      bodyFil: 'Handa na ang iyong kopya. Magdala ng valid ID sa Civil Registrar sa Pilar City Hall.',
+      at: DemoClock.iso(-97, hour: 15, minute: 40),
+    ),
+    n(
+      1026,
+      category: 'sakuna',
+      link: '/citizen/emergency',
+      en: 'Typhoon: Signal No. 2 over Sorsogon',
+      fil: 'Bagyo: Signal No. 2 sa Sorsogon',
+      bodyEn: 'Pre-emptive evacuation of coastal puroks starts at 10:00 AM. Go to your assigned evacuation center.',
+      bodyFil:
+          'Magsisimula ang pre-emptive evacuation sa mga purok sa baybayin ng 10:00 AM. Pumunta sa itinalagang '
+          'evacuation center.',
+      at: DemoClock.iso(-131, hour: 6, minute: 0),
+    ),
+    n(
+      1022,
+      category: 'tulong',
+      pill: 'Completed',
+      ref: 'PIL-AST-${_yrAt(-205)}-000011',
+      link: '/citizen/assistance-requests/PIL-AST-${_yrAt(-205)}-000011',
+      en: 'Your Burial Assistance was released',
+      fil: 'Naibigay na ang iyong Burial Assistance',
+      bodyEn: 'PIL-AST-${_yrAt(-205)}-000011 is complete. Our condolences to your family.',
+      bodyFil: 'Kumpleto na ang PIL-AST-${_yrAt(-205)}-000011. Taos-pusong pakikiramay sa inyong pamilya.',
+      at: DemoClock.iso(-199, hour: 14, minute: 6),
+    ),
+    n(
+      1027,
+      category: 'community',
+      pill: 'Balita',
+      link: '/citizen/announcements?post=84',
+      en: 'New in Balita: the new City scholars are listed',
+      fil: 'Bago sa Balita: nakalista na ang mga bagong City scholar',
+      bodyEn: 'See the list and the schedule of the orientation for scholars and parents.',
+      bodyFil: 'Tingnan ang listahan at ang iskedyul ng orientation para sa mga scholar at magulang.',
+      at: DemoClock.iso(-200, hour: 15, minute: 0),
+    ),
+    n(
+      1023,
+      category: 'tulong',
+      pill: 'Rejected',
+      ref: 'PIL-AST-${_yrAt(-236)}-000009',
+      link: '/citizen/assistance-requests/PIL-AST-${_yrAt(-236)}-000009',
+      en: 'Not approved: Educational Assistance',
+      fil: 'Hindi na-approve: Educational Assistance',
+      bodyEn: 'Your application arrived after this round had closed. Open the request to see the reason.',
+      bodyFil: 'Dumating ang iyong aplikasyon matapos magsara ang round na ito. Buksan ang request para makita ang dahilan.',
+      at: DemoClock.iso(-228, hour: 10, minute: 11),
     ),
     n(
       1002,
@@ -629,7 +981,7 @@ List<Map<String, dynamic>> _notifications() {
       fil: 'Beripikado na ang iyong Resident Profile',
       bodyEn: 'Barangay Dao confirmed your household and family details.',
       bodyFil: 'Kinumpirma ng Barangay Dao ang detalye ng iyong sambahayan at pamilya.',
-      minutesAgo: 38 * _day,
+      at: DemoClock.iso(_joined + 15, hour: 11, minute: 20),
     ),
     n(
       1001,
@@ -641,7 +993,7 @@ List<Map<String, dynamic>> _notifications() {
       fil: 'Beripikado na ang iyong account',
       bodyEn: 'You can now request documents and assistance from the City of Pilar.',
       bodyFil: 'Maaari ka nang humiling ng dokumento at tulong mula sa Lungsod ng Pilar.',
-      minutesAgo: 40 * _day,
+      at: DemoClock.iso(_joined, hour: 8, minute: 21),
     ),
   ];
 }
@@ -689,21 +1041,109 @@ final List<Map<String, dynamic>> _tickets = [
     ],
   },
   {
-    'ref': 'TKT-$_yr-0214',
+    'ref': 'TKT-${_yrAt(-20)}-0214',
     'category': 'Dokyu',
-    'subject': 'When can I claim my Barangay Clearance?',
-    'body': 'I go out fishing early. Can I claim it in the afternoon?',
+    'subject': 'When can I claim my Certificate of Indigency?',
+    'body': 'I go out fishing early in the morning. Can I claim it in the afternoon?',
     'status': 'Completed',
     'response': 'Yes, the barangay hall releases documents until 5:00 PM on weekdays.',
-    'responded_at': DemoClock.iso(-11, hour: 9, minute: 30),
-    'created_at': DemoClock.iso(-12, hour: 6, minute: 5),
+    'responded_at': DemoClock.iso(-19, hour: 9, minute: 30),
+    'created_at': DemoClock.iso(-20, hour: 5, minute: 48),
     'attachment': null,
     'office': 'Barangay Dao',
     'request_ref': 'PIL-DOC-$_yr-000102',
+    'messages_count': 3,
+    'messages': [
+      {
+        'from': 'staff',
+        'name': 'Barangay Dao',
+        'body': 'Yes, the barangay hall releases documents until 5:00 PM on weekdays.',
+        'at': DemoClock.iso(-19, hour: 9, minute: 30),
+      },
+      {'from': 'resident', 'body': 'Thank you po. I booked a time in Appointments.', 'at': DemoClock.iso(-19, hour: 12, minute: 2)},
+      {'from': 'staff', 'name': 'Barangay Dao', 'body': 'Noted. See you then.', 'at': DemoClock.iso(-19, hour: 13, minute: 15)},
+    ],
+  },
+  {
+    'ref': 'TKT-${_yrAt(-45)}-0187',
+    'category': 'Dokyu',
+    'subject': 'My middle name is misspelled on my Barangay Clearance',
+    'body': 'The clearance I claimed today says "Santo" instead of "Santos". I need it for a job application this week.',
+    'status': 'Completed',
+    'response': 'Sorry about that. We corrected your name and reprinted the clearance; you can claim it at the barangay hall today.',
+    'responded_at': DemoClock.iso(-45, hour: 10, minute: 20),
+    'created_at': DemoClock.iso(-46, hour: 16, minute: 35),
+    'attachment': null,
+    'office': 'Barangay Dao',
+    'request_ref': 'PIL-DOC-${_yrAt(-48)}-000088',
     'messages_count': 2,
     'messages': [
-      {'from': 'staff', 'name': 'Barangay Dao', 'body': 'Yes, the barangay hall releases documents until 5:00 PM on weekdays.', 'at': DemoClock.iso(-11, hour: 9, minute: 30)},
-      {'from': 'resident', 'body': 'Thank you po.', 'at': DemoClock.iso(-11, hour: 12, minute: 2)},
+      {
+        'from': 'staff',
+        'name': 'Barangay Dao',
+        'body': 'Sorry about that. We corrected your name and reprinted the clearance; you can claim it at the barangay hall today.',
+        'at': DemoClock.iso(-45, hour: 10, minute: 20),
+      },
+      {'from': 'resident', 'body': 'Got it already. Salamat po!', 'at': DemoClock.iso(-45, hour: 15, minute: 2)},
+    ],
+  },
+  {
+    'ref': 'TKT-${_yrAt(-112)}-0133',
+    'category': 'Technical Issue',
+    'subject': 'Notifications stopped coming',
+    'body': 'I did not get a notification when my request moved to the next step.',
+    'status': 'Cancelled',
+    'response':
+        'We asked which phone you use but did not hear back, so we closed this ticket. If it happens again, start a new '
+        'one and we will look into it.',
+    'responded_at': DemoClock.iso(-97, hour: 9, minute: 0),
+    'created_at': DemoClock.iso(-112, hour: 20, minute: 14),
+    'attachment': null,
+    'office': 'City ICT Office',
+    'request_ref': null,
+    'messages_count': 2,
+    'messages': [
+      {
+        'from': 'staff',
+        'name': 'City ICT Office',
+        'body': 'Thank you for telling us. Which phone are you using, and are notifications allowed for the app in Settings?',
+        'at': DemoClock.iso(-111, hour: 10, minute: 5),
+      },
+      {
+        'from': 'staff',
+        'name': 'City ICT Office',
+        'body':
+            'We asked which phone you use but did not hear back, so we closed this ticket. If it happens again, start a '
+            'new one and we will look into it.',
+        'at': DemoClock.iso(-97, hour: 9, minute: 0),
+      },
+    ],
+  },
+  {
+    'ref': 'TKT-${_yrAt(_joined - 1)}-0052',
+    'category': 'Account & Login',
+    'subject': 'My ID photo keeps getting rejected',
+    'body': 'I tried to upload my PhilSys ID three times and it says the photo is not clear.',
+    'status': 'Completed',
+    'response':
+        'Take the photo on a flat, plain surface in good light, with the whole card inside the frame and no glare on '
+        'the text. If it still fails, the Public Assistance Desk at City Hall can help you in person.',
+    'responded_at': DemoClock.iso(_joined - 1, hour: 14, minute: 30),
+    'created_at': DemoClock.iso(_joined - 2, hour: 21, minute: 3),
+    'attachment': null,
+    'office': 'City ICT Office',
+    'request_ref': null,
+    'messages_count': 2,
+    'messages': [
+      {
+        'from': 'staff',
+        'name': 'City ICT Office',
+        'body':
+            'Take the photo on a flat, plain surface in good light, with the whole card inside the frame and no glare on '
+            'the text. If it still fails, the Public Assistance Desk at City Hall can help you in person.',
+        'at': DemoClock.iso(_joined - 1, hour: 14, minute: 30),
+      },
+      {'from': 'resident', 'body': 'It worked this time. Thank you!', 'at': DemoClock.iso(_joined - 1, hour: 18, minute: 44)},
     ],
   },
 ];
@@ -780,13 +1220,24 @@ DemoReply? _supportRoute(DemoRequest r) {
 
 final List<Map<String, dynamic>> _dataRequests = [
   {
-    'ref': 'DRQ-$_yr-0008',
+    'ref': 'DRQ-${_yrAt(-25)}-0008',
     'kind': 'access',
     'detail': 'I would like to see what information the City holds about my household.',
     'status': 'Completed',
     'resolution': 'A summary of your records was sent to your email. Your Resident Profile shows the same.',
     'submitted_at': DemoClock.iso(-25, hour: 20, minute: 10),
     'resolved_at': DemoClock.iso(-21, hour: 14),
+    'reason': null,
+    'requested': null,
+  },
+  {
+    'ref': 'DRQ-${_yrAt(-296)}-0002',
+    'kind': 'correction',
+    'detail': "My son's birthdate in our household record is wrong. He was born on July 23, 2011, not July 3.",
+    'status': 'Completed',
+    'resolution': 'Corrected. Your Resident Profile now shows the right birthdate for Jose.',
+    'submitted_at': DemoClock.iso(-296, hour: 19, minute: 32),
+    'resolved_at': DemoClock.iso(-292, hour: 10, minute: 5),
     'reason': null,
     'requested': null,
   },
@@ -799,17 +1250,20 @@ DemoReply? _dataRequestsRoute(DemoRequest r) {
   if (r.isGet) return DemoReply(_dataRequests);
   if (r.method != 'POST') return null;
   // JSON (a data request), or multipart (a name change with its proof).
-  final b = r.body;
+  final b = r.body ?? const <String, dynamic>{};
+  final kind = (b['kind'] as String?) ?? 'access';
   final row = {
     'ref': 'DRQ-$_yr-${_seq(_nextDataRequest++, 4)}',
-    'kind': b == null ? 'name_change' : (b['kind'] as String?) ?? 'access',
-    'detail': (b?['detail'] as String?) ?? '',
+    'kind': kind,
+    'detail': (b['detail'] as String?) ?? '',
     'status': 'Submitted',
     'resolution': null,
     'submitted_at': DemoClock.minutesAgo(0),
     'resolved_at': null,
-    'reason': null,
-    'requested': null,
+    'reason': b['reason'],
+    'requested': kind == 'name_change'
+        ? {'first_name': b['first_name'], 'middle_name': b['middle_name'], 'last_name': b['last_name']}
+        : null,
   };
   _dataRequests.insert(0, row);
   return DemoReply(row);
@@ -841,7 +1295,7 @@ final List<Map<String, dynamic>> _incidents = [
     ],
   },
   {
-    'ref': 'INC-$_yr-00012',
+    'ref': 'INC-${_yrAt(-24)}-00012',
     'title': 'Knee-deep flooding on the coastal road',
     'type': 'Flood',
     'severity': 'High',
@@ -861,16 +1315,59 @@ final List<Map<String, dynamic>> _incidents = [
       {'status': 'Completed', 'verb': 'resolve', 'at': DemoClock.iso(-24, hour: 11, minute: 30)},
     ],
   },
+  {
+    'ref': 'INC-${_yrAt(-131)}-00007',
+    'title': 'Power line down across Purok 3 road',
+    'type': 'Downed Power Line',
+    'severity': 'High',
+    'barangay': DemoIdentity.barangay,
+    'sitio': DemoIdentity.purok,
+    'description': 'Strong winds brought down a power line near the chapel. The wire is on the road; people are keeping away.',
+    'status': 'Completed',
+    'source': 'Mobile App',
+    'reported': DemoClock.iso(-131, hour: 15, minute: 12),
+    'lat': 12.9251,
+    'lng': 123.6736,
+    'photos': <Object>[],
+    'timeline': [
+      {'status': 'Under Verification', 'verb': 'validate', 'at': DemoClock.iso(-131, hour: 15, minute: 20)},
+      {'status': 'Assigned', 'verb': 'assign', 'at': DemoClock.iso(-131, hour: 15, minute: 26)},
+      {'status': 'Processing', 'verb': 'dispatch', 'at': DemoClock.iso(-131, hour: 15, minute: 40)},
+      {'status': 'Completed', 'verb': 'resolve', 'at': DemoClock.iso(-130, hour: 10, minute: 15)},
+    ],
+  },
+  {
+    'ref': 'INC-${_yrAt(-262)}-00002',
+    'title': 'No water in Purok 3 since yesterday',
+    'type': 'Water Interruption',
+    'severity': 'Low',
+    'barangay': DemoIdentity.barangay,
+    'sitio': DemoIdentity.purok,
+    'description': 'No water from the tap since yesterday morning. Our neighbors have none either.',
+    'status': 'Archived',
+    'source': 'Mobile App',
+    'reported': DemoClock.iso(-262, hour: 7, minute: 5),
+    'lat': 12.9244,
+    'lng': 123.6728,
+    'photos': <Object>[],
+    'timeline': [
+      {'status': 'Under Verification', 'verb': 'validate', 'at': DemoClock.iso(-262, hour: 8, minute: 30)},
+      {'status': 'Archived', 'verb': 'close', 'at': DemoClock.iso(-262, hour: 16, minute: 0)},
+    ],
+  },
 ];
 
 int _nextIncident = 40;
+
+/// A coordinate as the app sends it: a number, or the string of one.
+double? _coord(Object? v) => v is num ? v.toDouble() : double.tryParse('${v ?? ''}');
 
 DemoReply? _incidentsRoute(DemoRequest r) {
   final s = r.segments;
   if (s.length == 2) {
     if (r.isGet) return DemoReply(_incidents);
     if (r.method != 'POST') return null;
-    // JSON, or multipart with photos (no readable fields here).
+    // JSON, or multipart with photos (the photos themselves are not kept).
     final b = r.body ?? const <String, dynamic>{};
     final uuid = b['client_uuid'];
     final again = uuid == null ? null : _incidents.where((i) => i['client_uuid'] == uuid).firstOrNull;
@@ -886,8 +1383,8 @@ DemoReply? _incidentsRoute(DemoRequest r) {
       'status': 'Submitted',
       'source': 'Mobile App',
       'reported': DemoClock.minutesAgo(0),
-      'lat': b['lat'],
-      'lng': b['lng'],
+      'lat': _coord(b['lat']),
+      'lng': _coord(b['lng']),
       'photos': <Object>[],
       'timeline': <Object>[],
       'client_uuid': uuid,
@@ -914,37 +1411,52 @@ Map<String, dynamic>? _household = {
     {'name': DemoIdentity.fullName, 'relation': 'Head', 'sex': DemoIdentity.sex, 'dob': DemoIdentity.birthdate, 'vulnerability': null},
     {'name': _spouseName, 'relation': 'Spouse', 'sex': 'Female', 'dob': _spouseDob, 'vulnerability': null},
     {'name': _childName, 'relation': 'Son', 'sex': 'Male', 'dob': _childDob, 'vulnerability': 'Child (under 18)'},
+    {'name': _daughterName, 'relation': 'Daughter', 'sex': 'Female', 'dob': _daughterDob, 'vulnerability': 'Child (under 18)'},
   ],
   'updated_at': DemoClock.iso(-50, hour: 16),
 };
 
+/// Where the family stayed in the floods last month, and in the typhoon
+/// before that.
 const _center = 'Barangay Dao Covered Court';
+const _school = 'Dao Elementary School';
+
+Map<String, dynamic> _reliefItem(
+  String ref,
+  String operation,
+  String item,
+  int quantity,
+  String unit,
+  int days,
+  int hour,
+  String where, {
+  bool acknowledged = true,
+}) => {
+  'ref': ref,
+  'operation': operation,
+  'item': item,
+  'quantity': quantity,
+  'unit': unit,
+  'released_at': DemoClock.iso(days, hour: hour),
+  'where': where,
+  'acknowledgement': acknowledged ? 'received' : null,
+  'acknowledged_at': acknowledged ? DemoClock.iso(days, hour: hour + 2) : null,
+  'can_acknowledge': !acknowledged,
+};
 
 final List<Map<String, dynamic>> _relief = [
-  {
-    'ref': 'REL-$_yr-00118',
-    'operation': 'Typhoon response, round 1',
-    'item': 'Family Food Pack',
-    'quantity': 1,
-    'unit': 'pack',
-    'released_at': DemoClock.iso(-23, hour: 10),
-    'where': _center,
-    'acknowledgement': 'received',
-    'acknowledged_at': DemoClock.iso(-23, hour: 12),
-    'can_acknowledge': false,
-  },
-  {
-    'ref': 'REL-$_yr-00131',
-    'operation': 'Typhoon response, round 2',
-    'item': 'Hygiene Kit',
-    'quantity': 1,
-    'unit': 'kit',
-    'released_at': DemoClock.iso(-21, hour: 14),
-    'where': _center,
-    'acknowledgement': null,
-    'acknowledged_at': null,
-    'can_acknowledge': true,
-  },
+  _reliefItem('REL-${_yrAt(-23)}-00118', 'Flood response, round 1', 'Family Food Pack', 1, 'pack', -23, 10, _center),
+  _reliefItem('REL-${_yrAt(-21)}-00131', 'Flood response, round 2', 'Hygiene Kit', 1, 'kit', -21, 14, _center, acknowledged: false),
+  _reliefItem('REL-${_yrAt(-130)}-00064', 'Typhoon response, round 1', 'Family Food Pack', 2, 'pack', -130, 9, _school),
+  _reliefItem('REL-${_yrAt(-129)}-00071', 'Typhoon response, round 1', 'Sleeping Kit', 1, 'kit', -129, 15, _school),
+  _reliefItem('REL-${_yrAt(-127)}-00090', 'Typhoon response, round 2', 'Family Food Pack', 1, 'pack', -127, 10, _center),
+];
+
+List<Map<String, dynamic>> get _family => [
+  {'name': DemoIdentity.fullName, 'relation': 'Head'},
+  {'name': _spouseName, 'relation': 'Spouse'},
+  {'name': _childName, 'relation': 'Son'},
+  {'name': _daughterName, 'relation': 'Daughter'},
 ];
 
 Map<String, dynamic> _shelterRecords() => {
@@ -952,17 +1464,22 @@ Map<String, dynamic> _shelterRecords() => {
   'linked': true,
   'stays': [
     {
-      'ref': 'EVF-$_yr-00042',
+      'ref': 'EVF-${_yrAt(-25)}-00042',
       'status': 'Completed',
       'center': _center,
-      'checked_in': DemoClock.iso(-24, hour: 7, minute: 30),
-      'checked_out': DemoClock.iso(-22, hour: 9),
-      'member_count': 3,
-      'members': [
-        {'name': DemoIdentity.fullName, 'relation': 'Head'},
-        {'name': _spouseName, 'relation': 'Spouse'},
-        {'name': _childName, 'relation': 'Son'},
-      ],
+      'checked_in': DemoClock.iso(-25, hour: 19, minute: 40),
+      'checked_out': DemoClock.iso(-21, hour: 16),
+      'member_count': 4,
+      'members': _family,
+    },
+    {
+      'ref': 'EVF-${_yrAt(-131)}-00017',
+      'status': 'Completed',
+      'center': _school,
+      'checked_in': DemoClock.iso(-131, hour: 11, minute: 15),
+      'checked_out': DemoClock.iso(-129, hour: 17, minute: 30),
+      'member_count': 4,
+      'members': _family,
     },
   ],
   'relief': _relief,
@@ -1013,7 +1530,8 @@ DemoReply? _sakunaRoute(DemoRequest r) {
 }
 
 // ---- Pop-ups: GET /citizen/popups/active, POST .../{id}/seen|dismiss -------
-// OccasionGreeting.fromApi: one welcome, shown once (no image).
+// OccasionGreeting.fromApi: the City's current announcement, shown once (no
+// image), opening its Balita post.
 
 const _welcomeId = 9001;
 bool _welcomeSeen = false;
@@ -1024,16 +1542,17 @@ DemoReply? _popupsRoute(DemoRequest r) {
     if (_welcomeSeen) return const DemoReply(null);
     return const DemoReply({
       'id': _welcomeId,
-      'title': 'Welcome to the Pilar City Mobile demo',
+      'title': 'Libreng Medical at Dental Mission',
       'message':
-          'You are signed in as a sample resident of Barangay Dao. Look around: request a document, '
-          'check your Digital ID, or read the latest from City Hall. Nothing here is sent to the City.',
+          'Magandang araw, ka-Pilar! Free check-ups, dental care and basic medicines at the Rural Health Unit this '
+          'week. Senior citizens, persons with disability and pregnant women are served first. Register in Events so '
+          'the City Health Office can prepare enough medicines.',
       'type': 'custom',
-      'type_label': {'en': 'Demo', 'fil': 'Demo'},
+      'type_label': {'en': 'From City Hall', 'fil': 'Mula sa City Hall'},
       'image_url': null,
       'birthday': false,
       'dismissible': true,
-      'post_id': null,
+      'post_id': 103,
       'button': null,
     });
   }

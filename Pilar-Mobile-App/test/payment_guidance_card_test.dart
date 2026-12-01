@@ -6,7 +6,7 @@ import 'package:flutter_test/flutter_test.dart';
 CatalogItem _item({required String fee, bool blocked = false}) => CatalogItem(
   key: 'tulong_medical',
   name: 'Medical Assistance (AICS)',
-  office: 'MSWDO',
+  office: 'CSWDO',
   fee: fee,
   days: '3-5 working days',
   requirements: const [],

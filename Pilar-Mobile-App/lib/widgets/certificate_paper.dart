@@ -40,7 +40,7 @@ class CertificateSheet {
     required this.revoked,
   });
 
-  static const _office = 'Municipal Social Welfare and Development Office';
+  static const _office = 'City Social Welfare and Development Office';
   static const _eventBody = 'This is to certify that :name participated in :event held on :date at :venue.';
   static const _sessionBody = 'This is to certify that :names attended the session on :date at :venue.';
 
@@ -125,7 +125,7 @@ class CertificateSheet {
         {
           'name': head == null ? fv['office_head'] : head['name'],
           'position': (head == null ? fv['office_head_position'] : head['position']) ??
-              'Municipal Social Welfare and Development Officer',
+              'City Social Welfare and Development Officer',
         },
       ];
     }

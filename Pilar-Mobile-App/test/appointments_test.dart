@@ -17,8 +17,8 @@ import 'support/fake_api.dart';
 
 final _schedule = {
   'id': 7,
-  'office': 'Municipal Civil Registrar',
-  'place': 'Municipal Civil Registrar',
+  'office': 'City Civil Registrar',
+  'place': 'City Civil Registrar',
   'label': 'Claiming of certificates',
   'weekdays': [1, 2, 3, 4, 5],
   'start_time': '08:00',
@@ -37,8 +37,8 @@ Map<String, dynamic> _appointment({String status = 'Booked', bool canCancel = tr
   'start_time': '09:00',
   'end_time': '09:30',
   'when': 'Tue, Oct 22, 2030, 9:00 AM',
-  'office': 'Municipal Civil Registrar',
-  'place': 'Municipal Civil Registrar',
+  'office': 'City Civil Registrar',
+  'place': 'City Civil Registrar',
   'schedule': 'Claiming of certificates',
   'location': 'Ground floor, City Hall',
   'purpose': 'Claim my birth certificate',
@@ -109,7 +109,7 @@ void main() {
     });
     await _pump(tester, const BookAppointmentScreen());
 
-    await tester.tap(find.text('Municipal Civil Registrar'));
+    await tester.tap(find.text('City Civil Registrar'));
     await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 50)));
     await tester.pumpAndSettle();
     expect(find.text('Closed'), findsOneWidget, reason: 'A closed day says so.');
@@ -154,7 +154,7 @@ void main() {
       return <dynamic>[];
     });
     await _pump(tester, const BookAppointmentScreen());
-    await tester.tap(find.text('Municipal Civil Registrar'));
+    await tester.tap(find.text('City Civil Registrar'));
     await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 50)));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Oct 20'));
@@ -173,7 +173,7 @@ void main() {
     FakeApi.installFull((r) => r.path == '/citizen/appointments/schedules' ? [_schedule] : <dynamic>[]);
     await _pump(tester, const BookAppointmentScreen(), status: 'Pending Review');
     expect(find.textContaining('Your account must be verified before you can book.'), findsOneWidget);
-    expect(find.text('Municipal Civil Registrar'), findsOneWidget);
+    expect(find.text('City Civil Registrar'), findsOneWidget);
   });
 
   testWidgets('my appointments: upcoming first, and one is cancelled after asking', (tester) async {

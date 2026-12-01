@@ -39,7 +39,7 @@ Map<String, dynamic> _detail({String status = 'Under Verification'}) => {
       'file': {'name': 'synthetic-id.pdf', 'mime': 'application/pdf', 'bytes': 2048, 'url': null, 'uploaded_at': '2026-10-06T01:00:00Z'},
     },
     {'key': 'req_2', 'label': 'Cedula', 'status': 'Pending Review', 'attachable': true, 'file': null},
-    {'key': 'req_3', 'label': 'Brief interview / social case study with MSWDO', 'status': 'Pending Review', 'attachable': true, 'file': null},
+    {'key': 'req_3', 'label': 'Brief interview / social case study with CSWDO', 'status': 'Pending Review', 'attachable': true, 'file': null},
   ],
   'history': [
     {'to': 'Submitted', 'at': '2026-10-06T00:00:00Z'},

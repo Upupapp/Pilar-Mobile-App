@@ -294,7 +294,7 @@ Widget? serverNotificationDestination(ServerNotification n) {
     final ref = n.ref;
     if (ref != null && ref.startsWith('INC-')) return RequestDetailScreen(requestId: ref);
     return ref != null && (n.category == 'dokyu' || n.category == 'tulong')
-        ? RequestDetailScreen(requestId: ref)
+        ? RequestDetailScreen(requestId: ref, popupStatus: n.pill)
         : null;
   }
   // A new Balita post ("New in Balita: ..."): opens that post.
@@ -323,7 +323,11 @@ Widget? serverNotificationDestination(ServerNotification n) {
     return CertificatesScreen(openControlNumber: control.isEmpty ? null : control);
   }
   final request = RegExp(r'^/citizen/(?:document|assistance)-requests/([^/?#]+)$').firstMatch(link);
-  if (request != null) return RequestDetailScreen(requestId: Uri.decodeComponent(request.group(1)!));
+  // A Dokyu or Tulong request: opens it, with the status pop-up for the step
+  // the notification announces (its pill), the first time (status_popup.dart).
+  if (request != null) {
+    return RequestDetailScreen(requestId: Uri.decodeComponent(request.group(1)!), popupStatus: n.pill);
+  }
   return switch (link) {
     '/citizen/document-requests' || '/citizen/assistance-requests' => const MyRequestsScreen(),
     '/citizen/profile' => const ProfileScreen(),

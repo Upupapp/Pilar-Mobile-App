@@ -1,5 +1,3 @@
-import 'dart:ui' show lerpDouble;
-
 import 'package:flutter/material.dart';
 
 import '../theme/app_colors.dart';
@@ -10,12 +8,14 @@ import '../utils/pilar_seal.dart';
 /// 2026-10-12: "the logo remains and morphs to the logo on the upper left").
 const pilarSealHeroTag = 'pilar-seal';
 
-/// The city seal on its white plate, at whatever size it is given.
+/// The city seal, filling the whole circle it is given: no plate, no rim
+/// (owner, 2026-12-02: the white outline removed and the seal enlarged to the
+/// size the outlined badge had).
 ///
-/// The plate's rim follows the size — 5 at the opening screen's 196, 2 at the
-/// welcome header's 46 — so in flight between the two only the size changes,
-/// never the drawing. [shadow] (0 to 1) is the opening screen's deep drop
-/// shadow; it fades out as the seal flies, since the header's seal has none.
+/// The same drawing at every size, so in flight between the opening film and
+/// the welcome header only the size changes. [shadow] (0 to 1) is the opening
+/// film's deep drop shadow; it fades out as the seal flies, since the
+/// header's seal has none.
 class SealBadge extends StatelessWidget {
   const SealBadge({super.key, this.shadow = 0, this.semanticLabel});
 
@@ -27,7 +27,11 @@ class SealBadge extends StatelessWidget {
 
   /// Decoded once at the largest size it is shown, so a flight between sizes
   /// never decodes it again.
-  static int cacheWidth(BuildContext context) => (196 * MediaQuery.devicePixelRatioOf(context)).round();
+  static int cacheWidth(BuildContext context) => (260 * MediaQuery.devicePixelRatioOf(context)).round();
+
+  /// The seal's own circle spans 437 of its 500-pixel image (a transparent
+  /// margin around it), so the image is drawn this much larger to fill [d].
+  static const _fill = 500 / 437;
 
   @override
   Widget build(BuildContext context) {
@@ -35,14 +39,11 @@ class SealBadge extends StatelessWidget {
     return LayoutBuilder(
       builder: (context, box) {
         final d = box.biggest.shortestSide;
-        final rim = lerpDouble(2, 5, ((d - 46) / 150).clamp(0.0, 1.0))!;
         return Container(
           width: d,
           height: d,
-          padding: EdgeInsets.all(rim),
           decoration: BoxDecoration(
             shape: BoxShape.circle,
-            color: AppColors.surface,
             boxShadow: shadow <= 0
                 ? null
                 : [
@@ -51,12 +52,15 @@ class SealBadge extends StatelessWidget {
                   ],
           ),
           child: ClipOval(
-            child: Image.asset(
-              pilarSealAsset,
-              fit: BoxFit.cover,
-              cacheWidth: cache,
-              semanticLabel: semanticLabel,
-              excludeFromSemantics: semanticLabel == null,
+            child: Transform.scale(
+              scale: _fill,
+              child: Image.asset(
+                pilarSealAsset,
+                fit: BoxFit.contain,
+                cacheWidth: cache,
+                semanticLabel: semanticLabel,
+                excludeFromSemantics: semanticLabel == null,
+              ),
             ),
           ),
         );

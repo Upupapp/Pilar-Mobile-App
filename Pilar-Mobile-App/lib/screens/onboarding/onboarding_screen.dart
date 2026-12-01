@@ -21,8 +21,8 @@ import '../../l10n/tr.dart';
 const headlineMaxTextScale = 1.4;
 const wordmarkMaxTextScale = 1.5;
 
-/// The wordmark as the design sets it, on two lines.
-const onboardingBrandLines = 'Lungsod\nng Pilar';
+/// The wordmark beside the seal, on one line (owner, 2026-12-02).
+const onboardingBrandLines = 'Lungsod ng Pilar';
 
 /// The three welcome screens, shown after the every-launch [SplashScreen]
 /// whenever no one is signed in.
@@ -433,8 +433,9 @@ class _Header extends StatelessWidget {
             child: Hero(tag: pilarSealHeroTag, flightShuttleBuilder: sealFlightShuttle, child: SealBadge()),
           ),
           const SizedBox(width: 12),
-          // Two lines, as the design sets it; capped at 1.5x text, beyond
-          // which it read "Municipalid / ad ng Espe…" on a small phone.
+          // One line (owner, 2026-12-02), capped at 1.5x text; where even
+          // that does not fit (a small phone), it shrinks rather than wraps
+          // or cuts the name.
           Expanded(
             child: Semantics(
               header: true,
@@ -442,11 +443,15 @@ class _Header extends StatelessWidget {
               excludeSemantics: true,
               child: MediaQuery.withClampedTextScaling(
                 maxScaleFactor: wordmarkMaxTextScale,
-                child: Text(
-                  onboardingBrandLines,
-                  maxLines: 2,
-                  overflow: TextOverflow.ellipsis,
-                  style: AppTypography.onboardingBrand.copyWith(color: AppColors.surface, shadows: _shadow),
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  alignment: Alignment.centerLeft,
+                  child: Text(
+                    onboardingBrandLines,
+                    maxLines: 1,
+                    softWrap: false,
+                    style: AppTypography.onboardingBrand.copyWith(color: AppColors.surface, shadows: _shadow),
+                  ),
                 ),
               ),
             ),

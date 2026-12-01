@@ -575,19 +575,23 @@ class _Hero extends StatelessWidget {
                       height: 1.2,
                     ),
                   ),
-                  const SizedBox(height: AppSpacing.xs),
-                  Text(
-                    tr('How can we help you today?'),
-                    style: TextStyle(color: AppColors.surface.withValues(alpha: 0.80), fontSize: AppTextSize.helper, height: 1.3),
-                  ),
+                  // The barangay under the name, beside the photo (owner,
+                  // 2026-12-02): on a row of its own it floated, unrelated
+                  // to anything.
+                  const SizedBox(height: AppSpacing.sm),
+                  _Pill(icon: Icons.place_rounded, label: 'Brgy. ${account.barangay}'),
                 ],
               ),
             ),
           ],
         ),
-        const SizedBox(height: AppSpacing.lg),
-        _Pill(icon: Icons.place_rounded, label: 'Brgy. ${account.barangay}'),
-        const SizedBox(height: AppSpacing.lg),
+        const SizedBox(height: AppSpacing.xl),
+        // The question leads into the search bar that answers it.
+        Text(
+          tr('How can we help you today?'),
+          style: TextStyle(color: AppColors.surface.withValues(alpha: 0.80), fontSize: AppTextSize.helper, height: 1.3),
+        ),
+        const SizedBox(height: AppSpacing.sm),
         const _SearchBar(),
       ],
     );

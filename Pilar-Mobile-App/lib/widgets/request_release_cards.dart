@@ -252,8 +252,14 @@ class _IssuedDocumentState extends State<_IssuedDocument> {
       Uint8List? bytes;
       if (uri != null) {
         try {
-          final res = await (IssuedDocumentsCard.debugFetch ?? http.get)(uri).timeout(const Duration(seconds: 30));
-          if (res.statusCode == 200 && res.bodyBytes.isNotEmpty) bytes = res.bodyBytes;
+          if (uri.scheme == 'asset') {
+            // A copy bundled with the app: the in-app demo's (see
+            // utils/app_image.dart).
+            bytes = await PdfViewerScreen.fetch(uri);
+          } else {
+            final res = await (IssuedDocumentsCard.debugFetch ?? http.get)(uri).timeout(const Duration(seconds: 30));
+            if (res.statusCode == 200 && res.bodyBytes.isNotEmpty) bytes = res.bodyBytes;
+          }
         } catch (_) {
           // Unreachable, or too slow: said below.
         }

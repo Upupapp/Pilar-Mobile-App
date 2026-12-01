@@ -176,6 +176,27 @@ flutter:
     - assets/images/demo/relief.jpg
     - assets/images/demo/rain.jpg
     - assets/images/demo/dokyu.jpg
+    # Sample documents the demo opens (lib/demo/demo_files.dart), made by
+    # tool/demo_documents/: synthetic, stamped SAMPLE - DEMO ONLY.
+    - assets/demo_files/barangay-certification.pdf
+    - assets/demo_files/barangay-clearance.pdf
+    - assets/demo_files/barangay-indigency.pdf
+    - assets/demo_files/cedula.jpg
+    - assets/demo_files/certificate-of-enrollment.pdf
+    - assets/demo_files/certificate-of-residency.pdf
+    - assets/demo_files/civil-registry-copy.pdf
+    - assets/demo_files/fisherfolk-registration.jpg
+    - assets/demo_files/income-declaration.pdf
+    - assets/demo_files/issued-document.pdf
+    - assets/demo_files/market-stall-lease.pdf
+    - assets/demo_files/medical-abstract.pdf
+    - assets/demo_files/medical-certificate.pdf
+    - assets/demo_files/official-receipt.jpg
+    - assets/demo_files/record-details.pdf
+    - assets/demo_files/sample-id.jpg
+    - assets/demo_files/statement-of-account.jpg
+    - assets/demo_files/tax-declaration.pdf
+    - assets/demo_files/utility-bill.jpg
     # The three flattened Welcome Screen composites were retired on
     # 2026-08-30 when onboarding was rebuilt from native layers. Nothing in
     # lib/ or test/ references them (verified repo-wide), so they are no

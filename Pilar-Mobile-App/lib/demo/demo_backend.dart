@@ -110,7 +110,9 @@ class DemoBackend {
     if (r.path == '/auth/citizen/login' && r.method == 'POST') {
       final id = (r.body?['identifier'] ?? '').toString().trim().toLowerCase();
       final password = (r.body?['password'] ?? '').toString();
-      if (id != DemoIdentity.loginIdentifier || password != DemoIdentity.loginPassword) {
+      // The password changed in Settings works, and so does the demo's own,
+      // which the Sign In screen's demo button always uses.
+      if (id != DemoIdentity.loginIdentifier || (password != _password && password != DemoIdentity.loginPassword)) {
         return const DemoReply.error(
           422,
           code: 'INVALID_CREDENTIALS',
@@ -150,7 +152,7 @@ class DemoBackend {
       );
     }
     if (r.path == '/citizen/password') {
-      if ((r.body?['current_password'] ?? '').toString() != DemoIdentity.loginPassword) {
+      if ((r.body?['current_password'] ?? '').toString() != _password) {
         return const DemoReply.error(
           422,
           code: 'VALIDATION_ERROR',
@@ -158,6 +160,9 @@ class DemoBackend {
           fil: 'Mali ang kasalukuyan mong password.',
         );
       }
+      // Kept until the app closes, so signing in with it works.
+      final next = (r.body?['password'] ?? '').toString();
+      if (next.isNotEmpty) _password = next;
       return const DemoReply(<String, Object>{});
     }
     if (r.path == '/citizen/profile') {
@@ -170,6 +175,9 @@ class DemoBackend {
   }
 
   static final Map<String, dynamic> _profileEdits = {};
+
+  /// The resident's password: the demo's own until changed in Settings.
+  static String _password = DemoIdentity.loginPassword;
 
   /// Changes to the profile made through another route (a verified contact
   /// change); [profile] returns them from then on, until the app closes.

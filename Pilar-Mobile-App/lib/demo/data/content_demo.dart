@@ -1134,7 +1134,7 @@ DemoReply? _banners(DemoRequest r) {
 //                              published version 1, bundled in the app
 // GET /site-content/terms      PublishedDocument.fromJson: general terms of use
 // GET /site-content/faqs       HelpFaq.fromJson rows under `sections`
-// GET /site-content/tutorials  none published: an empty `sections`
+// GET /site-content/tutorials  HelpTutorial.fromJson rows under `sections`
 // GET /site-content/support    SupportChannel.fromJson rows under `channels`
 
 DemoReply? _siteContent(DemoRequest r) {
@@ -1145,7 +1145,8 @@ DemoReply? _siteContent(DemoRequest r) {
     'privacy' => DemoReply(bundledPrivacyPolicy),
     'terms' => DemoReply(_terms()),
     'faqs' => const DemoReply({'sections': _faqs}),
-    'tutorials' => const DemoReply({'sections': <Object>[]}),
+    // Written guides (no video links: the demo has nowhere to send one).
+    'tutorials' => const DemoReply({'sections': _tutorials}),
     'support' => const DemoReply({
       'intro':
           'For help with the app, your account or a request, send a report from this page and the right office will '
@@ -1525,3 +1526,49 @@ DemoReply? _sakuna(DemoRequest r) {
   }
   return null;
 }
+
+/// The written guides on Help > Tutorials.
+const _tutorials = [
+  {
+    'title': 'Request a document in Dokyu',
+    'category': 'Dokyu',
+    'duration': '3 min read',
+    'description':
+        'Tap New Request, choose Dokyu, then the office and the document. Check the details filled in from your '
+        'profile, attach each requirement (a clear photo or PDF), and tap Submit. You get a reference number at once, '
+        'and every step after it shows in Track Requests and in your notifications.',
+  },
+  {
+    'title': 'Apply for assistance in Tulong',
+    'category': 'Tulong',
+    'duration': '3 min read',
+    'description':
+        'Tap New Request, choose Tulong, then the program (medical, burial, educational or financial assistance). '
+        'Answer the questions, attach the requirements the program lists, and submit. A social worker reviews it; '
+        'if anything is missing, the request comes back to you with what to fix.',
+  },
+  {
+    'title': 'Track a request and claim your document',
+    'category': 'Requests',
+    'duration': '2 min read',
+    'description':
+        'Open Track Requests to see where each request is. When it says Ready to claim, bring a valid ID to the office '
+        'shown on the request. A released document can be checked by anyone with the QR code on it.',
+  },
+  {
+    'title': 'Use your Digital ID and Papeles',
+    'category': 'Account',
+    'duration': '2 min read',
+    'description':
+        'Your Digital ID is under Profile once your account is verified: show its QR code at City Hall offices. Papeles '
+        'keeps the documents you have filed and received, so you can reuse them in your next request.',
+  },
+  {
+    'title': 'Report an incident and find an evacuation center',
+    'category': 'Emergency',
+    'duration': '2 min read',
+    'description':
+        'In the Emergency tab, tap Report an Incident, choose what happened, add a photo and your location, and send. '
+        'Evacuation Centers lists the centers near you with their contact numbers and how full they are.',
+  },
+];

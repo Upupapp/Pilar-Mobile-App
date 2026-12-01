@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import '../../utils/app_image.dart';
 import '../../widgets/app_text_field.dart';
 import '../../widgets/request_workflow_card.dart';
 import '../../utils/expected_release.dart';
@@ -1566,12 +1567,12 @@ class _IncidentPhotos extends StatelessWidget {
                           MaterialPageRoute(
                             builder: (_) => ImageViewerScaffold(
                               title: '${tr('Photo')} ${i + 1} ${tr('of')} ${urls.length}',
-                              image: NetworkImage(urls[i]!),
+                              image: appImageProvider(urls[i]!),
                               semanticLabel: '${tr('Photo')} ${i + 1} ${tr('you sent with the report')}',
                             ),
                           ),
                         ),
-                        child: Image.network(
+                        child: appImage(
                           urls[i]!,
                           fit: BoxFit.cover,
                           excludeFromSemantics: true,
@@ -1603,7 +1604,7 @@ class _ReleaseProofCard extends StatelessWidget {
         MaterialPageRoute(
           builder: (_) => ImageViewerScaffold(
             title: tr('Proof of release'),
-            image: NetworkImage(url),
+            image: appImageProvider(url),
             semanticLabel: tr('Proof of release photo'),
           ),
         ),

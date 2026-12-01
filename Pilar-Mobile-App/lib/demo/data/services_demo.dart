@@ -1,6 +1,7 @@
 import '../../models/catalog_item.dart';
 import '../../services/mock_catalog.dart';
 import '../demo_clock.dart';
+import '../demo_files.dart';
 import '../demo_identity.dart';
 import '../demo_types.dart';
 
@@ -103,14 +104,14 @@ Map<String, dynamic> _applicant() => {
   'applicant_email': DemoIdentity.email,
 };
 
-/// A file as the server describes one (DescribesFiles::describeFile). No
-/// link: the demo has no file store, so the app says it cannot open it
-/// rather than fetching a URL that does not exist.
+/// A file as the server describes one (DescribesFiles::describeFile), linked
+/// to a bundled sample of its kind (demo_files.dart), so it opens in the
+/// app's viewer.
 Map<String, dynamic> _file(String name, int bytes, String uploadedAt) => {
   'name': name,
   'mime': name.endsWith('.pdf') ? 'application/pdf' : 'image/jpeg',
   'bytes': bytes,
-  'url': null,
+  'url': demoFileUrl(name),
   'scan_status': 'clean',
   'uploaded_at': uploadedAt,
 };
@@ -621,8 +622,8 @@ List<Map<String, dynamic>> _seedRequests() {
         'revoked': false,
         'revoked_at': null,
         'revoked_reason': null,
-        'has_scan': false,
-        'scan_url': null,
+        'has_scan': true,
+        'scan_url': demoFileUrl('PIL-BI indigency'),
       },
     ]
     ..['workflow'] = _workflow('brgy_indigency', 4, doneAt: indSteps);
@@ -782,8 +783,8 @@ Map<String, dynamic> _issued(String control, String serial, int issuedDays, {int
   'revoked': false,
   'revoked_at': null,
   'revoked_reason': null,
-  'has_scan': false,
-  'scan_url': null,
+  'has_scan': true,
+  'scan_url': demoFileUrl(control),
 };
 
 /// A Dokyu request filed on day [filed], verified, approved, made ready and

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
+import '../utils/app_image.dart';
 import '../models/attachment.dart';
 import '../models/master_file_document.dart';
 import '../theme/app_colors.dart';
@@ -259,7 +260,7 @@ ImageProvider? attachmentImage(Attachment a) {
   final local = pickedFileImageProvider(bytes: a.bytes, path: a.localPath);
   if (local != null) return local;
   final url = a.remoteUrl;
-  return url == null || url.isEmpty ? null : NetworkImage(url);
+  return url == null || url.isEmpty ? null : appImageProvider(url);
 }
 
 enum _UploadSource { camera, gallery, document, papeles }

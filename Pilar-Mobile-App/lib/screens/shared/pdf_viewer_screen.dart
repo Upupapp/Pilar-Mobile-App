@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart' show rootBundle;
 import 'package:http/http.dart' as http;
 import 'package:path_provider/path_provider.dart';
 import 'package:pdfx/pdfx.dart';
@@ -52,7 +53,14 @@ class PdfViewerScreen extends StatefulWidget {
   /// The bytes behind a (signed) link. Throws when the file cannot be fetched,
   /// or after 30 seconds without it, so the spinner never turns forever (QA
   /// 2026-11-06); the screen then offers Try Again.
+  ///
+  /// An `asset:` link is a file bundled with the app, which only the in-app
+  /// demo backend sends (see utils/app_image.dart); it is read from the app.
   static Future<Uint8List> fetch(Uri uri) async {
+    if (uri.scheme == 'asset') {
+      final data = await rootBundle.load(uri.path);
+      return data.buffer.asUint8List(data.offsetInBytes, data.lengthInBytes);
+    }
     final res = await http.get(uri).timeout(const Duration(seconds: 30));
     if (res.statusCode != 200) throw const _FetchFailed();
     return res.bodyBytes;

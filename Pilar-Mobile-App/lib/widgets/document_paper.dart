@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:qr_flutter/qr_flutter.dart';
 
+import '../utils/app_image.dart';
 import '../models/document_preview.dart';
 import '../theme/app_colors.dart';
 import '../utils/pilar_seal.dart';
@@ -131,7 +132,7 @@ class DocumentPage extends StatelessWidget {
       child: ClipOval(
         child: url == null
             ? fallback
-            : Image.network(url, fit: BoxFit.contain, excludeFromSemantics: true, errorBuilder: (_, _, _) => fallback),
+            : appImage(url, fit: BoxFit.contain, excludeFromSemantics: true, errorBuilder: (_, _, _) => fallback),
       ),
     );
   }

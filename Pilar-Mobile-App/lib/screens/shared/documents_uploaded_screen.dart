@@ -1,6 +1,5 @@
 import 'package:share_plus/share_plus.dart';
 import 'package:path_provider/path_provider.dart';
-import 'package:http/http.dart' as http;
 import 'dart:io';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
@@ -14,6 +13,7 @@ import '../../services/citizen_session_service.dart';
 import '../../services/master_file_service.dart';
 import '../../theme/app_colors.dart';
 import '../../theme/app_spacing.dart';
+import '../../utils/app_image.dart';
 import '../../utils/cross_platform_image.dart';
 import '../../utils/protected_action.dart';
 import '../../widgets/app_button.dart';
@@ -376,7 +376,7 @@ class _UploadCard extends StatelessWidget {
       Navigator.of(context).push(
         MaterialPageRoute(
           fullscreenDialog: true,
-          builder: (_) => _DocumentViewer(title: document.requirement, provider: NetworkImage(uri.toString())),
+          builder: (_) => _DocumentViewer(title: document.requirement, provider: appImageProvider(uri.toString())),
         ),
       );
       return;
@@ -574,7 +574,7 @@ class _DocumentCardState extends State<_DocumentCard> {
         Navigator.of(context).push(
           MaterialPageRoute(
             fullscreenDialog: true,
-            builder: (_) => _DocumentViewer(title: document.label, provider: NetworkImage(url!)),
+            builder: (_) => _DocumentViewer(title: document.label, provider: appImageProvider(url!)),
           ),
         );
         return;
@@ -605,10 +605,9 @@ class _DocumentCardState extends State<_DocumentCard> {
       if (bytes == null) {
         final url = await _link();
         final uri = url == null ? null : Uri.tryParse(url);
-        if (uri != null) {
-          final res = await http.get(uri);
-          if (res.statusCode == 200) bytes = res.bodyBytes;
-        }
+        // The shared fetch: a network link, or a file bundled with the app
+        // (the in-app demo's). Throws on a failure, said below.
+        if (uri != null) bytes = await PdfViewerScreen.fetch(uri);
       }
       if (!context.mounted) return;
       if (bytes == null) {
@@ -677,7 +676,7 @@ class _DocumentCardState extends State<_DocumentCard> {
                         future: _thumb,
                         builder: (context, snap) => snap.data == null
                             ? Icon(s.icon, size: 20, color: s.fg)
-                            : Image.network(
+                            : appImage(
                                 snap.data!,
                                 width: 44,
                                 height: 44,

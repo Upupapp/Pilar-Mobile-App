@@ -1,5 +1,6 @@
 import '../demo_backend.dart';
 import '../demo_clock.dart';
+import '../demo_files.dart';
 import '../demo_identity.dart';
 import '../demo_types.dart';
 
@@ -32,8 +33,44 @@ DemoReply? handleRecordsDemo(DemoRequest r) {
     'popups' => _popupsRoute(r),
     'devices' => s.length == 2 && (r.method == 'POST' || r.method == 'DELETE') ? const DemoReply(<String, Object>{}) : null,
     'profile' => _profileRoute(r),
+    'notification-preferences' => _preferencesRoute(r),
+    // A request's rating: accepted; the demo keeps no surveys.
+    'surveys' => r.method == 'POST' ? const DemoReply(<String, Object>{}) : null,
     _ => null,
   };
+}
+
+// ---- Notification preferences: GET/PUT /citizen/notification-preferences --
+// NotificationPreference.fromJson. No SMS gateway yet (sms_available false),
+// as at the City now; email follows each choice. Saved until the app closes.
+
+final List<Map<String, dynamic>> _preferences = [
+  for (final (category, en, fil, email) in const [
+    ('dokyu', 'Dokyu requests', 'Mga kahilingan sa Dokyu', true),
+    ('tulong', 'Tulong requests', 'Mga kahilingan sa Tulong', true),
+    ('account', 'Account and profile', 'Account at profile', true),
+    ('community', 'Balita and announcements', 'Balita at mga anunsyo', false),
+    ('events', 'Events', 'Mga kaganapan', false),
+    ('sakuna', 'Emergency alerts', 'Mga alerto sa sakuna', true),
+  ])
+    {'category': category, 'label': {'en': en, 'fil': fil}, 'in_app': true, 'sms': false, 'email': email},
+];
+
+DemoReply? _preferencesRoute(DemoRequest r) {
+  if (r.segments.length != 2) return null;
+  if (r.method == 'PUT') {
+    final rows = r.body?['preferences'];
+    if (rows is List) {
+      for (final row in rows.whereType<Map>()) {
+        final i = _preferences.indexWhere((p) => p['category'] == row['category']);
+        if (i < 0) continue;
+        _preferences[i] = {..._preferences[i], 'sms': row['sms'] == true, 'email': row['email'] == true};
+      }
+    }
+  } else if (!r.isGet) {
+    return null;
+  }
+  return DemoReply({'sms_available': false, 'preferences': _preferences});
 }
 
 // ---- Shared --------------------------------------------------------------
@@ -403,7 +440,7 @@ Map<String, dynamic> _paper(int id, String name, String category, int bytes, Str
 /// Newest first: the papers the resident kept from a year of requests.
 final List<Map<String, dynamic>> _papeles = [
   _paper(53, 'Medical Certificate', 'Tulong', 241664, DemoClock.iso(-3, hour: 9, minute: 20), status: 'Pending Review'),
-  _paper(54, 'Hospital Bill', 'Tulong', 98304, DemoClock.iso(-3, hour: 9, minute: 22), status: 'Pending Review'),
+  _paper(54, 'Hospital Bill', 'Tulong', 98304, DemoClock.iso(-3, hour: 9, minute: 22), status: 'Pending Review', fileType: 'jpg'),
   _paper(66, 'Certificate of Indigency', 'Dokyu', 151552, DemoClock.iso(-18, hour: 11, minute: 2)),
   _paper(65, 'Certificate of Enrollment', 'Tulong', 128300, DemoClock.iso(-15, hour: 13, minute: 18)),
   _paper(51, 'Barangay Clearance', 'Dokyu', 184320, DemoClock.iso(-46, hour: 15, minute: 40)),
@@ -448,9 +485,11 @@ DemoReply? _papelesRoute(DemoRequest r) {
   if (s.length != 4) return null;
   final id = int.tryParse(s[2]);
   if (s[3] == 'download' && r.isGet) {
-    if (!_papeles.any((p) => p['id'] == id)) return _notFound('document');
-    // No file behind the demo: the app says it could not be opened.
-    return const DemoReply({'url': null});
+    final paper = _papeles.where((p) => p['id'] == id).firstOrNull;
+    if (paper == null) return _notFound('document');
+    // A bundled sample of its kind (demo_files.dart), so it opens.
+    final picture = paper['file_type'] != 'pdf';
+    return DemoReply({'url': demoFileUrl('${paper['name']}', picture: picture)});
   }
   if (s[3] == 'archive' && r.method == 'POST') {
     final before = _papeles.length + _walletDocs.length;
@@ -1627,13 +1666,17 @@ DemoReply? _profileRoute(DemoRequest r) {
     return DemoReply(DemoBackend.profile());
   }
   if (r.path == '/citizen/profile/photo') {
-    return DemoReply({
-      'url': null,
+    // The approved photo stays until an officer reviews the new one, and the
+    // next profile read says the same (it used to lose both).
+    final photo = {
+      'url': DemoIdentity.photoUrl,
       'latest': {'status': 'Pending Review', 'remarks': null},
       'can_change': false,
       'next_change_at': DemoClock.iso(182),
       'change_months': 6,
-    });
+    };
+    DemoBackend.applyProfileEdits({'photo': photo});
+    return DemoReply(photo);
   }
   return null;
 }

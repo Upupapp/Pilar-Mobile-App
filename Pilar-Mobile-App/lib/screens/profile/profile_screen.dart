@@ -11,6 +11,7 @@ import '../../theme/app_colors.dart';
 import '../../theme/app_shadows.dart';
 import '../../theme/app_spacing.dart';
 import '../../theme/app_status.dart';
+import '../../utils/barangay_name.dart';
 import '../../utils/demo_resident_photo.dart';
 import '../../widgets/app_button.dart';
 import '../../widgets/app_dialogs.dart';
@@ -134,7 +135,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                             ),
                             const SizedBox(height: AppSpacing.xs),
                             Text(
-                              'Citizen Account · Brgy. ${account.barangay}',
+                              'Citizen Account · Brgy. ${barangayDisplayName(account.barangay)}',
                               style: TextStyle(fontSize: AppTextSize.label, color: AppColors.surface.withValues(alpha: 0.78)),
                             ),
                             const SizedBox(height: 2),

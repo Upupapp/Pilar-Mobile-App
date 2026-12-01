@@ -19,6 +19,7 @@ import '../../theme/app_shadows.dart';
 import '../../theme/app_spacing.dart';
 import '../../theme/tulong_status.dart';
 import '../../theme/app_typography.dart';
+import '../../utils/barangay_name.dart';
 import '../../utils/demo_resident_photo.dart';
 import '../../widgets/app_button.dart';
 import '../../widgets/app_card.dart';
@@ -579,7 +580,7 @@ class _Hero extends StatelessWidget {
                   // 2026-12-02): on a row of its own it floated, unrelated
                   // to anything.
                   const SizedBox(height: AppSpacing.sm),
-                  _Pill(icon: Icons.place_rounded, label: 'Brgy. ${account.barangay}'),
+                  _Pill(icon: Icons.place_rounded, label: 'Brgy. ${barangayDisplayName(account.barangay)}'),
                 ],
               ),
             ),

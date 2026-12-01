@@ -21,6 +21,7 @@ import '../screens/verify/verify_document_screen.dart';
 import '../services/citizen_session_service.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_spacing.dart';
+import '../utils/barangay_name.dart';
 import '../utils/demo_resident_photo.dart';
 import 'app_dialogs.dart';
 import '../theme/app_typography.dart';
@@ -229,8 +230,9 @@ class _Header extends StatelessWidget {
           colors: [AppColors.navy950, AppColors.navy800, AppColors.brand800],
         ),
       ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+      // The name and account line beside the photo (owner, 2026-12-02), not
+      // stacked under it.
+      child: Row(
         children: [
           Container(
             padding: const EdgeInsets.all(3),
@@ -250,15 +252,39 @@ class _Header extends StatelessWidget {
                     : const Icon(Icons.person_outline_rounded, color: AppColors.surface, size: 26)),
             ),
           ),
-          const SizedBox(height: AppSpacing.md),
-          Text(
-            account?.fullName ?? 'Guest',
-            style: const TextStyle(color: AppColors.surface, fontSize: AppTextSize.card, fontWeight: FontWeight.w700),
-          ),
-          const SizedBox(height: AppSpacing.xs),
-          Text(
-            account != null ? 'Citizen Account · Brgy. ${account.barangay}' : 'Sign in to access more features',
-            style: TextStyle(color: AppColors.surface.withValues(alpha: 0.7), fontSize: AppTextSize.label),
+          const SizedBox(width: AppSpacing.md),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  account?.fullName ?? 'Guest',
+                  style: const TextStyle(color: AppColors.surface, fontSize: AppTextSize.card, fontWeight: FontWeight.w700, height: 1.25),
+                ),
+                const SizedBox(height: AppSpacing.xs),
+                Text(
+                  account != null ? 'Citizen Account' : 'Sign in to access more features',
+                  style: TextStyle(color: AppColors.surface.withValues(alpha: 0.7), fontSize: AppTextSize.label, height: 1.3),
+                ),
+                // The barangay on its own line, so a long name never breaks
+                // in the middle of "Brgy. Dao (Pob.)".
+                if (account != null) ...[
+                  const SizedBox(height: 2),
+                  Row(
+                    children: [
+                      const Icon(Icons.place_rounded, size: 14, color: AppColors.gold300),
+                      const SizedBox(width: 3),
+                      Flexible(
+                        child: Text(
+                          'Brgy. ${barangayDisplayName(account.barangay)}',
+                          style: TextStyle(color: AppColors.surface.withValues(alpha: 0.85), fontSize: AppTextSize.label, fontWeight: FontWeight.w600, height: 1.3),
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
+              ],
+            ),
           ),
         ],
       ),
